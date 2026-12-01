@@ -106,3 +106,11 @@ dialog ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
   #paineis { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--borda); }
   #painel-log { right: 10px; }
 }
+
+.seg.seg3 { grid-template-columns: repeat(3, 1fr); }
+.rotulo { color: var(--texto); margin-bottom: -4px; }
+.linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cores { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cores button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #555; background: var(--c); cursor: pointer; padding: 0; }
+.cores button.ativo { border-color: #fff; }
+.cores input[type=color] { width: 30px; height: 26px; border: 1px solid var(--linha); background: none; padding: 0; cursor: pointer; }

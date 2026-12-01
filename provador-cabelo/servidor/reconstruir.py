@@ -190,15 +190,18 @@ def crescer_fios(R, N, g, occ, T, G, passo=0.003, max_passos=260, margem=0.004, 
         out.append(t)
     return out, comp
 
-def reconstruir(cab, cabeca, G, n_guias=1800):
+LADOS = {"frente": 0.5, "tras": -0.5, "auto": 0.0}
+
+def reconstruir(cab, cabeca, G, n_guias=2600, comprimento=1.0, lado="frente"):
     g, occ, T = campo_do_molde(cab)
     R, N = raizes(cabeca, g, occ, n_guias)
     # 1a passada: ignora o corpo para saber o comprimento que cada fio deveria ter
     _, comp = crescer_fios(R, N, g, occ, T, G, contornar=False)
     # 2a passada: contorna o corpo e cai com gravidade ate completar o comprimento
-    fios, _ = crescer_fios(R, N, g, occ, T, G, contornar=True, orcamento=comp)
+    fios, _ = crescer_fios(R, N, g, occ, T, G, contornar=True, orcamento=comp * 0.75 * comprimento,
+                           lado_frente=LADOS.get(lado, 0.5), max_queda=0.13 * comprimento)
     fios = [f for f in fios if len(f) >= 4]
-    P.log(f"{len(fios)} fios-guia reconstruidos (comprimento medio {np.mean(comp) * 100:.0f} cm).")
+    P.log(f"{len(fios)} fios-guia reconstruidos.")
     return fios
 
 def criar_curvas(fios, nome="guias", raio=0.0004, material=None, colecao=None):

@@ -467,10 +467,10 @@ def textura_tingivel(cab):
                 log(f"Textura '{img.name}' convertida para tons de cinza.")
 
 # ---------------------------------------------------------------- exportar glb da previa
-def exportar_glb(objs, caminho, cores=True):
+def exportar_glb(objs, caminho, cores=True, formato_img='JPEG'):
     for o in bpy.data.objects:
         o.select_set(o in objs)
     bpy.ops.export_scene.gltf(filepath=caminho, export_format='GLB', use_selection=True,
                               export_apply=True, export_vertex_color='ACTIVE' if cores else 'NONE',
-                              export_all_vertex_colors=cores, export_image_format='JPEG',
+                              export_all_vertex_colors=cores, export_image_format=formato_img,
                               export_jpeg_quality=88)

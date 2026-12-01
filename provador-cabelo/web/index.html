@@ -91,7 +91,21 @@
         <label class="slider">Frente/trás (Y) <output id="o-y">0 mm</output><input type="range" id="a-y" min="-30" max="30" step="0.5" value="0"></label>
         <label class="slider">Altura (Z) <output id="o-z">0 mm</output><input type="range" id="a-z" min="-30" max="30" step="0.5" value="0"></label>
         <label class="slider">Giro <output id="o-rz">0°</output><input type="range" id="a-rz" min="-25" max="25" step="0.5" value="0"></label>
-        <button class="btn" id="btn-reset">Voltar ao encaixe automático</button>
+        <div class="linha2"><button class="btn" id="btn-reset">Zerar</button><button class="btn" id="btn-aplicar">Aplicar encaixe</button></div>
+      </div>
+    </details>
+    <details class="painel" open>
+      <summary>Penteado</summary>
+      <div class="corpo">
+        <div class="info">O cabelo é refeito com fios contínuos usando o modelo do Meshy como molde.</div>
+        <label class="slider">Comprimento <output id="o-comp">100%</output><input type="range" id="p-comp" min="60" max="130" step="5" value="100"></label>
+        <div class="rotulo">Mechas no ombro</div>
+        <div class="seg seg3" id="seg-lado">
+          <button data-v="frente" class="ativo">Frente</button><button data-v="tras">Trás</button><button data-v="auto">Auto</button>
+        </div>
+        <label class="slider">Ondas <output id="o-ondas">40</output><input type="range" id="p-ondas" min="0" max="100" step="5" value="40"></label>
+        <label class="slider">Volume <output id="o-vol">50</output><input type="range" id="p-vol" min="0" max="100" step="5" value="50"></label>
+        <button class="btn primario" id="btn-reconstruir">Reconstruir</button>
       </div>
     </details>
     <details class="painel" open>
@@ -109,10 +123,21 @@
       <summary>Exportação</summary>
       <div class="corpo">
         <label class="campo">Nome <input type="text" id="e-nome" value="cabelo_meshy"></label>
-        <label class="slider">Triângulos <output id="o-tris">25.000</output><input type="range" id="e-tris" min="5000" max="60000" step="1000" value="25000"></label>
+        <label class="slider">Triângulos <output id="o-tris">22.000</output><input type="range" id="e-tris" min="8000" max="40000" step="1000" value="22000"></label>
         <label class="campo">Textura <select id="e-tex"><option>512</option><option selected>1024</option><option>2048</option></select></label>
-        <label class="check"><input type="checkbox" id="e-ting" checked> Tingível (aceita todas as cores no jogo)</label>
+        <div class="info">A textura sai em tons de cinza: aceita todas as cores da paleta do jogo.</div>
         <button class="btn primario" id="btn-exportar">Exportar</button>
+      </div>
+    </details>
+    <details class="painel" open>
+      <summary>Cor da prévia</summary>
+      <div class="corpo">
+        <div class="cores" id="cores">
+          <button style="--c:#3b2417" data-c="#3b2417" title="Castanho"></button><button style="--c:#120d0b" data-c="#120d0b" title="Preto"></button>
+          <button style="--c:#b08850" data-c="#b08850" title="Loiro"></button><button style="--c:#8a3a1c" data-c="#8a3a1c" title="Ruivo"></button>
+          <button style="--c:#e79ab0" data-c="#e79ab0" title="Rosa"></button><button style="--c:#7a7ad8" data-c="#7a7ad8" title="Lilás"></button>
+          <input type="color" id="cor-livre" value="#3b2417" title="Outra cor">
+        </div>
       </div>
     </details>
     <details class="painel" open>

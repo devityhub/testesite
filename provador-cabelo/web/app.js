@@ -113,6 +113,7 @@ async function carregarCabelo() {
   const g = await loader.loadAsync("/dados/cabelo.glb?" + Date.now());
   if (cabeloObj) offCabelo.remove(cabeloObj);
   cabeloObj = g.scene;
+  matsCabelo = [];
   trisCabelo = 0;
   cabeloObj.traverse((o) => {
     if (!o.isMesh) return;
@@ -122,33 +123,77 @@ async function carregarCabelo() {
     else geo.setAttribute("swingW", new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 4), 4));
     trisCabelo += (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
     const mats = Array.isArray(o.material) ? o.material : [o.material];
-    mats.forEach(shaderBalanco);
+    mats.forEach((m) => {
+      const touca = /touca/i.test(m.name);
+      m.transparent = false;
+      m.alphaTest = touca ? 0 : 0.3;
+      m.alphaToCoverage = !touca;          // bordas suaves dos fios (usa o antisserrilhamento)
+      m.userData.touca = touca;
+      m.roughness = touca ? 0.8 : 0.55;
+      shaderBalanco(m);
+      matsCabelo.push(m);
+    });
   });
   offCabelo.add(cabeloObj);
   $("#vazio").hidden = true;
-  $("#st-tris").textContent = `Prévia: ${Math.round(trisCabelo).toLocaleString("pt-BR")} triângulos`;
-  resetAjuste();
+  $("#st-tris").textContent = `${Math.round(trisCabelo).toLocaleString("pt-BR")} triângulos`;
+  aplicado = lerAjuste();            // a previa ja vem com este encaixe
+  objetoDosSliders();
+  pintar(corAtual);
 }
+
+// ------------------------------------------------------------------ cor da previa (a textura e cinza)
+let matsCabelo = [], corAtual = "#3b2417";
+function pintar(hex) {
+  corAtual = hex;
+  const c = new THREE.Color(hex);
+  // a textura cinza escurece a cor; compensa para a cor escolhida aparecer fiel
+  matsCabelo.forEach((m) => m.color.copy(c).multiplyScalar(m.userData.touca ? 1.5 : 1.6));
+  $$("#cores button").forEach((b) => b.classList.toggle("ativo", b.dataset.c === hex));
+  $("#cor-livre").value = hex;
+}
+$$("#cores button").forEach((b) => (b.onclick = () => pintar(b.dataset.c)));
+$("#cor-livre").oninput = (e) => pintar(e.target.value);
+
+// ------------------------------------------------------------------ penteado
+let lado = "frente";
+$$("#seg-lado button").forEach((b) => (b.onclick = () => {
+  lado = b.dataset.v; $$("#seg-lado button").forEach((x) => x.classList.toggle("ativo", x === b));
+}));
+[["#p-comp", "#o-comp", (v) => v + "%"], ["#p-ondas", "#o-ondas", (v) => v], ["#p-vol", "#o-vol", (v) => v]].forEach(([i, o, f]) =>
+  ($(i).oninput = (e) => ($(o).textContent = f(e.target.value))));
+function paramsPenteado() {
+  return { comprimento: +$("#p-comp").value / 100, lado, ondas: +$("#p-ondas").value / 100, volume: +$("#p-vol").value / 100,
+    tris: +$("#e-tris").value, textura: +$("#e-tex").value, ajuste: lerAjuste() };
+}
+async function reconstruir() {
+  if (!cabeloObj) { alert("Abra um modelo primeiro."); return; }
+  try { await api("/api/reconstruir", JSON.stringify(paramsPenteado()), { "Content-Type": "application/json" }); }
+  catch (e) { alert(e.message); }
+}
+$("#btn-reconstruir").onclick = reconstruir;
 
 // ------------------------------------------------------------------ ajuste manual
 const sl = { s: $("#a-s"), x: $("#a-x"), y: $("#a-y"), z: $("#a-z"), rz: $("#a-rz") };
 function lerAjuste() {
   return { s: +sl.s.value / 100, x: +sl.x.value / 1000, y: +sl.y.value / 1000, z: +sl.z.value / 1000, rz: +sl.rz.value };
 }
+let aplicado = { s: 1, x: 0, y: 0, z: 0, rz: 0 };
 function objetoDosSliders() {
+  // a previa ja tem o encaixe 'aplicado'; mostra so a diferenca
   const a = lerAjuste();
-  ajuste.scale.setScalar(a.s);
-  ajuste.position.copy(CRANIO).add(b2t(a.x, a.y, a.z));
-  ajuste.rotation.set(0, THREE.MathUtils.degToRad(a.rz), 0);
+  ajuste.scale.setScalar(a.s / aplicado.s);
+  ajuste.position.copy(CRANIO).add(b2t(a.x - aplicado.x, a.y - aplicado.y, a.z - aplicado.z));
+  ajuste.rotation.set(0, THREE.MathUtils.degToRad(a.rz - aplicado.rz), 0);
   rotulos();
 }
 function slidersDoObjeto() {
   const d = ajuste.position.clone().sub(CRANIO);       // three -> blender: x=x, y=-z, z=y
-  sl.s.value = (ajuste.scale.x * 100).toFixed(1);
-  sl.x.value = (d.x * 1000).toFixed(1);
-  sl.y.value = (-d.z * 1000).toFixed(1);
-  sl.z.value = (d.y * 1000).toFixed(1);
-  sl.rz.value = THREE.MathUtils.radToDeg(ajuste.rotation.y).toFixed(1);
+  sl.s.value = (ajuste.scale.x * aplicado.s * 100).toFixed(1);
+  sl.x.value = ((d.x + aplicado.x) * 1000).toFixed(1);
+  sl.y.value = ((-d.z + aplicado.y) * 1000).toFixed(1);
+  sl.z.value = ((d.y + aplicado.z) * 1000).toFixed(1);
+  sl.rz.value = (THREE.MathUtils.radToDeg(ajuste.rotation.y) + aplicado.rz).toFixed(1);
   rotulos();
 }
 function rotulos() {
@@ -162,6 +207,7 @@ function rotulos() {
 function resetAjuste() { Object.entries({ s: 100, x: 0, y: 0, z: 0, rz: 0 }).forEach(([k, v]) => (sl[k].value = v)); objetoDosSliders(); }
 Object.values(sl).forEach((i) => i.addEventListener("input", objetoDosSliders));
 $("#btn-reset").onclick = resetAjuste;
+$("#btn-aplicar").onclick = () => reconstruir();
 
 // ------------------------------------------------------------------ balanco
 const PRESETS = {
@@ -286,10 +332,8 @@ $("#arquivo").onchange = (e) => abrirArquivo(e.target.files[0]);
 async function exportar() {
   if (!cabeloObj) { alert("Abra um modelo primeiro."); return; }
   try {
-    await api("/api/exportar", JSON.stringify({
-      nome: $("#e-nome").value, tris: +$("#e-tris").value, textura: +$("#e-tex").value,
-      tingivel: $("#e-ting").checked, balanco, ajuste: lerAjuste(),
-    }), { "Content-Type": "application/json" });
+    await api("/api/exportar", JSON.stringify({ ...paramsPenteado(), nome: $("#e-nome").value, balanco }),
+      { "Content-Type": "application/json" });
   } catch (e) { alert(e.message); }
 }
 $("#btn-exportar").onclick = exportar;
@@ -367,7 +411,7 @@ let configPedida = false;
 async function sondar() {
   try {
     const st = await (await fetch("/api/estado")).json();
-    const nomes = { pronto: "Pronto", erro: "Erro", t_abrir: "Processando modelo", t_exportar: "Exportando", t_meshy: "Meshy", t_preparar_ped: "Preparando ped" };
+    const nomes = { pronto: "Pronto", erro: "Erro", t_abrir: "Processando modelo", t_reconstruir: "Reconstruindo", t_exportar: "Exportando", t_meshy: "Meshy", t_preparar_ped: "Preparando ped" };
     $("#st-etapa").textContent = st.ocupado ? (nomes[st.etapa] || "Processando") : (st.erro ? "Erro" : "Pronto");
     $("#st-etapa").classList.toggle("erro", !!st.erro);
     $("#st-barra i").style.width = `${Math.round((st.ocupado ? st.progresso : 1) * 100)}%`;
@@ -375,14 +419,14 @@ async function sondar() {
     $("#st-log").textContent = ult.replace(/^\S+ /, "");
     $("#st-log").classList.toggle("erro", !!st.erro);
     ultimoLog = st.log; logEl.textContent = st.log.join("\n");
-    $("#btn-exportar").disabled = st.ocupado;
+    ["#btn-exportar", "#btn-reconstruir", "#btn-aplicar"].forEach((b) => ($(b).disabled = st.ocupado));
     if (!st.tem_ped && !st.ocupado && !configPedida) { configPedida = true; abrirConfig(); }
     if (st.tem_ped && !pedCarregado) await carregarPed();
     const s = st.sessao || {};
     if (!st.ocupado && s.versao_cabelo && s.versao_cabelo !== versaoCabelo) {
       versaoCabelo = s.versao_cabelo;
       await carregarCabelo();
-      $("#info-encaixe").innerHTML = `Encaixe automático: escala <b>${(s.auto.escala * 100).toFixed(1)}%</b> do original, folga média <b>${s.auto.folga_mm.toFixed(1)} mm</b> até a pele.`;
+      if (s.auto) $("#info-encaixe").innerHTML = `Encaixe automático: escala <b>${(s.auto.escala * 100).toFixed(1)}%</b> do original, folga média <b>${s.auto.folga_mm.toFixed(1)} mm</b> até a pele.`;
       if (s.nome) $("#titulo-doc").textContent = decodeURIComponent(s.nome);
     }
   } catch (e) {

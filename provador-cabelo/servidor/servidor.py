@@ -36,7 +36,7 @@ def salvar_config(c):
         json.dump(c, f, indent=2, ensure_ascii=False)
 
 # estado da sessao atual
-sessao = {"ajuste": None, "fonte": None, "nome": None, "auto": None, "versao_cabelo": 0}
+sessao = {"fonte": None, "nome": None, "auto": None, "params": None, "tris": 0, "versao_cabelo": 0}
 tarefas = queue.Queue()
 
 # ------------------------------------------------------------------ tarefas (thread principal)
@@ -73,44 +73,77 @@ def t_preparar_ped():
 def t_abrir(caminho_glb, nome):
     _abrir_direto(caminho_glb, nome)
 
-@tarefa
-def t_exportar(op):
-    """op: tris, textura, tingivel, balanco, ajuste{s,x,y,z,rz}, nome"""
-    if not sessao["fonte"]:
-        raise RuntimeError("Abra um modelo primeiro.")
+PADRAO = {"comprimento": 1.0, "lado": "frente", "ondas": 0.4, "volume": 0.5, "tris": 22000, "textura": 1024,
+          "ajuste": {"s": 1.0, "x": 0.0, "y": 0.0, "z": 0.0, "rz": 0.0}}
+
+def _reconstruir(op):
+    """Abre o molde encaixado (trabalho.blend), reconstroi os fios e gera cards + touca.
+    Salva resultado.blend e a previa cabelo.glb."""
+    import numpy as np
+    import reconstruir as R, cards as K
+    op = {**PADRAO, **(op or {})}
     bpy.ops.wm.open_mainfile(filepath=os.path.join(DADOS, "trabalho.blend"))
-    cab = bpy.data.objects["cabelo"]; cabeca = bpy.data.objects["ped_cabeca"]
-    a = op.get("ajuste") or {}
-    # ajuste manual feito na previa (em volta do centro do cranio)
-    c = P.CRANIO
+    molde = bpy.data.objects["cabelo"]; cabeca = bpy.data.objects["ped_cabeca"]; corpo = bpy.data.objects["ped_corpo"]
+    a = op["ajuste"]; c = P.CRANIO
     M = (Matrix.Translation(Vector((a.get("x", 0), a.get("y", 0), a.get("z", 0))) + c)
          @ Matrix.Rotation(math.radians(a.get("rz", 0)), 4, 'Z')
          @ Matrix.Scale(a.get("s", 1.0), 4) @ Matrix.Translation(-c))
-    cab.data.transform(M)
-    P.reduzir(cab, int(op.get("tris", 30000)), 0.3)
-    P.reduzir_texturas(cab, int(op.get("textura", 1024)))
-    P.empurrar_para_fora(cab, cabeca)
-    P.peso_cabeca(cab)
-    P.pesos_balanco(cab, cabeca, op.get("balanco", "medio"))
-    if op.get("tingivel", True):
-        P.textura_tingivel(cab)
+    molde.data.transform(M)
+    G = P.mapa_distancia([corpo, cabeca], os.path.join(DADOS, "mapa_corpo.npy"))
+    P.log("Lendo o penteado do molde...", 0.3)
+    g, occ, T = R.campo_do_molde(molde)
+    P.log("Crescendo os fios...", 0.45)
+    guias = R.reconstruir(molde, cabeca, G, comprimento=float(op["comprimento"]), lado=op["lado"])
+    P.log("Gerando os hair cards e a textura...", 0.65)
+    rgba = K.atlas_de_fios(int(op["textura"]))
+    img = K.imagem_blender(rgba, "atlas_fios", os.path.join(DADOS, "atlas_fios.png"))
+    n_cards = max(150, int(int(op["tris"]) / 32 * 1.25))
+    cards = K.construir_cards(guias, G, cabeca, n_cards=n_cards, ondas=float(op["ondas"]),
+                              volume=float(op["volume"]), nome="cabelo_cards")
+    cards.data.materials.append(K.material_cards(img))
+    touca = K.touca(cabeca, G, g, occ, nome="cabelo_touca")
+    touca.data.materials.append(K.material_touca())
+    bpy.data.objects.remove(molde)
+    P.exportar_glb([cards, touca], os.path.join(DADOS, "cabelo.glb"), formato_img='AUTO')
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(DADOS, "resultado.blend"), compress=True)
+    tris = P.contar_tris(cards) + P.contar_tris(touca)
+    sessao.update(params=op, tris=tris, versao_cabelo=sessao.get("versao_cabelo", 0) + 1)
+    P.log(f"Pronto! {tris:,} triangulos (cards + touca).".replace(",", "."), 1.0)
+    return cards, touca
+
+@tarefa
+def t_reconstruir(op):
+    if not sessao["fonte"]:
+        raise RuntimeError("Abra um modelo primeiro.")
+    _reconstruir(op)
+
+@tarefa
+def t_exportar(op):
+    """Reconstroi com os parametros atuais e grava .blend/.fbx/.glb + textura em exportados/<nome>."""
+    if not sessao["fonte"]:
+        raise RuntimeError("Abra um modelo primeiro.")
+    cards, touca = _reconstruir(op)
     nome = "".join(ch for ch in (op.get("nome") or "cabelo") if ch.isalnum() or ch in "_-").lower() or "cabelo"
     pasta = os.path.join(SAIDA, nome)
     os.makedirs(pasta, exist_ok=True)
-    cab.name = nome
-    for img in bpy.data.images:
-        if img.users and img.size[0]:
-            img.filepath_raw = os.path.join(pasta, f"{nome}_{img.name}.png".replace(" ", "_"))
-            img.file_format = 'PNG'
-            img.save()
+    for o in list(bpy.data.objects):
+        if o not in (cards, touca):
+            bpy.data.objects.remove(o)
+    cards.name = nome; touca.name = nome + "_touca"
+    img = bpy.data.images["atlas_fios"]
+    img.unpack(method='REMOVE') if img.packed_file else None
+    img.filepath_raw = os.path.join(pasta, nome + "_fios.png"); img.file_format = 'PNG'; img.save()
+    img.pack()
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(pasta, nome + ".blend"), compress=True)
-    P.exportar_glb([cab], os.path.join(pasta, nome + ".glb"))
+    P.exportar_glb([cards, touca], os.path.join(pasta, nome + ".glb"), formato_img='AUTO')
     for o in bpy.data.objects:
-        o.select_set(o == cab)
-    bpy.ops.export_scene.fbx(filepath=os.path.join(pasta, nome + ".fbx"), use_selection=True,
-                             path_mode='COPY', embed_textures=False)
-    info = {"nome": nome, "triangulos": P.contar_tris(cab), "balanco": op.get("balanco"),
-            "tingivel": op.get("tingivel", True), "grupos_de_vertice": [g.name for g in cab.vertex_groups]}
+        o.select_set(o in (cards, touca))
+    bpy.ops.export_scene.fbx(filepath=os.path.join(pasta, nome + ".fbx"), use_selection=True, path_mode='COPY')
+    p = sessao.get("params", {})
+    info = {"nome": nome, "triangulos": sessao.get("tris"), "cards": int(cards.get("n_cards", 0)),
+            "textura": os.path.basename(img.filepath_raw), "tingivel": True,
+            "penteado": {k: p.get(k) for k in ("comprimento", "lado", "ondas", "volume")},
+            "balanco": op.get("balanco"), "grupos_de_vertice": [g.name for g in cards.vertex_groups]}
     with open(os.path.join(pasta, "info.json"), "w", encoding="utf-8") as f:
         json.dump(info, f, indent=2, ensure_ascii=False)
     P.log(f"Exportado em: {pasta}", 1.0)
@@ -152,23 +185,19 @@ def t_meshy(imagem_dataurl, poligonos):
     _abrir_direto(destino, f"meshy_{tid}")
 
 def _abrir_direto(caminho, nome):
-    """Importa, reduz, encaixa e gera a previa. Usado pelo 'Abrir' e pelo Meshy."""
+    """Importa o GLB, encaixa na cabeca do ped (vira o 'molde') e reconstroi o cabelo."""
     garantir_ped()
     P.limpar_cena()
     cabeca = P.carregar_ped(DADOS)
     cab = P.importar_glb(caminho)
-    P.reduzir(cab, 150000, 0.65)
-    P.reduzir_texturas(cab, 2048)
+    P.reduzir(cab, 150000, 0.2)
     s, tx, ty, tz, folga = P.encaixar(cab, cabeca)
     P.aplicar_transformacao(cab, s, tx, ty, tz)
-    P.empurrar_para_fora(cab, cabeca)
-    P.log("Calculando onde o cabelo balanca...", 0.8)
-    P.pesos_balanco(cab, cabeca, "medio")
-    P.exportar_glb([cab], os.path.join(DADOS, "cabelo.glb"))
+    for img in list(bpy.data.images):
+        bpy.data.images.remove(img)             # o molde so precisa da forma
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(DADOS, "trabalho.blend"), compress=True)
-    sessao.update(ajuste={"s": 1.0, "x": 0.0, "y": 0.0, "z": 0.0, "rz": 0.0}, fonte=caminho, nome=nome,
-                  auto={"escala": s, "folga_mm": folga}, versao_cabelo=sessao.get("versao_cabelo", 0) + 1)
-    P.log(f"Pronto! Folga media ate a pele: {folga:.1f} mm.", 1.0)
+    sessao.update(fonte=caminho, nome=nome, auto={"escala": s, "folga_mm": folga})
+    _reconstruir(sessao.get("params") or {})
 
 # ------------------------------------------------------------------ HTTP
 class Handler(SimpleHTTPRequestHandler):
@@ -234,6 +263,11 @@ class Handler(SimpleHTTPRequestHandler):
                     f.write(pedaco); n -= len(pedaco)
             P.estado["ocupado"] = True
             tarefas.put((t_abrir, (destino, nome)))
+            return self._json({"ok": True})
+        if self.path == "/api/reconstruir":
+            op = json.loads(self._corpo() or b"{}")
+            P.estado["ocupado"] = True
+            tarefas.put((t_reconstruir, (op,)))
             return self._json({"ok": True})
         if self.path == "/api/exportar":
             op = json.loads(self._corpo() or b"{}")
