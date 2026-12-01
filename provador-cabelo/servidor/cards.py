@@ -40,8 +40,9 @@ def atlas_de_fios(res=1024, seed=11):
             raiz = 0.65 + 0.35 * np.clip(v / 0.15, 0, 1)
             col_c = np.maximum(col_c, a * brilho * raiz)
             col_a = np.maximum(col_a, a)
+        borda = np.clip(np.minimum(xs, cw - 1 - xs) / (cw * 0.16), 0, 1) ** 1.5    # laterais
         cor[:, x0:x0 + cw] = col_c / np.maximum(col_a, 1e-3)
-        alfa[:, x0:x0 + cw] = col_a
+        alfa[:, x0:x0 + cw] = col_a * borda
     # imagem do Blender: linha 0 = embaixo = v 0
     rgba = np.zeros((H, W, 4), np.float32)
     g = np.clip(cor, 0, 1)
@@ -106,7 +107,7 @@ def escolher_guias(guias, n, seed=2):
         d = np.minimum(d, np.linalg.norm(F - F[i], axis=1))
     return esc
 
-def construir_cards(guias, G, cabeca, n_cards=900, segs=16, largura=0.014, ondas=0.0, volume=0.5,
+def construir_cards_por_fio(guias, G, cabeca, n_cards=900, segs=16, largura=0.014, ondas=0.0, volume=0.5,
                     seed=4, nome="cabelo"):
     rng = np.random.default_rng(seed)
     idx = escolher_guias(guias, n_cards)
@@ -232,3 +233,108 @@ def material_touca(nome="touca"):
     b.inputs["Base Color"].default_value = (0.32, 0.32, 0.32, 1)
     b.inputs["Roughness"].default_value = 0.7
     return m
+
+
+# ------------------------------------------------------------------ cards por MECHA (padrao)
+def _suavizar(C, vezes=3):
+    for _ in range(vezes):
+        C[1:-1] = 0.5 * C[1:-1] + 0.25 * (C[:-2] + C[2:])
+    return C
+
+def mechas(guias, n_mechas, m=17, seed=6):
+    """Agrupa fios-guia que saem perto E vao para o mesmo lugar. Devolve (centro, largura, membros)."""
+    rng = np.random.default_rng(seed)
+    GU = np.array([_reamostrar(g, m)[0] for g in guias])            # (ng, m, 3)
+    LG = np.array([_reamostrar(g, m)[1] for g in guias])
+    feat = np.concatenate([GU[:, 0], GU[:, m // 3] * 1.3, GU[:, 2 * m // 3] * 1.3, GU[:, -1] * 1.0], 1)
+    k = min(n_mechas, len(guias))
+    C = feat[rng.choice(len(feat), k, replace=False)]
+    for _ in range(10):
+        d = ((feat[:, None, :] - C[None, :, :]) ** 2).sum(-1)
+        lab = np.argmin(d, 1)
+        for c in range(k):
+            sel = lab == c
+            if sel.any(): C[c] = feat[sel].mean(0)
+    out = []
+    for c in range(k):
+        mem = np.where(lab == c)[0]
+        if len(mem) == 0:
+            continue
+        cen = _suavizar(GU[mem].mean(0))
+        # largura = quanto os fios da mecha se espalham (perpendicular ao centro)
+        spread = np.linalg.norm(GU[mem] - cen[None], axis=2).mean(0) if len(mem) > 1 else np.zeros(m)
+        out.append((cen, spread, LG[mem].mean(), len(mem)))
+    # espaco entre fios vizinhos (todas as guias) em cada altura -> limita a largura no elastico
+    lim = []
+    for cen, *_ in out:
+        d = np.sqrt(((GU - cen[None]) ** 2).sum(-1))               # (ng, m)
+        d.sort(axis=0)
+        lim.append(d[1:9].mean(0))
+    return [(c, s, L, n, l) for (c, s, L, n), l in zip(out, lim)]
+
+def construir_cards(guias, G, cabeca, n_cards=900, segs=16, largura=0.014, ondas=0.0, volume=0.5,
+                    seed=4, nome="cabelo"):
+    """Um card por mecha, em duas camadas: base (cobre) + por cima (solta, mais estreita)."""
+    rng = np.random.default_rng(seed)
+    HEAD = P.bvh_de(cabeca)
+    m = segs + 1
+    n_base = int(n_cards * 0.62); n_cima = n_cards - n_base
+    camadas = [(mechas(guias, n_base, m, seed=6), 0.0015, 1.0, (0, COLUNAS // 2)),
+               (mechas(guias, n_cima, m, seed=9), 0.0045 + 0.004 * volume, 0.75, (COLUNAS // 2, COLUNAS))]
+    verts = []; faces = []; uvs = []; pesos = []; feitos = 0
+    for lista, offset, escala_w, (c0, c1) in camadas:
+        for (C, spread, L, nm, esp) in lista:
+            if L < 0.02:
+                continue
+            feitos += 1
+            C = C.copy(); t = np.linspace(0, 1, m)
+            T = _norm(np.gradient(C, axis=0))
+            e = P.SDF_PASSO
+            N = _norm(np.stack([P._amostrar(G, C + d) - P._amostrar(G, C - d) for d in np.eye(3) * e], 1))
+            S = _norm(np.cross(T, N))
+            if ondas > 0:
+                lam = rng.uniform(0.05, 0.075); ph = rng.uniform(0, 6.28)
+                C = C + S * (ondas * 0.007 * np.clip((t - 0.3) / 0.2, 0, 1) * np.sin(2 * np.pi * t * L / lam + ph))[:, None]
+            C = C + N * (offset + rng.uniform(0, 0.0015))
+            # largura: o espalhamento real da mecha (+ folga), limitada e afinando na ponta
+            w = np.clip(np.minimum(spread * 2.5 + 0.003, esp * (1.6 + volume)), 0.0025, 0.011 * (0.8 + 0.6 * volume)) * escala_w
+            w = _suavizar(w.copy(), 2) * (1 - 0.45 * t ** 1.4) * np.clip(0.45 + t / 0.05, 0, 1)
+            A = C - S * w[:, None] / 2; B = C + S * w[:, None] / 2
+            base = len(verts)
+            col = rng.integers(c0, c1)
+            u0, u1 = col / COLUNAS + 0.002, (col + 1) / COLUNAS - 0.002
+            dist = []
+            for p in C:
+                loc, nor, _, d = HEAD.find_nearest(Vector(p))
+                dist.append(d if loc is not None else 0.2)
+            wb = np.clip((np.array(dist) - 0.025) / 0.05, 0, 1)
+            wb = np.maximum.accumulate(wb * wb * (3 - 2 * wb))
+            for i in range(m):
+                verts += [A[i], B[i]]
+                uvs += [(u0, t[i]), (u1, t[i])]
+                pesos += [wb[i], wb[i]]
+                if i < m - 1:
+                    a = base + 2 * i
+                    faces.append((a, a + 1, a + 3, a + 2))
+    me = bpy.data.meshes.new(nome)
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    uv = me.uv_layers.new(name="UVMap")
+    loop_v = np.empty(len(me.loops), dtype=np.int64); me.loops.foreach_get("vertex_index", loop_v)
+    U = np.array(uvs, np.float32)
+    uv.data.foreach_set("uv", U[loop_v].ravel())
+    ob = bpy.data.objects.new(nome, me)
+    bpy.context.scene.collection.objects.link(ob)
+    W = np.array(pesos, np.float32)
+    vg = ob.vertex_groups.new(name="balanco")
+    for i, x in enumerate(W):
+        vg.add([i], float(x), 'REPLACE')
+    hv = ob.vertex_groups.new(name="SKEL_Head")
+    hv.add(list(range(len(me.vertices))), 1.0, 'REPLACE')
+    attr = me.color_attributes.new("balanco", 'BYTE_COLOR', 'POINT')
+    cols = np.repeat(W[:, None], 4, 1); cols[:, 3] = 1
+    attr.data.foreach_set("color", cols.ravel())
+    me.color_attributes.active_color = attr
+    me.color_attributes.render_color_index = me.color_attributes.active_color_index
+    ob["n_cards"] = feitos
+    P.log(f"{feitos:,} hair cards (mechas, 2 camadas), {len(faces) * 2:,} triangulos.".replace(",", "."))
+    return ob
