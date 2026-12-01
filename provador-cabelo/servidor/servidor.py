@@ -95,7 +95,7 @@ def _reconstruir(op):
     P.log("Crescendo os fios...", 0.45)
     guias = R.reconstruir(molde, cabeca, G, comprimento=float(op["comprimento"]), lado=op["lado"])
     P.log("Gerando os hair cards e a textura...", 0.65)
-    rgba = K.atlas_de_fios(int(op["textura"]))
+    rgba = K.atlas_desenhado(int(op["textura"]), ondas=float(op["ondas"]))
     img = K.imagem_blender(rgba, "atlas_fios", os.path.join(DADOS, "atlas_fios.png"))
     n_cards = max(150, int(int(op["tris"]) / 32 * 1.25))
     cards = K.construir_cards(guias, G, cabeca, n_cards=n_cards, ondas=float(op["ondas"]),

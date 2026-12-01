@@ -338,3 +338,52 @@ def construir_cards(guias, G, cabeca, n_cards=900, segs=16, largura=0.014, ondas
     ob["n_cards"] = feitos
     P.log(f"{feitos:,} hair cards (mechas, 2 camadas), {len(faces) * 2:,} triangulos.".replace(",", "."))
     return ob
+
+
+# ------------------------------------------------------------------ atlas v2: fios desenhados com iluminacao de cabelo
+def atlas_desenhado(res=1024, ondas=0.4, seed=12):
+    """Cada coluna e uma mecha com 3-5 sub-mechas. Cada fio e tracado com:
+    raiz mais escura, sombra nas bordas da sub-mecha (volume), faixa de brilho (reflexo
+    tipico de cabelo) e sobreposicao por profundidade. Saida: cinza + alfa (tingivel)."""
+    rng = np.random.default_rng(seed)
+    H = W = res; cw = W // COLUNAS; s = res / 1024
+    cor = np.zeros((H, W), np.float32); alfa = np.zeros((H, W), np.float32)
+    v = np.linspace(0, 1, H)[:, None]
+    xs = np.arange(cw)[None, :].astype(np.float32)
+    for c in range(COLUNAS):
+        densa = c < COLUNAS // 2
+        n_sub = int(rng.integers(3, 6)) if densa else int(rng.integers(2, 4))
+        centros = np.sort(rng.uniform(0.18, 0.82, n_sub)) * cw
+        larg_sub = cw / n_sub * rng.uniform(0.55, 0.8, n_sub)
+        fase = rng.uniform(0, 6.3)
+        cc = np.zeros((H, cw), np.float32); ca = np.zeros((H, cw), np.float32)
+        n = 260 if densa else 120
+        # ordem: de tras para frente (os de cima cobrem os de baixo)
+        for j in range(n):
+            k = int(rng.integers(n_sub))
+            off = rng.normal(0, 0.42)                      # posicao dentro da sub-mecha (-1..1)
+            base = centros[k] + off * larg_sub[k]
+            ponta = centros[k] + off * larg_sub[k] * rng.uniform(0.15, 0.45)   # fecha na ponta
+            fim = rng.uniform(0.80, 1.0) if densa else rng.uniform(0.5, 1.0)
+            onda = ondas * 5 * s * np.sin(2 * np.pi * v / rng.uniform(0.24, 0.30) + fase + k * 0.6) * np.clip((v - 0.15) / 0.2, 0, 1)
+            cx = base + (ponta - base) * v ** 1.6 + onda + rng.normal(0, 0.6) * s * np.sin(2 * np.pi * v / rng.uniform(0.07, 0.14) + rng.uniform(0, 6.3))
+            esp = rng.uniform(0.9, 1.7) * s * (1 - 0.45 * v)
+            perfil = np.clip(1.0 - np.abs(xs - cx) / esp, 0, 1) ** 1.2
+            ao_longo = np.clip((fim - v) / 0.10, 0, 1) * np.clip(v / 0.06, 0, 1)
+            a = perfil * ao_longo
+            # iluminacao
+            brilho = rng.uniform(0.45, 0.85)
+            raiz = 0.55 + 0.45 * np.clip(v / 0.16, 0, 1)
+            borda = 1 - 0.45 * np.clip(abs(off), 0, 1.3) ** 2                 # sombra na borda da sub-mecha
+            faixa = 0.45 * np.exp(-((v - 0.40 - 0.03 * np.sin(cx / (6 * s))) / 0.05) ** 2) * rng.uniform(0.6, 1.0)
+            meio = 0.12 * np.exp(-((v - 0.72) / 0.08) ** 2)
+            col = np.clip(brilho * raiz * borda + faixa + meio, 0, 1)
+            cc = a * col + (1 - a) * cc
+            ca = a + (1 - a) * ca
+        cor[:, c * cw:(c + 1) * cw] = cc / np.maximum(ca, 1e-3)
+        lado = np.clip(np.minimum(xs, cw - 1 - xs) / (cw * 0.12), 0, 1) ** 1.5
+        alfa[:, c * cw:(c + 1) * cw] = ca * lado
+    rgba = np.zeros((H, W, 4), np.float32)
+    rgba[..., 0] = rgba[..., 1] = rgba[..., 2] = np.where(alfa > 0.02, np.clip(cor, 0, 1), 0.5)
+    rgba[..., 3] = np.clip(alfa * 1.15, 0, 1)
+    return rgba
