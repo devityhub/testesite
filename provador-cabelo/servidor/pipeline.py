@@ -364,6 +364,86 @@ def assentar_no_corpo(cab, G, margem=0.005, iteracoes=160, gravidade=1.0):
     me.vertices.foreach_set("co", X.astype(np.float32).ravel()); me.update()
     log(f"Ombros: {antes:,} vertices dentro do corpo antes, {depois:,} depois.".replace(",", "."))
 
+
+def girar_mechas(cab, G, n_mechas=10, margem=0.006):
+    """Divide a parte solta do cabelo em mechas e gira cada mecha inteira (a partir de onde
+    ela sai da cabeca) para frente/tras/fora ate parar de atravessar o corpo. O giro cresce
+    da raiz para a ponta, entao a mecha curva por cima do ombro sem se deformar."""
+    log("Ajustando as mechas em volta dos ombros...")
+    me = cab.data; n = len(me.vertices)
+    P = np.empty(n * 3); me.vertices.foreach_get("co", P); P = P.reshape(-1, 3)
+    W = np.zeros(n)
+    vg = cab.vertex_groups.get("balanco")
+    if vg:
+        gi = vg.index
+        for v in me.vertices:
+            for g in v.groups:
+                if g.group == gi: W[v.index] = g.weight
+    livre = np.where(W > 0.02)[0]
+    if len(livre) < 50:
+        return
+    X = P[livre]; Wl = W[livre]
+    # mechas: k-means na posicao (com mais peso na horizontal)
+    rng = np.random.default_rng(0)
+    feat = X * [1.0, 1.0, 0.35]
+    k = min(n_mechas, max(1, len(livre) // 500))
+    C = feat[rng.choice(len(feat), k, replace=False)]
+    for _ in range(12):
+        lab = np.argmin(((feat[:, None] - C[None]) ** 2).sum(-1), 1)
+        for c in range(k):
+            if (lab == c).any(): C[c] = feat[lab == c].mean(0)
+    def rot(ax, ay):
+        cx, sx, cy, sy = np.cos(ax), np.sin(ax), np.cos(ay), np.sin(ay)
+        Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]); Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+        return Ry @ Rx
+    D = np.zeros_like(X); peso_total = np.zeros(len(X))
+    angs = np.radians(np.arange(-70, 71, 5))
+    for c in range(k):
+        m = lab == c
+        if m.sum() < 20: continue
+        Xc = X[m]; Wc = Wl[m]
+        # pivo: onde a mecha sai da parte presa (vertices de peso baixo mais altos)
+        base = Wc < np.percentile(Wc, 15) + 1e-6
+        piv = Xc[base].mean(0)
+        t = np.clip(Wc, 0, 1)[:, None]
+        def aplicar(ax, ay):
+            R = rot(ax, ay)
+            Y = piv + ((Xc - piv) @ R.T)
+            return Xc + (Y - Xc) * t          # giro cresce para a ponta
+        s0 = _amostrar(G, Xc)
+        if (s0 < margem).mean() < 0.01:
+            continue
+        melhor = None
+        for ax in angs:                         # frente/tras
+            for ay in angs[::2]:                # para fora
+                Y = aplicar(ax, ay)
+                s = _amostrar(G, Y)
+                pen = np.clip(margem - s, 0, None)
+                custo = (pen ** 2).mean() * 1e5 + (ax ** 2 + ay ** 2) * 0.6
+                if melhor is None or custo < melhor[0]:
+                    melhor = (custo, ax, ay)
+        _, ax, ay = melhor
+        D[m] = aplicar(ax, ay) - Xc
+        log(f"  mecha {c + 1}: {np.degrees(ax):+.0f} graus frente/tras, {np.degrees(ay):+.0f} graus para fora")
+    # suaviza a fronteira entre mechas (media com vizinhos da malha, so nos livres)
+    full = np.zeros((n, 3)); full[livre] = D
+    E = np.empty(len(me.edges) * 2, dtype=np.int64); me.edges.foreach_get("vertices", E); E = E.reshape(-1, 2)
+    grau = np.zeros(n); np.add.at(grau, E[:, 0], 1); np.add.at(grau, E[:, 1], 1)
+    for _ in range(6):
+        soma = np.zeros((n, 3)); np.add.at(soma, E[:, 0], full[E[:, 1]]); np.add.at(soma, E[:, 1], full[E[:, 0]])
+        full = np.where((W > 0.02)[:, None], 0.5 * full + 0.5 * soma / np.maximum(grau, 1)[:, None], 0)
+    P2 = P + full
+    # empurrao final pequeno so no que sobrou dentro
+    idx = livre; s = _amostrar(G, P2[idx]); b = s < margem * 0.5
+    if b.any():
+        j = idx[b]; xs = P2[j]; e = SDF_PASSO
+        gr = np.stack([_amostrar(G, xs + d) - _amostrar(G, xs - d) for d in np.eye(3) * e], 1)
+        gr /= np.linalg.norm(gr, axis=1, keepdims=True) + 1e-9
+        P2[j] += gr * (margem * 0.5 - s[b])[:, None]
+    me.vertices.foreach_set("co", P2.astype(np.float32).ravel()); me.update()
+    dentro = int((_amostrar(G, P2[livre]) < 0).sum())
+    log(f"Mechas ajustadas; {dentro:,} vertices ainda encostando por dentro.".replace(",", "."))
+
 # ---------------------------------------------------------------- textura tingivel
 def textura_tingivel(cab):
     """Converte a cor base para tons de cinza (o jogo aplica a cor da paleta por cima)."""
