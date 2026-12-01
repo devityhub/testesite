@@ -263,6 +263,107 @@ def peso_cabeca(cab):
     vg = cab.vertex_groups.get("SKEL_Head") or cab.vertex_groups.new(name="SKEL_Head")
     vg.add(list(range(len(cab.data.vertices))), 1.0, 'REPLACE')
 
+
+# ---------------------------------------------------------------- assentar no corpo (ombros)
+SDF_PASSO = 0.005
+SDF_MIN = np.array([-0.32, -0.22, 0.15])
+SDF_MAX = np.array([0.32, 0.22, 0.92])
+
+def mapa_distancia(objs_corpo, cache=None):
+    """Grade 3D com a distancia (com sinal) ate a pele do ped. Negativo = dentro do corpo.
+    Leva alguns segundos na primeira vez; depois fica salva em `cache`."""
+    if cache and os.path.exists(cache):
+        return np.load(cache)
+    log("Calculando o mapa do corpo do ped (so na primeira vez)...")
+    bm = bmesh.new()
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in objs_corpo:
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); me.transform(o.matrix_world); bm.from_mesh(me); ev.to_mesh_clear()
+    bm.normal_update()
+    T = BVHTree.FromBMesh(bm)
+    dims = np.ceil((SDF_MAX - SDF_MIN) / SDF_PASSO).astype(int) + 1
+    G = np.empty(dims, dtype=np.float32)
+    for i in range(dims[0]):
+        x = SDF_MIN[0] + i * SDF_PASSO
+        for j in range(dims[1]):
+            y = SDF_MIN[1] + j * SDF_PASSO
+            for k in range(dims[2]):
+                p = Vector((x, y, SDF_MIN[2] + k * SDF_PASSO))
+                loc, nor, _, d = T.find_nearest(p, 0.2)
+                if loc is None:
+                    G[i, j, k] = 0.2
+                else:
+                    G[i, j, k] = d if (p - loc).dot(nor) >= 0 else -d
+    if cache:
+        np.save(cache, G)
+    return G
+
+def _amostrar(G, X):
+    """Interpolacao trilinear da grade G nas posicoes X (n,3)."""
+    u = (X - SDF_MIN) / SDF_PASSO
+    u = np.clip(u, 0, np.array(G.shape) - 1.001)
+    i0 = np.floor(u).astype(int); f = u - i0
+    out = np.zeros(len(X))
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (f[:, 0] if dx else 1 - f[:, 0]) * (f[:, 1] if dy else 1 - f[:, 1]) * (f[:, 2] if dz else 1 - f[:, 2])
+                out += w * G[i0[:, 0] + dx, i0[:, 1] + dy, i0[:, 2] + dz]
+    return out
+
+def assentar_no_corpo(cab, G, margem=0.005, iteracoes=160, gravidade=1.0):
+    """Fisica simples (position based dynamics) direto na malha do cabelo:
+    gravidade nas partes livres + comprimento das arestas preservado (a mecha dobra, nao estica)
+    + memoria de forma + colisao com o corpo pelo mapa de distancia G."""
+    log("Assentando o cabelo nos ombros (gravidade + colisao)...")
+    me = cab.data; n = len(me.vertices)
+    P0 = np.empty(n * 3); me.vertices.foreach_get("co", P0); P0 = P0.reshape(-1, 3)
+    W = np.zeros(n)
+    vg = cab.vertex_groups.get("balanco")
+    if vg:
+        gi = vg.index
+        for v in me.vertices:
+            for g in v.groups:
+                if g.group == gi: W[v.index] = g.weight
+    E = np.empty(len(me.edges) * 2, dtype=np.int64); me.edges.foreach_get("vertices", E); E = E.reshape(-1, 2)
+    L0 = np.linalg.norm(P0[E[:, 1]] - P0[E[:, 0]], axis=1)
+    inv = np.where(W > 0.02, 1.0, 0.0)            # massa inversa: 0 = preso na cabeca
+    livre = inv > 0
+    grau = np.zeros(n); np.add.at(grau, E[:, 0], 1); np.add.at(grau, E[:, 1], 1)
+    grau = np.maximum(grau, 1)[:, None]
+    X = P0.copy()
+    h = 1.0 / np.array(G.shape)                   # para o gradiente
+    antes = int((_amostrar(G, P0[livre]) < 0).sum())
+    for it in range(iteracoes):
+        # gravidade (mais nas pontas) + memoria de forma (mais perto da raiz)
+        X[livre, 2] -= 0.0012 * gravidade * W[livre]
+        X[livre] += (P0[livre] - X[livre]) * (0.02 + 0.10 * (1 - W[livre]))[:, None]
+        # comprimento das arestas (algumas passadas)
+        for _ in range(3):
+            d = X[E[:, 1]] - X[E[:, 0]]
+            L = np.linalg.norm(d, axis=1) + 1e-9
+            wsum = inv[E[:, 0]] + inv[E[:, 1]]
+            c = ((L - L0) / L / np.maximum(wsum, 1e-9))[:, None] * d
+            acc = np.zeros_like(X)
+            np.add.at(acc, E[:, 0], c * inv[E[:, 0]][:, None])
+            np.add.at(acc, E[:, 1], -c * inv[E[:, 1]][:, None])
+            X += 0.9 * acc / grau
+        # colisao com o corpo
+        idx = np.where(livre)[0]
+        s = _amostrar(G, X[idx])
+        bate = s < margem
+        if bate.any():
+            j = idx[bate]; xs = X[j]
+            e = SDF_PASSO
+            gx = _amostrar(G, xs + [e, 0, 0]) - _amostrar(G, xs - [e, 0, 0])
+            gy = _amostrar(G, xs + [0, e, 0]) - _amostrar(G, xs - [0, e, 0])
+            gz = _amostrar(G, xs + [0, 0, e]) - _amostrar(G, xs - [0, 0, e])
+            gr = np.stack([gx, gy, gz], 1); gr /= np.linalg.norm(gr, axis=1, keepdims=True) + 1e-9
+            X[j] += gr * (margem - s[bate])[:, None]
+    depois = int((_amostrar(G, X[livre]) < 0).sum())
+    me.vertices.foreach_set("co", X.astype(np.float32).ravel()); me.update()
+    log(f"Ombros: {antes:,} vertices dentro do corpo antes, {depois:,} depois.".replace(",", "."))
+
 # ---------------------------------------------------------------- textura tingivel
 def textura_tingivel(cab):
     """Converte a cor base para tons de cinza (o jogo aplica a cor da paleta por cima)."""
