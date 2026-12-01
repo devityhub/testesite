@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provador de Cabelo FiveM</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<!-- barra de menus -->
+<header id="menubar">
+  <div class="logo">PC<span>5M</span></div>
+  <div class="menu" data-menu="arquivo">Arquivo
+    <div class="dropdown">
+      <button data-acao="abrir">Abrir modelo (.glb)… <kbd>Ctrl+O</kbd></button>
+      <button data-acao="meshy">Gerar com Meshy…</button>
+      <hr>
+      <button data-acao="exportar">Exportar <kbd>Ctrl+E</kbd></button>
+      <button data-acao="pasta">Abrir pasta de exportados</button>
+      <hr>
+      <button data-acao="config">Configurações…</button>
+    </div>
+  </div>
+  <div class="menu" data-menu="exibir">Exibir
+    <div class="dropdown">
+      <button data-acao="vista-frente">Frente <kbd>1</kbd></button>
+      <button data-acao="vista-tras">Trás <kbd>2</kbd></button>
+      <button data-acao="vista-lado">Lado <kbd>3</kbd></button>
+      <button data-acao="vista-34">3/4 <kbd>4</kbd></button>
+      <hr>
+      <button data-acao="toggle-pesos">Mostrar pesos de balanço <kbd>P</kbd></button>
+      <button data-acao="toggle-corpo">Mostrar/ocultar ped</button>
+    </div>
+  </div>
+  <div class="menu" data-menu="ajuda">Ajuda
+    <div class="dropdown">
+      <button data-acao="ajuda">Como usar</button>
+    </div>
+  </div>
+  <div id="titulo-doc">Sem modelo</div>
+</header>
+
+<!-- barra de opcoes da ferramenta -->
+<div id="optbar"><span id="opt-texto">Girar câmera: arraste com o botão esquerdo · roda do mouse = zoom · botão direito = mover</span></div>
+
+<main id="area">
+  <!-- ferramentas -->
+  <nav id="toolbar">
+    <button class="tool ativo" data-tool="camera" title="Girar câmera (V)">
+      <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8"/><path d="M20 4v4h-4"/><circle cx="12" cy="12" r="2"/></svg></button>
+    <button class="tool" data-tool="mover" title="Mover cabelo (M)">
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+    <button class="tool" data-tool="escala" title="Escalar cabelo (S)">
+      <svg viewBox="0 0 24 24"><rect x="4" y="10" width="10" height="10"/><path d="M10 4h10v10M14 10l6-6"/></svg></button>
+    <button class="tool" data-tool="girar" title="Girar cabelo (R)">
+      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button>
+    <div class="sep"></div>
+    <button class="tool" data-tool="balanco" title="Testar balanço (B)">
+      <svg viewBox="0 0 24 24"><path d="M12 3v6"/><circle cx="12" cy="12" r="3"/><path d="M8 20c1-3 2-5 4-5s3 2 4 5"/></svg></button>
+    <button class="tool" data-tool="pesos" title="Ver pesos de balanço (P)">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 14h16M4 9h16"/></svg></button>
+  </nav>
+
+  <!-- viewport 3D -->
+  <section id="viewport">
+    <div id="vazio">
+      <div class="vazio-box">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <p><b>Arraste um .glb do Meshy aqui</b></p>
+        <p>ou <a href="#" data-acao="abrir">abrir arquivo</a> · <a href="#" data-acao="meshy">gerar com Meshy</a></p>
+      </div>
+    </div>
+    <div id="legenda-pesos" hidden><span>preso</span><i></i><span>balança</span></div>
+    <div id="vista-rotulo">3/4</div>
+  </section>
+
+  <!-- paineis -->
+  <aside id="paineis">
+    <details class="painel" open>
+      <summary>Encaixe</summary>
+      <div class="corpo">
+        <div class="info" id="info-encaixe">Abra um modelo para encaixar no mp_f_freemode_01.</div>
+        <label class="slider">Escala <output id="o-s">100%</output><input type="range" id="a-s" min="80" max="120" step="0.5" value="100"></label>
+        <label class="slider">Lado (X) <output id="o-x">0 mm</output><input type="range" id="a-x" min="-30" max="30" step="0.5" value="0"></label>
+        <label class="slider">Frente/trás (Y) <output id="o-y">0 mm</output><input type="range" id="a-y" min="-30" max="30" step="0.5" value="0"></label>
+        <label class="slider">Altura (Z) <output id="o-z">0 mm</output><input type="range" id="a-z" min="-30" max="30" step="0.5" value="0"></label>
+        <label class="slider">Giro <output id="o-rz">0°</output><input type="range" id="a-rz" min="-25" max="25" step="0.5" value="0"></label>
+        <button class="btn" id="btn-reset">Voltar ao encaixe automático</button>
+      </div>
+    </details>
+    <details class="painel" open>
+      <summary>Balanço (física)</summary>
+      <div class="corpo">
+        <div class="seg" id="seg-balanco">
+          <button data-v="nenhum">Nenhum</button><button data-v="pouco">Pouco</button><button data-v="medio" class="ativo">Médio</button><button data-v="bastante">Bastante</button>
+        </div>
+        <button class="btn" id="btn-testar">▶ Testar movimento</button>
+        <label class="check"><input type="checkbox" id="c-pesos"> Ver o que balança (pesos)</label>
+        <div class="info">A prévia simula a cabeça virando. No jogo, o balanço é feito pelo cloth do GTA.</div>
+      </div>
+    </details>
+    <details class="painel" open>
+      <summary>Exportação</summary>
+      <div class="corpo">
+        <label class="campo">Nome <input type="text" id="e-nome" value="cabelo_meshy"></label>
+        <label class="slider">Triângulos <output id="o-tris">25.000</output><input type="range" id="e-tris" min="5000" max="60000" step="1000" value="25000"></label>
+        <label class="campo">Textura <select id="e-tex"><option>512</option><option selected>1024</option><option>2048</option></select></label>
+        <label class="check"><input type="checkbox" id="e-ting" checked> Tingível (aceita todas as cores no jogo)</label>
+        <button class="btn primario" id="btn-exportar">Exportar</button>
+      </div>
+    </details>
+    <details class="painel" open>
+      <summary>Camadas</summary>
+      <div class="corpo camadas">
+        <div class="camada"><button class="olho" data-camada="cabelo" title="Mostrar/ocultar">●</button> Cabelo</div>
+        <div class="camada"><button class="olho" data-camada="ped" title="Mostrar/ocultar">●</button> mp_f_freemode_01</div>
+      </div>
+    </details>
+  </aside>
+</main>
+
+<!-- barra de status -->
+<footer id="statusbar">
+  <span id="st-etapa">Iniciando…</span>
+  <div id="st-barra"><i></i></div>
+  <span id="st-log" title="Clique para ver o registro"></span>
+  <span id="st-tris"></span>
+</footer>
+<pre id="painel-log" hidden></pre>
+
+<!-- dialogos -->
+<dialog id="dlg-config">
+  <form method="dialog">
+    <h2>Configurações</h2>
+    <label class="campo col">Caminho do Provador_FiveM.blend
+      <input type="text" id="cfg-prov" placeholder="C:\Users\voce\Documents\ped_base_gta\Provador_FiveM.blend"></label>
+    <p class="dica">Usado só para pegar a cabeça e o corpo do ped. Fica tudo no seu computador.</p>
+    <label class="campo col">Chave da API do Meshy (opcional)
+      <input type="password" id="cfg-chave" placeholder="msy_..."></label>
+    <p class="dica" id="cfg-chave-status"></p>
+    <menu><button value="cancel" class="btn">Cancelar</button><button id="cfg-salvar" value="ok" class="btn primario">Salvar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-meshy">
+  <form method="dialog">
+    <h2>Gerar com Meshy</h2>
+    <label class="campo col">Imagem de referência do cabelo <input type="file" id="mz-img" accept="image/png,image/jpeg"></label>
+    <img id="mz-prev" alt="" hidden>
+    <label class="slider">Polígonos pedidos ao Meshy <output id="o-mzp">30.000</output><input type="range" id="mz-poli" min="10000" max="100000" step="5000" value="30000"></label>
+    <p class="dica">Gasta créditos da sua conta Meshy. Pedir poucos polígonos já evita modelos gigantes.</p>
+    <menu><button value="cancel" class="btn">Cancelar</button><button id="mz-gerar" value="ok" class="btn primario">Gerar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-ajuda">
+  <form method="dialog">
+    <h2>Como usar</h2>
+    <ol>
+      <li><b>Arquivo → Abrir modelo</b> (ou arraste o .glb). O app reduz, encaixa na cabeça do ped e calcula o balanço sozinho.</li>
+      <li>Se precisar, ajuste no painel <b>Encaixe</b> ou com as ferramentas Mover/Escalar/Girar.</li>
+      <li>Escolha o <b>Balanço</b> e clique em <b>Testar movimento</b>.</li>
+      <li><b>Exportar</b> gera .blend, .fbx, .glb e texturas na pasta <i>exportados</i>.</li>
+    </ol>
+    <menu><button value="ok" class="btn primario">Entendi</button></menu>
+  </form>
+</dialog>
+
+<input type="file" id="arquivo" accept=".glb,.gltf" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# arquivos de trabalho e resultados ficam so na maquina
+dados/
+exportados/
+config.json
+blender.txt
+__pycache__/
