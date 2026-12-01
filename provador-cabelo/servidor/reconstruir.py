@@ -115,15 +115,15 @@ def raizes(cabeca, g, occ, n=1800, seed=3):
         hit = HEAD.ray_cast(P.CRANIO, d)[0]
         if hit is None: continue
         nr = (hit - P.CRANIO).normalized()
-        teste = np.array([hit + nr * 0.006, hit + nr * 0.012])
-        if g.amostrar(occ, teste).max() < 0.25:
+        teste = np.array([hit + nr * k for k in (0.004, 0.008, 0.013, 0.019, 0.026)])
+        if g.amostrar(occ, teste).max() < 0.15:
             continue
         pts.append(np.array(hit + nr * 0.0015)); nors.append(np.array(nr))
     P.log(f"{len(pts)} raizes plantadas no couro cabeludo.")
     return np.array(pts), np.array(nors)
 
 # ------------------------------------------------------------------ 3. crescer
-def crescer_fios(R, N, g, occ, T, G, passo=0.003, max_passos=260, margem=0.004, contornar=True, orcamento=None):
+def crescer_fios(R, N, g, occ, T, G, passo=0.003, max_passos=260, margem=0.004, contornar=True, orcamento=None, lado_frente=0.5, max_queda=0.13):
     """Faz todos os fios andarem juntos pelo campo. Retorna lista de arrays (pontos de cada fio)."""
     n = len(R)
     p = R.copy()
@@ -133,7 +133,7 @@ def crescer_fios(R, N, g, occ, T, G, passo=0.003, max_passos=260, margem=0.004, 
     d0 = d0 * np.sign((d0 * ref).sum(1, keepdims=True) + 1e-9)
     prev = _norm(d0 * 0.7 + N * 0.3)
     vivo = np.ones(n, bool); fora = np.zeros(n, int); livre = np.zeros(n, bool)
-    comp = np.zeros(n)
+    comp = np.zeros(n); queda = np.zeros(n)
     trilhas = [[p[i].copy()] for i in range(n)]
     baixo = np.array([0, 0, -1.0])
     for s in range(max_passos):
@@ -150,7 +150,8 @@ def crescer_fios(R, N, g, occ, T, G, passo=0.003, max_passos=260, margem=0.004, 
         # fios que ja sairam pelo corpo: caem com gravidade
         L = livre[I]
         if L.any():
-            dirn[L] = _norm(0.55 * prev[I][L] + 0.8 * baixo)
+            sdl = P._amostrar(G, pi[L])
+            dirn[L] = _norm(0.55 * prev[I][L] + 0.8 * baixo + np.array([0, -1.0, 0]) * lado_frente * (sdl < 0.02)[:, None])
         q = pi + dirn * passo
         if contornar:
             sd = P._amostrar(G, q)
@@ -161,23 +162,24 @@ def crescer_fios(R, N, g, occ, T, G, passo=0.003, max_passos=260, margem=0.004, 
                 gr = _norm(gr)
                 dd = dirn[bate]
                 dd = dd - gr * np.minimum((dd * gr).sum(1, keepdims=True), 0)    # desliza na pele
-                dd = _norm(dd + gr * 0.25 + baixo * 0.3)
+                frente = np.array([0, -1.0, 0]) * (qs[:, 2] < 0.60)[:, None]
+                dd = _norm(dd + gr * 0.25 + baixo * 0.3 + frente * lado_frente)
                 dirn[bate] = dd
                 q[bate] = pi[bate] + dd * passo
                 sd2 = P._amostrar(G, q[bate])
                 q[bate] += gr * np.clip(margem - sd2, 0, None)[:, None]
                 # so vira 'queda livre' quando bate no corpo abaixo do queixo (ombros/costas/peito)
                 livre[I[bate]] |= q[bate][:, 2] < 0.60
-        p[I] = q; prev[I] = dirn; comp[I] += passo
+        p[I] = q; prev[I] = dirn; comp[I] += passo; queda[I] += passo * livre[I]
         for j, i in enumerate(I):
             trilhas[i].append(q[j].copy())
         # parada: saiu do molde (so conta enquanto ainda esta no molde) ou acabou o comprimento
         fora[I] = np.where((o < 0.18) & ~livre[I], fora[I] + 1, 0)
         acabou = fora[I] > 3
-        # nunca na frente do rosto
-        acabou |= (q[:, 1] < -0.075) & (q[:, 2] > 0.55) & (q[:, 2] < 0.80) & (np.abs(q[:, 0]) < 0.075)
+
         if orcamento is not None:
             acabou |= comp[I] >= orcamento[I]
+        acabou |= queda[I] > max_queda
         vivo[I[acabou]] = False
     # tira o finalzinho que ficou fora do molde
     out = []
