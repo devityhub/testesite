@@ -1,5 +1,6 @@
 # Encaixa o cabelo na cabeca do manequim Classic do Roblox (cabeca dentro da touca, franja acima dos olhos).
-# Uso: python ajustar_na_cabeca.py -- <ClassicMannequin.fbx> <cabelo.fbx> <pasta_saida> <nome> [escala_xy] [escala_z] [folga]
+# Uso: python ajustar_na_cabeca.py -- <ClassicMannequin.fbx> <cabelo.fbx> <pasta_saida> <nome> [escala_xy] [escala_z] [folga] [giro_graus] [x_simetria]
+# Este cabelo: escala_xy 3.8, escala_z 3.2, folga 0.04, giro -22, x_simetria 0.024
 import bpy, sys, os, math, json
 import numpy as np
 from mathutils import Vector, Matrix
@@ -10,6 +11,8 @@ MAN, HAIR, OUT, NAME = argv[:4]
 SXY = float(argv[4]) if len(argv) > 4 else 3.3
 SZ = float(argv[5]) if len(argv) > 5 else SXY
 MARG = float(argv[6]) if len(argv) > 6 else 0.07
+YAW = float(argv[7]) if len(argv) > 7 else 0.0   # giro em torno do eixo vertical para endireitar o cabelo
+X0 = float(argv[8]) if len(argv) > 8 else None   # plano de simetria do cabelo (unidades do arquivo, depois do giro)
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=MAN)
@@ -25,7 +28,7 @@ for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
 hair.parent = None
 # frente do cabelo (+X) -> frente do manequim (-Y); escala
-M0 = Matrix.Diagonal((SXY, SXY, SZ, 1)) @ Matrix.Rotation(math.radians(-90), 4, 'Z') @ hair.matrix_world
+M0 = Matrix.Diagonal((SXY, SXY, SZ, 1)) @ Matrix.Rotation(math.radians(YAW), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'Z') @ hair.matrix_world
 hair.data.transform(M0)
 hair.matrix_world = Matrix.Identity(4)
 hair.data.update()
@@ -45,7 +48,7 @@ o_c = Vector(((HV[:, 0].min() + HV[:, 0].max()) / 2, (HV[:, 1].min() + HV[:, 1].
 ztop = HV[:, 2].max()
 # centro da touca em x: centroide da parte alta
 hi = RV[RV[:, 2] > RV[:, 2].min() + 0.75 * (RV[:, 2].max() - RV[:, 2].min())]
-tx = -float(hi[:, 0].mean())
+tx = -float(hi[:, 0].mean()) if X0 is None else -X0 * SXY
 N = 1400
 dome, back = [], []
 for i in range(N):
