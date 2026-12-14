@@ -132,11 +132,43 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 @media (max-width:720px){.dlg-box{grid-template-columns:1fr}.dlg-art{min-height:170px}.dlg-txt{padding:22px 22px 24px}.dlg h3{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.dlg[open] .dlg-box,.dlg[open]::backdrop{animation:none}}
 /* abas dos produtos */
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tab{min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.2);border-radius:0;background:transparent;color:#c9c9cf;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background-color .16s,color .16s,border-color .16s}
-.tab:hover{color:#fff;border-color:rgba(255,255,255,.5)}
-.tab[aria-selected="true"]{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a}
-.tab:focus-visible{outline-offset:-4px}.tab[aria-selected="true"]:focus-visible{outline-color:#0a0a0a}
+:root{--rail:0px}
+.rail{font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail-a{display:flex;align-items:center;min-height:40px;color:#a9a9b0;text-decoration:none;white-space:nowrap;transition:color .16s,background-color .16s}
+.rail-a:hover,.rail-a.in,.rail-a[aria-current]{color:#fff}
+.rail-a:focus-visible{outline-offset:-3px}
+@keyframes irisv{to{background-position:50% 100%}}
+@media (min-width:1100px){
+:root{--rail:208px}
+#topo{padding-left:var(--rail)}
+.hbrand{visibility:hidden}
+.rail{position:fixed;left:0;top:0;bottom:0;z-index:30;width:var(--rail);box-sizing:border-box;display:flex;flex-direction:column;padding:22px 0 26px;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-right:1px solid rgba(255,255,255,.12)}
+.rail-brand{padding:0 26px;font:400 15px/1.4 Fredoka,sans-serif;letter-spacing:.22em;color:#fff;text-decoration:none}
+.rail .rail-list{margin-top:38px}
+.rail-a{padding:0 26px}
+.rail-a[aria-current]{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.09))}
+.rail-g>ul{margin-left:32px}
+.rail-g>ul>li{position:relative}
+.rail-g>ul>li::before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.22)}
+.rail-g>ul>li:last-child::before{bottom:50%}
+.rail-g>ul>li::after{content:'';position:absolute;left:0;top:50%;width:11px;border-top:1px solid rgba(255,255,255,.22)}
+.rail-a.sub{min-height:36px;padding:0 14px 0 20px;font-size:11px}
+.rail-ind{position:absolute;right:-2px;top:0;width:3px;height:40px;background:linear-gradient(180deg,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6);background-size:100% 200%;animation:irisv 2.6s linear infinite;transition:transform .38s cubic-bezier(.2,.8,.2,1),height .2s;opacity:0}
+.rail-ind.on{opacity:1}
+}
+@media (max-width:1099px){
+.rail{position:sticky;top:0;z-index:30;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;padding:0 clamp(8px,2vw,28px);background:rgba(10,10,10,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12)}
+.rail::-webkit-scrollbar{display:none}
+.rail-brand,.rail-ind{display:none}
+.rail-list,.rail-g,.rail-g>ul{display:flex;align-items:stretch}
+.rail-a{min-height:46px;padding:0 12px;font-size:11px}
+.rail-a[aria-current]{box-shadow:inset 0 -2px 0 #fff}
+.rail-g{margin:0 6px;padding:0 4px;border-left:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14)}
+.rail-g>.rail-a{color:#85858d}
+}
+@media (prefers-reduced-motion:reduce){.rail-ind{animation:none;transition:none}}
+.tabp-col{display:flex;flex-direction:column;gap:56px}
 .tabp[hidden]{display:none}
 .tabp:not([hidden]){animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
 .soon{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:640px;padding:34px 32px;background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
@@ -150,15 +182,25 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <canvas class="bg" id="bg" aria-hidden="true"></canvas>
 <div id="topo" style="position:relative; z-index:1; min-height:100vh; background:transparent; color:#f2f2f2; font-family:Figtree, system-ui, sans-serif; overflow-x:clip">
 
+<nav class="rail" id="rail" aria-label="Menu do site">
+<a class="rail-brand" href="#topo">DEVITY</a>
+<ul class="rail-list">
+<li><a class="rail-a" href="#topo" data-go="inicio">Início</a></li>
+<li class="rail-g"><a class="rail-a" href="#scripts" data-go="fivem">FiveM</a>
+<ul>
+<li><a class="rail-a sub" href="#scripts" data-cat="scripts">Scripts</a></li>
+<li><a class="rail-a sub" href="#scripts" data-cat="abertos">Scripts abertos</a></li>
+<li><a class="rail-a sub" href="#scripts" data-cat="roupas">Roupas</a></li>
+</ul></li>
+<li><a class="rail-a" href="#encomendas" data-go="encomendas">Encomendas</a></li>
+</ul>
+<span class="rail-ind" aria-hidden="true"></span>
+</nav>
+
 <header style="padding:22px clamp(20px,3vw,40px) 0">
 <nav style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:16px">
-<div style="display:flex; flex-direction:column; gap:10px">
+<div class="hbrand">
 <a href="#topo" style="font-family:Fredoka, sans-serif; font-size:15px; letter-spacing:.22em; color:#ffffff; text-decoration:none">DEVITY</a>
-<div style="display:flex; flex-wrap:wrap; gap:18px; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em">
-<a href="#scripts" style="color:#b7b7b7; text-decoration:none">SCRIPTS</a>
-<a href="#mundo" style="color:#b7b7b7; text-decoration:none">MUNDO</a>
-<a href="#encomendas" style="color:#b7b7b7; text-decoration:none">ENCOMENDAS</a>
-</div>
 </div>
 <div class="navc" style="display:flex; flex-direction:column; align-items:center; gap:8px">
 <div style="border:1px solid rgba(255,255,255,.35); padding:6px 14px; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.18em; color:#e7e7e7">[ MUDE A REALIDADE ]</div>
@@ -238,26 +280,19 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 
 <section id="scripts" style="padding:120px clamp(20px,3vw,40px); background:rgba(10,10,10,.8)">
 <div style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:56px">
+<div class="tabp tabp-col" id="painel-scripts">
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:28px">
 <div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:18px">
-<div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.18em; color:#c9c9c9">[ 01 — SCRIPTS ]</div>
 <h2 style="margin:0; font-weight:500; font-size:clamp(32px,4.2vw,56px); line-height:1.06; letter-spacing:-.035em; color:#ffffff">Scripts que já nascem <span style="color:#8d8d93">prontos</span> pra sua cidade.</h2>
 </div>
 <p style="flex:1 1 300px; max-width:400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">Cada script sai em duas versões — Escrow protegida ou Open Source pra você mexer à vontade. A compra é feita direto pela Tebex.</p>
 </div>
-<div class="tabs" role="tablist" aria-label="Tipos de produto">
-<button type="button" class="tab" role="tab" id="tab-scripts" aria-controls="painel-scripts" aria-selected="true">Scripts</button>
-<button type="button" class="tab" role="tab" id="tab-abertos" aria-controls="painel-abertos" aria-selected="false" tabindex="-1">Scripts abertos</button>
-<button type="button" class="tab" role="tab" id="tab-roupas" aria-controls="painel-roupas" aria-selected="false" tabindex="-1">Roupas</button>
-</div>
-<div class="tabp" id="painel-scripts" role="tabpanel" aria-labelledby="tab-scripts">
 <div style="display:flex; flex-wrap:wrap; gap:20px">
 <article style="flex:1 1 300px; min-width:0; padding:1px; background:rgba(255,255,255,.16); clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))">
 <div style="height:100%; box-sizing:border-box; background:#0b0b0b; clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); display:flex; flex-direction:column">
 <div style="position:relative; height:210px; overflow:hidden; background:radial-gradient(120% 90% at 50% 100%, #212121 0%, #0b0b0b 70%)">
 <svg viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%"><defs><linearGradient id="rv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3d3d3"></stop><stop offset=".5" stop-color="#c1c1c1"></stop><stop offset="1" stop-color="#d3d3d3"></stop></linearGradient><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".6" stop-color="#e4e4e4"></stop><stop offset="1" stop-color="#e3e3e3"></stop></linearGradient></defs><path class="pulse" style="animation-delay:0.00s" d="M174.6,46.6 A22,22 0 0 1 205.4,46.6" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.90"></path><path class="pulse" style="animation-delay:0.35s" d="M163.4,35.4 A38,38 0 0 1 216.6,35.4" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.75"></path><path class="pulse" style="animation-delay:0.70s" d="M152.2,24.2 A54,54 0 0 1 227.8,24.2" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.60"></path><path class="pulse" style="animation-delay:1.05s" d="M141,13 A70,70 0 0 1 239,13" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.45"></path><path class="pulse" style="animation-delay:1.40s" d="M129.8,1.8 A86,86 0 0 1 250.2,1.8" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.30"></path><path d="M190,62 V104" stroke="#e6e6e6" stroke-width="3" stroke-linecap="round"></path><rect x="158" y="100" width="44" height="78" rx="10" fill="url(#rb)"></rect><rect x="166" y="110" width="28" height="18" rx="3" fill="#171717"></rect><text x="180" y="122.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#c9c9c9">CH 01</text><path d="M168,140 H192 M168,146 H192 M168,152 H192 M168,158 H192" stroke="#b5b5b5" stroke-width="1.4" stroke-linecap="round"></path><circle cx="190" cy="62" r="3.5" fill="#ffffff"></circle></svg>
 <div style="position:absolute; left:16px; top:14px; font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.16em; color:#a6a6a6">RADIO.LUA</div>
-<div style="position:absolute; right:16px; top:14px; font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.16em; color:#c9c9c9">01</div>
 </div>
 <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:14px; flex:1">
 <div style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.16em; color:#c9c9c9">PRIMEIRO LANÇAMENTO</div>
@@ -273,7 +308,6 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <div style="position:relative; height:210px; overflow:hidden; background:radial-gradient(120% 90% at 50% 100%, #212121 0%, #0b0b0b 70%)">
 <svg viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%"><rect x="70" y="40" width="240" height="140" rx="10" fill="#121212" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".22"></rect><rect x="70" y="40" width="30" height="140" rx="10" fill="#ffffff" fill-opacity=".04"></rect><rect x="79" y="56" width="12" height="12" rx="3" fill="#c1c1c1" fill-opacity=".8"></rect><rect x="79" y="76" width="12" height="12" rx="3" fill="#ffffff" fill-opacity=".2"></rect><rect x="79" y="96" width="12" height="12" rx="3" fill="#ffffff" fill-opacity=".2"></rect><rect x="79" y="116" width="12" height="12" rx="3" fill="#ffffff" fill-opacity=".2"></rect><circle cx="122" cy="74" r="7" fill="#262626" stroke="#ffffff" stroke-opacity=".25"></circle><rect x="136" y="69" width="150" height="4" rx="2" fill="#ffffff" fill-opacity=".08"></rect><rect x="136" y="69" width="120" height="4" rx="2" fill="#d3d3d3"></rect><rect x="136" y="77" width="40" height="3" rx="1.5" fill="#ffffff" fill-opacity=".18"></rect><circle cx="122" cy="98" r="7" fill="#262626" stroke="#ffffff" stroke-opacity=".25"></circle><rect x="136" y="93" width="150" height="4" rx="2" fill="#ffffff" fill-opacity=".08"></rect><rect x="136" y="93" width="86" height="4" rx="2" fill="#c1c1c1"></rect><rect x="136" y="101" width="49" height="3" rx="1.5" fill="#ffffff" fill-opacity=".18"></rect><circle cx="122" cy="122" r="7" fill="#262626" stroke="#ffffff" stroke-opacity=".25"></circle><rect x="136" y="117" width="150" height="4" rx="2" fill="#ffffff" fill-opacity=".08"></rect><rect x="136" y="117" width="140" height="4" rx="2" fill="#d3d3d3"></rect><rect x="136" y="125" width="58" height="3" rx="1.5" fill="#ffffff" fill-opacity=".18"></rect><circle cx="122" cy="146" r="7" fill="#262626" stroke="#ffffff" stroke-opacity=".25"></circle><rect x="136" y="141" width="150" height="4" rx="2" fill="#ffffff" fill-opacity=".08"></rect><rect x="136" y="141" width="64" height="4" rx="2" fill="#c9c9c9"></rect><rect x="136" y="149" width="67" height="3" rx="1.5" fill="#ffffff" fill-opacity=".18"></rect><circle cx="272" cy="152" r="16" fill="none" stroke="#ffffff" stroke-opacity=".2"></circle><circle cx="272" cy="152" r="8" fill="none" stroke="#ffffff" stroke-opacity=".15"></circle><path class="pulse" d="M272,152 L284,142" stroke="#c9c9c9" stroke-width="1.5"></path></svg>
 <div style="position:absolute; left:16px; top:14px; font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.16em; color:#a6a6a6">PAINEL.LUA</div>
-<div style="position:absolute; right:16px; top:14px; font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.16em; color:#c9c9c9">02</div>
 </div>
 <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:14px; flex:1">
 <div style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.16em; color:#c9c9c9">ORGANIZAÇÕES</div>
@@ -304,11 +338,11 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 </article>
 </div>
 </div>
-<div class="tabp" id="painel-abertos" role="tabpanel" aria-labelledby="tab-abertos" hidden>
+<div class="tabp" id="painel-abertos" hidden>
 <div class="soon"><span class="soon-k">EM BREVE</span><h3>Scripts abertos</h3><p>Ainda não há scripts abertos publicados aqui. Quando saírem, aparecem nesta aba; os avisos chegam primeiro no Discord.</p>
 <a class="ghost" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; min-height:44px; padding:0 22px; text-decoration:none">Entrar no Discord</a></div>
 </div>
-<div class="tabp" id="painel-roupas" role="tabpanel" aria-labelledby="tab-roupas" hidden>
+<div class="tabp" id="painel-roupas" hidden>
 <div class="soon"><span class="soon-k">EM BREVE</span><h3>Roupas</h3><p>Ainda não há roupas publicadas aqui. Quando saírem, aparecem nesta aba; os avisos chegam primeiro no Discord.</p>
 <a class="ghost" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; min-height:44px; padding:0 22px; text-decoration:none">Entrar no Discord</a></div>
 </div>
@@ -318,7 +352,6 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <section id="encomendas" style="padding:40px clamp(20px,3vw,40px) 140px; background:rgba(10,10,10,.8)">
 <div style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:56px; align-items:center">
 <div style="flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:20px">
-<div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.18em; color:#c9c9c9">[ 02 — SOB ENCOMENDA ]</div>
 <h2 style="margin:0; font-weight:500; font-size:clamp(32px,4.2vw,56px); line-height:1.06; letter-spacing:-.035em; color:#ffffff">Precisa de um script <span style="color:#8d8d93">só seu</span>?</h2>
 <p style="margin:0; max-width:460px; font-size:15.5px; line-height:1.65; color:#b7b7b7">Programo sob medida para o seu servidor. Você conta a ideia, a gente fecha as horas e eu transformo em código.</p>
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin-top:6px">
@@ -411,7 +444,7 @@ const homeBg = (() => {
     cols.forEach((c, i) => { for (let r = 0; r < rows; r++) b.fillText(glyph[i][r], c.x, r * STEP + STEP / 2); });
   }
   function frame(now) {
-    const t = (now - t0) / 1000, M = window.mapT, e = M ? M.e : 0, R0 = Math.min(W * 0.44, H * 0.62), vis = M ? M.vis : 1, cx = W / 2 + ((M ? M.x : 0) - W / 2) * e, cy = H * 0.54 + ((M ? M.y : 0) - H * 0.54) * e, R = R0 + ((M ? M.r : R0) - R0) * e, box = M && M.box; // ao rolar, o mundo encolhe e vai para dentro da tela do computador
+    const t = (now - t0) / 1000, M = window.mapT, e = M ? M.e : 0, RW = window.railW || 0, C0 = (W + RW) / 2, R0 = Math.min((W - RW) * 0.44, H * 0.62), vis = M ? M.vis : 1, cx = C0 + ((M ? M.x : 0) - C0) * e, cy = H * 0.54 + ((M ? M.y : 0) - H * 0.54) * e, R = R0 + ((M ? M.r : R0) - R0) * e, box = M && M.box; // ao rolar, o mundo encolhe e vai para dentro da tela do computador
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (!base) drawBase(); g.drawImage(base, 0, 0, W, H);
     // chuva de códigos: cada coluna tem uma cabeça clara que desce e um rastro que apaga; dentro do mundo ela fica mais fraca
@@ -597,12 +630,30 @@ setHrs(5);
   dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (from) from.focus({ preventScroll: true }); });
 })();
 
-// abas dos produtos: clique ou setas do teclado
+// menu do site: leva às seções, troca o tipo de produto e marca onde a pessoa está
 (() => {
-  const tabs = [...document.querySelectorAll('.tabs .tab')]; if (!tabs.length) return;
-  const pick = (t, focus) => { for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } if (focus) t.focus(); };
-  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t));
-    t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
+  const rail = document.getElementById('rail'); if (!rail) return;
+  const links = [...rail.querySelectorAll('.rail-a')], ind = rail.querySelector('.rail-ind'), grp = rail.querySelector('[data-go="fivem"]');
+  const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secE = document.getElementById('encomendas');
+  const panels = { scripts: 'painel-scripts', abertos: 'painel-abertos', roupas: 'painel-roupas' }, wide = matchMedia('(min-width:1100px)');
+  let cat = 'scripts', cur = null, lock = 0, raf = 0;
+  const place = () => { window.railW = wide.matches ? rail.offsetWidth : 0; if (!cur) return;
+    const r = cur.getBoundingClientRect(), o = rail.getBoundingClientRect();
+    if (wide.matches) { ind.style.height = r.height + 'px'; ind.style.transform = `translateY(${r.top - o.top}px)`; ind.classList.add('on'); }
+    else rail.scrollTo({ left: rail.scrollLeft + r.left - o.left - (rail.clientWidth - r.width) / 2 }); };
+  const mark = (a) => { if (a === cur) return; cur = a; for (const x of links) { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); } grp.classList.toggle('in', !!a.dataset.cat); place(); };
+  const setCat = (c) => { cat = c; for (const k in panels) document.getElementById(panels[k]).hidden = k !== c; };
+  const top = (el) => el.getBoundingClientRect().top + scrollY;
+  const spy = () => { raf = 0; if (performance.now() < lock) return; const y = scrollY + innerHeight * 0.45;
+    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
+  const go = (a, el) => { mark(a); lock = performance.now() + 1100; setTimeout(spy, 1150); if (el) el.scrollIntoView({ block: 'start' }); else scrollTo({ top: 0 }); };
+  for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); const c = a.dataset.cat, g = a.dataset.go;
+    if (c) { setCat(c); go(a, secS); } else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'encomendas') go(a, secE); else go(a, null); });
+  by('.rail-brand').addEventListener('click', (e) => { e.preventDefault(); go(by('[data-go="inicio"]'), null); });
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
+  addEventListener('resize', place); wide.addEventListener('change', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  place(); spy();
 })();
 </script>
 </body>
