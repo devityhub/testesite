@@ -168,7 +168,12 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .rail-g>.rail-a{color:#85858d}
 }
 @media (prefers-reduced-motion:reduce){.rail-ind{animation:none;transition:none}}
-.docs{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+body:not([data-page="docs"]) #docs{display:none}
+body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
+.docs{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.docs-back{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:40px;font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a9a9b0;text-decoration:none}
+.docs-back:hover{color:#fff}
+@media (min-width:821px){.docs-body:not(.one){min-height:calc(100vh - 300px)}.docs-nav{position:sticky;top:12px;align-self:start;border-right:0}.docs-view{border-left:1px solid rgba(255,255,255,.12)}}
 .docs-frame{padding:1px;background:rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .docs-in{background:#0b0b0b;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .docs-bar{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -394,10 +399,11 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 </div>
 </section>
 
-<section id="docs" style="padding:0 clamp(20px,3vw,40px) 100px; background:rgba(10,10,10,.8)">
+<section id="docs" style="min-height:100vh; box-sizing:border-box; padding:34px clamp(20px,3vw,40px) 90px; background:rgba(10,10,10,.86)">
 <div class="docs">
+<a class="docs-back" href="#topo" data-ir="inicio"><span aria-hidden="true">←</span> Voltar para o início</a>
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px 28px">
-<h2 style="margin:0; font-weight:500; font-size:clamp(32px,4.2vw,56px); line-height:1.06; letter-spacing:-.035em; color:#ffffff">Documentação</h2>
+<h1 id="docs-h" tabindex="-1" style="margin:0; font-size:clamp(32px,4.2vw,56px); line-height:1.06!important; letter-spacing:-.035em!important; color:#ffffff; outline:none">Documentação</h1>
 <p style="flex:0 1 400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">Instalação, uso, comandos e solução de problemas de cada script.</p>
 </div>
 <div class="docs-frame"><div class="docs-in">
@@ -480,7 +486,7 @@ exports["radio"]:Exist("300")</pre><button type="button" class="doc-copy">Copiar
 <article class="doc"><h3>Painel Ilegal</h3><p>A documentação do Painel Ilegal ainda não foi publicada.</p><p>O que já dá para saber: é um painel para a gestão das organizações ilegais do servidor, vendido nas versões Escrow e Open Source.</p></article>
 </div>
 <div class="docs-body one" role="tabpanel" id="dp-compra" aria-labelledby="ds-compra" hidden>
-<article class="doc"><h3>Compra e versões</h3><details><summary>Qual a diferença entre Escrow e Open Source?</summary><div><p><b>Escrow:</b> código protegido pelo Escrow da Cfx.re. Você instala, configura e usa.</p><p><b>Open Source:</b> código aberto pra editar do seu jeito. Sai por um valor maior.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Direto pela Tebex, na loja <a href="https://rtx.tebex.io" target="_blank" rel="noopener">rtx.tebex.io</a>. Este site não tem carrinho.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas">Encomendas</a>.</p></div></details></article>
+<article class="doc"><h3>Compra e versões</h3><details><summary>Qual a diferença entre Escrow e Open Source?</summary><div><p><b>Escrow:</b> código protegido pelo Escrow da Cfx.re. Você instala, configura e usa.</p><p><b>Open Source:</b> código aberto pra editar do seu jeito. Sai por um valor maior.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Direto pela Tebex, na loja <a href="https://rtx.tebex.io" target="_blank" rel="noopener">rtx.tebex.io</a>. Este site não tem carrinho.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas" data-ir="encomendas">Encomendas</a>.</p></div></details></article>
 </div>
 </div></div>
 </div>
@@ -709,7 +715,8 @@ setHrs(5);
   let raf = 0;
   const fit = () => { set('--fit', Math.min(1, (innerHeight - 36) / Math.max(1, wrap.offsetHeight)).toFixed(3)); pc.style.transformOrigin = `50% ${scr.offsetHeight / 2}px`; };
   function update() {
-    raf = 0; const H = innerHeight, y = scrollY - Math.max(0, sec.offsetTop), p = cl(y / (H * 0.9)), q = cl((y - H * 1.4) / (H * 0.7));
+    raf = 0; if (document.body.dataset.page === 'docs') { window.mapT = { e: 0, x: 0, y: 0, r: 0, vis: 0.5, box: null }; if (window.pcPower) window.pcPower(false); return; }
+    const H = innerHeight, y = scrollY - Math.max(0, sec.offsetTop), p = cl(y / (H * 0.9)), q = cl((y - H * 1.4) / (H * 0.7));
     set('--o', ease(seg(p, 0.3, 0.56)).toFixed(3)); set('--fs', (1.16 - 0.16 * ease(seg(p, 0.3, 0.6))).toFixed(4)); set('--ui', ease(seg(p, 0.56, 0.8)).toFixed(3));
     set('--rise', Math.min(ease(seg(p, 0.62, 0.94)), 1 - ease(seg(q, 0, 0.3))).toFixed(3)); set('--zoom', (1 + 2.6 * q * q).toFixed(4)); set('--out', (1 - ease(seg(q, 0.4, 0.96))).toFixed(3));
     const r = scr.getBoundingClientRect(), on = r.bottom > 0 && q < 0.97;
@@ -767,13 +774,14 @@ setHrs(5);
   dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (from) from.focus({ preventScroll: true }); });
 })();
 
-// menu do site: leva às seções, troca o tipo de produto e marca onde a pessoa está
+// menu do site: troca de página (início / documentação), leva às seções, troca o tipo de produto e marca onde a pessoa está
 (() => {
   const rail = document.getElementById('rail'); if (!rail) return;
   const links = [...rail.querySelectorAll('.rail-a')], ind = rail.querySelector('.rail-ind'), grp = rail.querySelector('[data-go="fivem"]');
   const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secD = document.getElementById('docs'), secE = document.getElementById('encomendas');
   const panels = { scripts: 'painel-scripts', abertos: 'painel-abertos', roupas: 'painel-roupas' }, wide = matchMedia('(min-width:1100px)');
-  let cat = 'scripts', cur = null, lock = 0, raf = 0;
+  let cat = 'scripts', cur = null, lock = 0, raf = 0, page = 'home', homeY = 0;
+  const inDocs = () => /^#\/?documentacao/.test(location.hash);
   const place = () => { window.railW = wide.matches ? rail.offsetWidth : 0; if (!cur) return;
     const r = cur.getBoundingClientRect(), o = rail.getBoundingClientRect();
     if (wide.matches) { ind.style.height = r.height + 'px'; ind.style.transform = `translateY(${r.top - o.top}px)`; ind.classList.add('on'); }
@@ -781,17 +789,32 @@ setHrs(5);
   const mark = (a) => { if (a === cur) return; cur = a; for (const x of links) { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); } grp.classList.toggle('in', !!a.dataset.cat); place(); };
   const setCat = (c) => { cat = c; for (const k in panels) document.getElementById(panels[k]).hidden = k !== c; };
   const top = (el) => el.getBoundingClientRect().top + scrollY;
-  const spy = () => { raf = 0; if (performance.now() < lock) return; const y = scrollY + innerHeight * 0.45;
-    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secD) ? by('[data-go="docs"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
-  const go = (a, el) => { mark(a); lock = performance.now() + 1100; setTimeout(spy, 1150); if (el) el.scrollIntoView({ block: 'start' }); else scrollTo({ top: 0 }); };
-  for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); const c = a.dataset.cat, g = a.dataset.go;
-    if (c) { setCat(c); go(a, secS); } else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'docs') go(a, secD); else if (g === 'encomendas') go(a, secE); else go(a, null); });
-  by('.rail-brand').addEventListener('click', (e) => { e.preventDefault(); go(by('[data-go="inicio"]'), null); });
+  const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
+  const spy = () => { raf = 0; if (page === 'docs') return mark(by('[data-go="docs"]')); if (performance.now() < lock) return; const y = scrollY + innerHeight * 0.45;
+    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
+  // mostra uma das páginas; "url" grava o endereço para o botão Voltar do navegador funcionar
+  const show = (pg, url) => { if (pg === page) return false; if (page === 'home') homeY = scrollY; page = pg;
+    if (pg === 'docs') document.body.dataset.page = 'docs'; else delete document.body.dataset.page;
+    document.title = pg === 'docs' ? 'Documentação — Devity' : 'Devity — Scripts FiveM';
+    if (url) { try { history.pushState(null, '', pg === 'docs' ? '#documentacao' : location.pathname + location.search); } catch (e) {} }
+    dispatchEvent(new Event('resize')); return true; };
+  const openDocs = (url) => { if (show('docs', url)) { jump(0); const h = document.getElementById('docs-h'); if (h) h.focus({ preventScroll: true }); } spy(); };
+  // vai para um ponto do início; se estava na documentação, troca de página antes e pula direto para lá
+  const go = (a, el) => { const sw = show('home', true); mark(a); const y = el ? top(el) : 0;
+    if (sw) { jump(y); dispatchEvent(new Event('scroll')); } else { lock = performance.now() + 1100; setTimeout(spy, 1150); scrollTo({ top: y }); } };
+  const route = (c, g) => { if (c) { setCat(c); go(by(`[data-cat="${c}"]`), secS); } else if (g === 'docs') openDocs(true); else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'encomendas') go(by('[data-go="encomendas"]'), secE); else go(by('[data-go="inicio"]'), null); };
+  for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); route(a.dataset.cat, a.dataset.go); });
+  by('.rail-brand').addEventListener('click', (e) => { e.preventDefault(); route(null, 'inicio'); });
+  for (const a of document.querySelectorAll('a[data-ir]')) a.addEventListener('click', (e) => { e.preventDefault(); route(null, a.dataset.ir); });
+  // botões Voltar e Avançar do navegador, ou endereço digitado
+  const sync = () => { if (inDocs()) openDocs(false); else if (show('home', false)) { jump(homeY); dispatchEvent(new Event('scroll')); spy(); } };
+  addEventListener('popstate', sync); addEventListener('hashchange', sync);
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
   addEventListener('resize', place); wide.addEventListener('change', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  place(); spy();
+  place(); if (inDocs()) openDocs(false); else spy();
 })();
+
 // documentação: escolhe o assunto e o tópico (clique ou setas) e copia os comandos
 (() => {
   for (const list of document.querySelectorAll('#docs [role="tablist"]')) {
