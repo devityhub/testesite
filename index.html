@@ -168,6 +168,50 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .rail-g>.rail-a{color:#85858d}
 }
 @media (prefers-reduced-motion:reduce){.rail-ind{animation:none;transition:none}}
+.docs{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.docs-frame{padding:1px;background:rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.docs-in{background:#0b0b0b;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.docs-bar{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.12)}
+.docs-bar::-webkit-scrollbar,.docs-nav::-webkit-scrollbar{display:none}
+.docs-s{flex:none;min-height:48px;padding:0 24px;border:0;border-right:1px solid rgba(255,255,255,.12);border-radius:0;background:transparent;color:#a9a9b0;font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:color .16s,background-color .16s}
+.docs-s:hover{color:#fff}
+.docs-s[aria-selected="true"]{background:#171718;color:#fff;box-shadow:inset 0 2px 0 #fff}
+.docs-s:focus-visible,.docs-t:focus-visible,.doc summary:focus-visible{outline-offset:-3px}
+.docs-body{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:540px}
+.docs-body.one{grid-template-columns:minmax(0,1fr);min-height:0}
+.docs-body[hidden]{display:none}
+.docs-nav{display:flex;flex-direction:column;padding:16px 0;border-right:1px solid rgba(255,255,255,.12)}
+.docs-t{min-height:42px;padding:0 24px;border:0;border-radius:0;background:transparent;color:#a9a9b0;font:400 14.5px/1.2 Figtree,system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .16s}
+.docs-t:hover{color:#fff}
+.docs-t[aria-selected="true"]{color:#fff;font-weight:500;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,0));box-shadow:inset 2px 0 0 #fff}
+.doc{max-width:760px;padding:32px clamp(20px,3vw,40px) 44px;font-size:15px;line-height:1.7;color:#c6c6cc}
+.doc[hidden]{display:none}
+.doc h3{margin:0 0 16px;font-size:24px;letter-spacing:.02em;color:#fff}
+.doc h4{margin:28px 0 10px;font:600 15px/1.3 Figtree,system-ui,sans-serif;color:#fff}
+.doc p{margin:0 0 14px}
+.doc ol,.doc ul{margin:0 0 16px;padding-left:22px}
+.doc li{margin:7px 0}
+.doc b{font-weight:600;color:#f2f2f2}
+.doc code{padding:2px 6px;border-radius:3px;background:#1c1c1e;font:500 12.5px/1.5 'JetBrains Mono',ui-monospace,monospace;color:#f2f2f2}
+.doc-code{position:relative;margin:0 0 20px}
+.doc pre{margin:0;padding:16px 96px 16px 18px;overflow-x:auto;background:#111112;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font:500 12.5px/1.8 'JetBrains Mono',ui-monospace,monospace;color:#ececef}
+.doc pre i{font-style:normal;color:#8b8b93}
+.doc-copy{position:absolute;right:8px;top:8px;min-height:30px;padding:0 10px;border:1px solid rgba(255,255,255,.22);border-radius:0;background:#111112;color:#d5d5d9;font:500 10.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.doc-copy:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+.doc-tw{margin:0 0 18px;overflow-x:auto}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+.doc th{padding:10px 14px 10px 0;border-bottom:1px solid rgba(255,255,255,.24);font:500 10.5px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:#a9a9b0;white-space:nowrap}
+.doc td{padding:11px 14px 11px 0;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+.doc td:first-child{color:#f2f2f2}.doc td:first-child code{white-space:nowrap}
+.doc details{border-bottom:1px solid rgba(255,255,255,.12)}
+.doc details:first-of-type{border-top:1px solid rgba(255,255,255,.12)}
+.doc summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;font-weight:500;color:#fff;cursor:pointer;list-style:none}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:'+';flex:none;font:400 18px/1 'JetBrains Mono',ui-monospace,monospace;color:#a9a9b0}
+.doc details[open] summary::after{content:'\2212'}
+.doc details>div{padding:0 0 6px}
+.doc-note{padding:12px 16px;background:#141415;box-shadow:inset 2px 0 0 #fff;color:#dcdce0}
+@media (max-width:820px){.docs-body{grid-template-columns:minmax(0,1fr);min-height:0}.docs-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.docs-t{flex:none;min-height:46px;padding:0 16px;white-space:nowrap}.docs-t[aria-selected="true"]{background:none;box-shadow:inset 0 -2px 0 #fff}.docs-s{padding:0 16px}.doc pre{padding-right:18px;padding-top:46px}}
 .tabp-col{display:flex;flex-direction:column;gap:56px}
 .tabp[hidden]{display:none}
 .tabp:not([hidden]){animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
@@ -192,6 +236,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <li><a class="rail-a sub" href="#scripts" data-cat="abertos">Scripts abertos</a></li>
 <li><a class="rail-a sub" href="#scripts" data-cat="roupas">Roupas</a></li>
 </ul></li>
+<li><a class="rail-a" href="#docs" data-go="docs">Documentação</a></li>
 <li><a class="rail-a" href="#encomendas" data-go="encomendas">Encomendas</a></li>
 </ul>
 <span class="rail-ind" aria-hidden="true"></span>
@@ -346,6 +391,98 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <div class="soon"><span class="soon-k">EM BREVE</span><h3>Roupas</h3><p>Ainda não há roupas publicadas aqui. Quando saírem, aparecem nesta aba; os avisos chegam primeiro no Discord.</p>
 <a class="ghost" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; min-height:44px; padding:0 22px; text-decoration:none">Entrar no Discord</a></div>
 </div>
+</div>
+</section>
+
+<section id="docs" style="padding:0 clamp(20px,3vw,40px) 100px; background:rgba(10,10,10,.8)">
+<div class="docs">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px 28px">
+<h2 style="margin:0; font-weight:500; font-size:clamp(32px,4.2vw,56px); line-height:1.06; letter-spacing:-.035em; color:#ffffff">Documentação</h2>
+<p style="flex:0 1 400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">Instalação, uso, comandos e solução de problemas de cada script.</p>
+</div>
+<div class="docs-frame"><div class="docs-in">
+<div class="docs-bar" role="tablist" aria-label="Escolha o assunto">
+<button type="button" class="docs-s" role="tab" id="ds-radio" aria-controls="dp-radio" aria-selected="true">Rádio</button>
+<button type="button" class="docs-s" role="tab" id="ds-painel" aria-controls="dp-painel" aria-selected="false" tabindex="-1">Painel Ilegal</button>
+<button type="button" class="docs-s" role="tab" id="ds-compra" aria-controls="dp-compra" aria-selected="false" tabindex="-1">Compra e versões</button>
+</div>
+<div class="docs-body" role="tabpanel" id="dp-radio" aria-labelledby="ds-radio">
+<div class="docs-nav" role="tablist" aria-label="Tópicos do Rádio" aria-orientation="vertical">
+<button type="button" class="docs-t" role="tab" id="dt-radio-geral" aria-controls="doc-radio-geral" aria-selected="true">Visão geral</button>
+<button type="button" class="docs-t" role="tab" id="dt-radio-instalacao" aria-controls="doc-radio-instalacao" aria-selected="false" tabindex="-1">Instalação</button>
+<button type="button" class="docs-t" role="tab" id="dt-radio-uso" aria-controls="doc-radio-uso" aria-selected="false" tabindex="-1">Como usar</button>
+<button type="button" class="docs-t" role="tab" id="dt-radio-teclas" aria-controls="doc-radio-teclas" aria-selected="false" tabindex="-1">Comandos e teclas</button>
+<button type="button" class="docs-t" role="tab" id="dt-radio-config" aria-controls="doc-radio-config" aria-selected="false" tabindex="-1">Configuração</button>
+<button type="button" class="docs-t" role="tab" id="dt-radio-problemas" aria-controls="doc-radio-problemas" aria-selected="false" tabindex="-1">Problemas comuns</button>
+</div>
+<div class="docs-view">
+<article class="doc" role="tabpanel" id="doc-radio-geral" aria-labelledby="dt-radio-geral">
+<h3>Visão geral</h3>
+<p>O Rádio da Devity (resource <code>radio</code>) é um rádio comunicador para servidores FiveM na base vRP Creative, com voz pelo <b>pma-voice</b>. Ele abre com o item <b>Rádio</b> e liga as frequências de <b>1 a 999 MHz</b>.</p>
+<ul>
+<li><b>Frequências restritas:</b> 190 e 912–920 só para a Polícia em serviço; 112–114 só para o Paramédico em serviço.</li>
+<li><b>Memória por personagem:</b> guarda o volume, até 8 canais com nome e a última frequência usada.</li>
+<li><b>No ar:</b> mostra na tela quem está falando no canal, como <code>#ID NOME</code>, mesmo com o rádio escondido.</li>
+<li><b>Animações:</b> ao falar (CAPS), toca uma de 10 animações do pacote de emotes, com o rádio na mão.</li>
+</ul>
+</article>
+<article class="doc" role="tabpanel" id="doc-radio-instalacao" aria-labelledby="dt-radio-instalacao" hidden>
+<h3>Instalação</h3>
+<p>O script fica em <code>resources/[scripts]/radio</code> e precisa do <code>emotes</code> iniciado antes dele.</p>
+<ol>
+<li>Confira que estes resources existem e iniciam: <code>vrp</code>, <code>PolyZone</code>, <code>pma-voice</code> e <code>emotes</code>.</li>
+<li>No <code>server.cfg</code>, coloque o <code>ensure emotes</code> antes do <code>ensure radio</code>.</li>
+<li>Garanta que o item <code>radio</code> existe no <code>vrp/config/Item.lua</code> e que, ao usar, ele dispara o evento <code>radio:Open</code>.</li>
+<li>Reinicie o servidor ou rode no console:</li>
+</ol><div class="doc-code"><pre>ensure emotes
+ensure radio</pre><button type="button" class="doc-copy">Copiar</button></div><h4>O que tem em cada pasta</h4><div class="doc-tw"><table><thead><tr><th scope="col">Pasta</th><th scope="col">O que tem</th></tr></thead><tbody><tr><td><code>client-side/core.lua</code></td><td>Abrir e fechar, conexão no pma-voice, animação ao falar, teclas PageUp e PageDown</td></tr><tr><td><code>server-side/core.lua</code></td><td>Permissão das frequências, memória do personagem, comando <code>/radiof</code>, exports</td></tr><tr><td><code>shared-side/radio-anims.lua</code></td><td>Lista das 10 animações (pradioa a pradioj)</td></tr><tr><td><code>web-side/</code></td><td>Tela do rádio (HTML, CSS, JS, fonte e imagem)</td></tr></tbody></table></div>
+</article>
+<article class="doc" role="tabpanel" id="doc-radio-uso" aria-labelledby="dt-radio-uso" hidden>
+<h3>Como usar</h3>
+<p>Use o item Rádio, levante a antena, digite a frequência e aperte OK. Depois é só segurar CAPS para falar.</p>
+<ol>
+<li><b>Abrir:</b> use o item <b>Rádio</b> no inventário ou digite <code>/radiof</code> (precisa ter o item).</li>
+<li><b>Ligar:</b> clique na <b>antena</b>. Ela liga o rádio e já entra na última frequência da tela.</li>
+<li><b>Trocar de frequência:</b> digite os números e aperte <b>OK</b> ou <b>Enter</b>. Também dá para usar as setas ‹ › (±1), « » (±10) ou a roda do mouse no botão de frequência.</li>
+<li><b>Volume:</b> aba <b>VOL</b>, ou a roda do mouse no botão de volume (passos de 5).</li>
+<li><b>Salvar um canal:</b> aba <b>MEM</b> → <b>OK</b> → digite o nome (até 12 letras) → <b>OK</b>. Cabem 8 canais.</li>
+<li><b>Apagar um canal:</b> aba <b>MEM</b>, escolha com as setas e aperte <b>CLR</b>.</li>
+<li><b>Falar:</b> segure <b>CAPS</b>. Com o painel aberto, segure o botão <b>SEGURE PARA FALAR</b>.</li>
+<li><b>Esconder:</b> aperte <b>ESC</b>. O rádio some da tela, mas continua conectado.</li>
+<li><b>Desligar:</b> clique na antena de novo. Você sai da frequência.</li>
+</ol>
+<p class="doc-note">O rádio também desliga sozinho quando o personagem morre, é algemado ou perde o item.</p>
+</article>
+<article class="doc" role="tabpanel" id="doc-radio-teclas" aria-labelledby="dt-radio-teclas" hidden>
+<h3>Comandos e teclas</h3>
+<p>As teclas da tela só funcionam com o painel aberto. CAPS, PageUp e PageDown funcionam no jogo.</p><div class="doc-tw"><table><thead><tr><th scope="col">Tecla ou comando</th><th scope="col">Onde</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td><code>/radiof</code></td><td>Chat</td><td>Abre o rádio sem usar o item (precisa ter o item)</td></tr><tr><td>CAPS (segurar)</td><td>Jogo</td><td>Fala no canal (pma-voice)</td></tr><tr><td>PageUp / PageDown</td><td>Jogo</td><td>Polícia: sobe ou desce entre as frequências 911 e 920</td></tr><tr><td>0–9</td><td>Painel</td><td>Começa a digitar a frequência</td></tr><tr><td>Enter / OK</td><td>Painel</td><td>Conecta (FRQ), abre o salvar (MEM) ou confirma o nome</td></tr><tr><td>← →</td><td>Painel</td><td>Frequência ±1, volume ±5</td></tr><tr><td>↑ ↓</td><td>Painel</td><td>Frequência ±10, volume ±25, ou navega na lista MEM</td></tr><tr><td>Tab / MENU</td><td>Painel</td><td>Troca a aba: FRQ → VOL → MEM</td></tr><tr><td>Delete, Backspace / CLR</td><td>Painel</td><td>Apaga o canal escolhido (MEM) ou cancela</td></tr><tr><td>ESC</td><td>Painel</td><td>Esconde o rádio e continua conectado</td></tr></tbody></table></div><p>PageUp e PageDown podem ser trocados em Configurações → Teclas → FiveM (“Aumentar/Diminuir frequencia do rádio”).</p>
+</article>
+<article class="doc" role="tabpanel" id="doc-radio-config" aria-labelledby="dt-radio-config" hidden>
+<h3>Configuração</h3>
+<p>As frequências restritas ficam na tabela <code>Actives</code>, no topo do <code>server-side/core.lua</code>. Cada frequência aponta para um serviço, e só quem está em serviço nele (<code>vRP.HasService</code>) consegue entrar.</p><div class="doc-tw"><table><thead><tr><th scope="col">Frequências</th><th scope="col">Serviço</th></tr></thead><tbody><tr><td>190, 912–920</td><td>Policia</td></tr><tr><td>112, 113, 114</td><td>Paramedico</td></tr></tbody></table></div><p>Para criar uma frequência privada, adicione uma linha na tabela, por exemplo <code>["300"] = "Mecanico"</code>.</p>
+<p>Outros scripts podem registrar frequências sem editar o arquivo:</p><div class="doc-code"><pre><i>-- cria a frequência 300 só para Mecanico (salva no banco)</i>
+exports["radio"]:Add("300","Mecanico")
+<i>-- devolve o serviço dono, ou nil se for livre</i>
+exports["radio"]:Exist("300")</pre><button type="button" class="doc-copy">Copiar</button></div><h4>Outros ajustes</h4>
+<ul>
+<li><b>Memória:</b> até 8 canais (<code>MAX_SLOTS</code> no servidor). Fica salva no banco pela chave <code>RadioMemory:&lt;passaporte&gt;</code>.</li>
+<li><b>Animações:</b> em <code>shared-side/radio-anims.lua</code>. Para tirar uma, apague a linha dela. A cada fala, o script sorteia uma das que sobrarem.</li>
+<li><b>Nome no ar:</b> vem do passaporte + nome da identidade, no formato <code>#12 JOAO SILVA</code>.</li>
+</ul>
+</article>
+<article class="doc" role="tabpanel" id="doc-radio-problemas" aria-labelledby="dt-radio-problemas" hidden>
+<h3>Problemas comuns</h3>
+<p>A tela mostra o motivo quando a conexão falha. A maioria se resolve entrando em serviço ou reconectando a voz.</p><details><summary>Aparece “SEM PERMISSÃO”</summary><div><p><b>Causa:</b> a frequência é restrita e você não está em serviço.</p><p><b>Solução:</b> entre em serviço (Polícia ou Paramédico) ou use outra frequência.</p></div></details><details><summary>Aparece “SEM SINAL”</summary><div><p><b>Causa:</b> o pma-voice (Mumble) não está conectado.</p><p><b>Solução:</b> espere a voz conectar ou dê <code>restart pma-voice</code>.</p></div></details><details><summary>Aparece “FREQ INVÁLIDA”</summary><div><p><b>Causa:</b> número fora de 1 a 999.</p><p><b>Solução:</b> digite uma frequência válida.</p></div></details><details><summary>Aparece “DESLIGADO”</summary><div><p><b>Causa:</b> a antena está abaixada.</p><p><b>Solução:</b> clique na antena para ligar.</p></div></details><details><summary>Aparece “MEMÓRIA CHEIA (8)”</summary><div><p><b>Causa:</b> já tem 8 canais salvos.</p><p><b>Solução:</b> apague um na aba MEM com CLR.</p></div></details><details><summary>A animação não aparece ao falar</summary><div><p><b>Causa:</b> o <code>emotes</code> não iniciou, ou você está num veículo.</p><p><b>Solução:</b> dê <code>ensure</code> nele antes do rádio. Dentro de veículo a animação não toca de propósito.</p></div></details><details><summary>O <code>/radiof</code> não abre</summary><div><p><b>Causa:</b> você está sem o item no inventário ou preso.</p><p><b>Solução:</b> pegue um Rádio. Na prisão o rádio fica bloqueado.</p></div></details><p class="doc-note" style="margin-top:22px">A frequência 911 vem livre de fábrica, mesmo estando no PageUp/PageDown da polícia. Para deixá-la só para a polícia, adicione <code>["911"] = "Policia"</code> na tabela <code>Actives</code>.</p>
+</article>
+</div>
+</div>
+<div class="docs-body one" role="tabpanel" id="dp-painel" aria-labelledby="ds-painel" hidden>
+<article class="doc"><h3>Painel Ilegal</h3><p>A documentação do Painel Ilegal ainda não foi publicada.</p><p>O que já dá para saber: é um painel para a gestão das organizações ilegais do servidor, vendido nas versões Escrow e Open Source.</p></article>
+</div>
+<div class="docs-body one" role="tabpanel" id="dp-compra" aria-labelledby="ds-compra" hidden>
+<article class="doc"><h3>Compra e versões</h3><details><summary>Qual a diferença entre Escrow e Open Source?</summary><div><p><b>Escrow:</b> código protegido pelo Escrow da Cfx.re. Você instala, configura e usa.</p><p><b>Open Source:</b> código aberto pra editar do seu jeito. Sai por um valor maior.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Direto pela Tebex, na loja <a href="https://rtx.tebex.io" target="_blank" rel="noopener">rtx.tebex.io</a>. Este site não tem carrinho.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas">Encomendas</a>.</p></div></details></article>
+</div>
+</div></div>
 </div>
 </section>
 
@@ -634,7 +771,7 @@ setHrs(5);
 (() => {
   const rail = document.getElementById('rail'); if (!rail) return;
   const links = [...rail.querySelectorAll('.rail-a')], ind = rail.querySelector('.rail-ind'), grp = rail.querySelector('[data-go="fivem"]');
-  const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secE = document.getElementById('encomendas');
+  const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secD = document.getElementById('docs'), secE = document.getElementById('encomendas');
   const panels = { scripts: 'painel-scripts', abertos: 'painel-abertos', roupas: 'painel-roupas' }, wide = matchMedia('(min-width:1100px)');
   let cat = 'scripts', cur = null, lock = 0, raf = 0;
   const place = () => { window.railW = wide.matches ? rail.offsetWidth : 0; if (!cur) return;
@@ -645,15 +782,27 @@ setHrs(5);
   const setCat = (c) => { cat = c; for (const k in panels) document.getElementById(panels[k]).hidden = k !== c; };
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   const spy = () => { raf = 0; if (performance.now() < lock) return; const y = scrollY + innerHeight * 0.45;
-    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
+    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secD) ? by('[data-go="docs"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
   const go = (a, el) => { mark(a); lock = performance.now() + 1100; setTimeout(spy, 1150); if (el) el.scrollIntoView({ block: 'start' }); else scrollTo({ top: 0 }); };
   for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); const c = a.dataset.cat, g = a.dataset.go;
-    if (c) { setCat(c); go(a, secS); } else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'encomendas') go(a, secE); else go(a, null); });
+    if (c) { setCat(c); go(a, secS); } else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'docs') go(a, secD); else if (g === 'encomendas') go(a, secE); else go(a, null); });
   by('.rail-brand').addEventListener('click', (e) => { e.preventDefault(); go(by('[data-go="inicio"]'), null); });
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
   addEventListener('resize', place); wide.addEventListener('change', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place(); spy();
+})();
+// documentação: escolhe o assunto e o tópico (clique ou setas) e copia os comandos
+(() => {
+  for (const list of document.querySelectorAll('#docs [role="tablist"]')) {
+    const tabs = [...list.children].filter((x) => x.getAttribute('role') === 'tab');
+    const pick = (t, focus) => { for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } if (focus) t.focus(); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', (e) => { const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
+  }
+  for (const b of document.querySelectorAll('#docs .doc-copy')) b.addEventListener('click', async () => { const pre = b.parentElement.querySelector('pre'); let msg = 'Copiado';
+    try { await navigator.clipboard.writeText(pre.textContent); } catch { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); msg = 'Ctrl+C'; }
+    b.textContent = msg; setTimeout(() => { b.textContent = 'Copiar'; }, 1800); });
 })();
 </script>
 </body>
