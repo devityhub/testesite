@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devity — Scripts FiveM</title>
+<meta name="description" content="Scripts para FiveM feitos à mão, em versão Escrow ou Open Source, e programação sob encomenda.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2f2f3'/%3E%3Cpath d='M20 16h13c10 0 17 6 17 16s-7 16-17 16H20z M29 24v16h4c5 0 8-3 8-8s-3-8-8-8z' fill='%230b0b0c' fill-rule='evenodd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#151516;--raise:#212123;--raise2:#2c2c2f;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--ink:#f2f2f3;--muted:#98989e;--dim:#8d8d93;
+  --glass:rgba(13,13,13,.66);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.page{position:relative}
+
+/* topo: marca à esquerda, abas no meio, hora de São Paulo à direita */
+.top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px 24px;background:linear-gradient(rgba(10,10,10,.86),rgba(10,10,10,0))}
+.top{transition:background-color .2s,box-shadow .2s}.top.scrolled{background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}.top.scrolled .tabs{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mark{justify-self:start;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 19px/1 Fredoka,sans-serif;letter-spacing:.01em}
+.mark i{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#0b0b0c;display:grid;place-items:center;font:600 19px/1 Fredoka,sans-serif;font-style:normal}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(13,13,13,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabs a{padding:9px 15px;border-radius:999px;color:var(--muted);font:600 14px/1 Figtree,sans-serif;text-decoration:none;transition:background-color .16s,color .16s}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);background:rgba(255,255,255,.09)}
+.clock{justify-self:end;color:var(--muted);font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
+
+/* primeira tela: igual ao Início do Roblox UGC */
+.hero{min-height:calc(100svh - 62px);display:flex;flex-direction:column;align-items:center;gap:26px;padding:clamp(30px,11vh,130px) 20px 44px;text-align:center}
+h1{margin:0;font:600 clamp(34px,6.4vw,78px)/1.03 Fredoka,sans-serif;text-transform:uppercase;letter-spacing:-.012em;text-wrap:balance}
+h1 .ln{display:block}
+h1 em,h2 em{font-style:normal;color:var(--dim)}
+h1,.lead,.pills,.sec>h2,.sec>.sub{text-shadow:0 2px 22px rgba(10,10,10,.95),0 0 4px rgba(10,10,10,.8)}
+.lead{margin:0;max-width:52ch;color:#c9c9ce;font-size:clamp(15.5px,1.5vw,18px);line-height:1.55;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.hbtn{display:inline-block;padding:14px 20px;border:0;border-radius:12px;background:var(--raise);color:var(--ink);font:700 15px/1 Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .16s,color .16s,transform .12s,box-shadow .12s}
+.hbtn:hover{background:var(--raise2);transform:translateY(-1px)}
+.hbtn:active{transform:translateY(1px) scale(.98)}
+.hbtn.pri{background:#fff;color:#141414;box-shadow:0 3px 0 rgba(255,255,255,.38)}
+.hbtn.pri:hover{background:#f1f1f1}
+.hbtn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.38)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:clamp(8px,6vh,70px)}
+.pills button{padding:10px 15px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 15px/1 Figtree,sans-serif;cursor:pointer;transition:background-color .16s,color .16s}
+.pills button:hover{color:var(--ink)}
+.pills button.on{background:var(--raise);color:var(--ink)}
+.card{width:min(780px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;text-align:left;padding:26px 30px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(0,0,0,.8)}
+.card h2{margin:0 0 8px;font:600 25px/1.15 Fredoka,sans-serif}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:48ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.tags li{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:#d6d6da;font:600 12.5px/1 Figtree,sans-serif}
+.file{align-self:stretch;display:grid;place-items:center;min-width:150px;padding:18px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:500 13px/1.7 "JetBrains Mono",ui-monospace,monospace;text-align:left;white-space:pre}
+.file b{color:var(--ink);font-weight:500}
+.card.swap>div>*{animation:rise .3s var(--ease) both}.card.swap>div>:nth-child(2){animation-delay:.04s}.card.swap>div>:nth-child(3){animation-delay:.08s}.card.swap>div>:nth-child(4){animation-delay:.12s}
+
+/* seções abaixo: o mundo continua atrás, o texto fica em vidro escuro */
+.sec{width:min(980px,100%);margin:0 auto;padding:clamp(56px,10vh,110px) 20px 0;text-align:center}
+.sec>h2{margin:0;font:600 clamp(26px,3.8vw,44px)/1.08 Fredoka,sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.sec>.sub{margin:14px auto 0;max-width:56ch;color:#c9c9ce;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:28px;text-align:left}
+.box{padding:22px 24px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line)}
+.box h3{margin:0 0 6px;font:600 20px/1.2 Fredoka,sans-serif}
+.box p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.notes li{padding:9px 13px;border-radius:999px;background:rgba(13,13,13,.6);box-shadow:0 0 0 1px var(--line);color:#d6d6da;font:600 13px/1 Figtree,sans-serif}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;margin-top:28px;text-align:left;align-items:stretch}
+.split .box{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.split .box p{font-size:15.5px;color:#c9c9ce}
+.split .box p.price{margin:0;color:var(--ink);font:600 clamp(34px,5vw,52px)/1 Fredoka,sans-serif}.price small{font:600 16px/1 Figtree,sans-serif;color:var(--muted)}
+dl{margin:0;width:100%}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.handle{color:var(--muted);font:500 13px/1 "JetBrains Mono",ui-monospace,monospace}
+.end{padding-bottom:clamp(50px,9vh,100px)}
+.end h2{font-size:clamp(34px,6.4vw,78px)}
+.end .cta{margin-top:26px}
+.end .sub{font-size:13.5px;color:var(--muted)}
+footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:20px 24px 26px;border-top:1px solid var(--line);background:rgba(10,10,10,.82);color:var(--muted);font-size:13.5px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+footer .mono{font:500 12.5px/1.6 "JetBrains Mono",ui-monospace,monospace}
+
+/* movimento: uma entrada ao abrir, e cada seção sobe quando chega na tela */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.top{animation:fade .5s ease-out both}
+h1 .ln,.lead,.hero .cta,.pills,.hero .card{animation:rise .55s var(--ease) both}
+h1 .ln:nth-child(1){animation-delay:.08s}h1 .ln:nth-child(2){animation-delay:.16s}.lead{animation-delay:.22s}.hero .cta{animation-delay:.3s}.pills{animation-delay:.38s}.hero .card{animation-delay:.46s}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media (max-width:760px){.top{grid-template-columns:auto 1fr;padding:12px 14px}.clock{display:none}.tabs{justify-self:end}.tabs a{padding:8px 11px;font-size:13px}.mark span{display:none}
+  .card{grid-template-columns:1fr;padding:22px}.file{display:none}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas class="bg" id="bg" aria-hidden="true"></canvas>
+<div class="page" id="topo">
+  <header class="top">
+    <a class="mark" href="#topo" aria-label="Devity, início"><i aria-hidden="true">D</i><span>Devity</span></a>
+    <nav class="tabs" aria-label="Seções"><a href="#scripts">Scripts</a><a href="#versoes">Versões</a><a href="#encomendas">Encomendas</a></nav>
+    <span class="clock" id="clock" aria-label="Hora em São Paulo"></span>
+  </header>
+
+  <main>
+    <section class="hero" id="scripts">
+      <h1><span class="ln">Realidade,</span><span class="ln">em <em>código</em>.</span></h1>
+      <p class="lead">Scripts para FiveM com alma de design, feitos à mão, um por um, pra deixar a sua cidade mais viva.</p>
+      <div class="cta"><a class="hbtn pri" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver scripts na Tebex</a><a class="hbtn" href="#encomendas">Encomendar</a></div>
+      <div class="pills" id="pills" role="group" aria-label="Scripts"></div>
+      <article class="card" id="card" aria-live="polite">
+        <div><h2 id="cTitle"></h2><p id="cText"></p><ul class="tags"><li>Escrow</li><li>Open Source</li></ul><a class="hbtn pri" id="cLink" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver na Tebex</a></div>
+        <div class="file" id="cFile" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <section class="sec" id="versoes">
+      <h2 class="rv">Cada script sai em <em>duas versões</em></h2>
+      <p class="sub rv">Escrow protegida ou Open Source pra você mexer à vontade. A compra é feita direto pela Tebex.</p>
+      <div class="grid">
+        <div class="box rv"><h3>Escrow</h3><p>Código protegido pelo Escrow da Cfx.re. Instala, configura e usa.</p></div>
+        <div class="box rv"><h3>Open Source</h3><p>Código aberto pra editar do seu jeito. Sai por um valor maior.</p></div>
+      </div>
+      <ul class="notes rv"><li>Sem key ou trava de IP própria</li><li>Assinatura Devity nos créditos</li></ul>
+    </section>
+
+    <section class="sec" id="devity">
+      <h2 class="rv">Dev de código, <em>city de cidade</em></h2>
+      <p class="sub rv">Não é um estúdio, sou só eu. Lua escrita à mão, com cuidado de design em cada tela, pra sua cidade.</p>
+    </section>
+
+    <section class="sec" id="encomendas">
+      <h2 class="rv">Precisa de um script <em>só seu</em>?</h2>
+      <div class="split">
+        <div class="box rv"><p>Programo sob medida para o seu servidor. Você conta a ideia, a gente fecha as horas e eu transformo em código.</p>
+          <a class="hbtn pri" href="https://ig.me/m/naluwsa" target="_blank" rel="noopener">Pedir orçamento</a><span class="handle">Discord · anllws</span></div>
+        <div class="box rv"><p class="price">R$ 20 <small>por hora</small></p>
+          <dl><div><dt>Limite por pedido</dt><dd>25 horas</dd></div><div><dt>Pedido máximo</dt><dd>R$ 500</dd></div></dl></div>
+      </div>
+    </section>
+
+    <section class="sec end">
+      <h2 class="rv">Feito para os <em>criadores</em></h2>
+      <div class="cta rv"><a class="hbtn pri" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver loja na Tebex</a></div>
+      <p class="sub rv">Pagamento processado pela Tebex</p>
+    </section>
+  </main>
+
+  <footer>
+    <span class="mono">pense. codifique. devity</span>
+    <span>devity.com.br · feito por Nalu Oliveira · <a href="https://instagram.com/naluwsa" target="_blank" rel="noopener">Instagram</a></span>
+  </footer>
+</div>
+<script>
+document.documentElement.classList.add('js'); document.body.dataset.home = '1';
+// fundo: o mesmo mundo de pontos com chuva de códigos do Início do Roblox UGC
+const homeBg = (() => {
+  const cv = document.getElementById('bg'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const GLY = '01{}[]<>/=+*#$_;:xyzuv'.split(''), FONT = '500 12px "JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace', STEP = 22;
+  // contornos aproximados dos continentes (longitude, latitude): o bastante para o mundo ser reconhecido em pontos
+  const LAND = [
+    [[-168, 66], [-140, 70], [-110, 72], [-85, 70], [-75, 62], [-60, 52], [-66, 45], [-75, 38], [-81, 30], [-82, 25], [-90, 29], [-97, 26], [-97, 20], [-90, 18], [-83, 10], [-78, 8], [-85, 12], [-95, 16], [-105, 20], [-110, 24], [-117, 32], [-124, 40], [-124, 48], [-135, 58], [-150, 60], [-165, 60]],
+    [[-78, 8], [-62, 10], [-50, 0], [-35, -6], [-39, -15], [-48, -26], [-58, -38], [-66, -46], [-70, -54], [-74, -48], [-72, -30], [-70, -18], [-80, -5]],
+    [[-17, 21], [-10, 30], [0, 36], [11, 37], [25, 32], [33, 31], [43, 12], [51, 11], [41, -2], [40, -15], [35, -24], [27, -34], [19, -34], [12, -18], [9, -2], [8, 4], [-8, 5], [-17, 12]],
+    [[-9, 37], [-9, 43], [-1, 44], [-4, 48], [3, 51], [8, 54], [11, 58], [5, 60], [12, 66], [25, 71], [40, 68], [60, 68], [60, 55], [50, 45], [40, 42], [28, 41], [23, 37], [15, 40], [12, 44], [3, 42], [-5, 36]],
+    [[60, 68], [75, 73], [105, 77], [140, 73], [170, 69], [180, 66], [170, 60], [160, 53], [142, 54], [135, 43], [128, 38], [122, 31], [120, 23], [109, 20], [105, 10], [100, 13], [98, 8], [94, 17], [89, 22], [80, 15], [78, 8], [73, 18], [67, 25], [57, 26], [52, 16], [43, 13], [35, 28], [36, 36], [28, 41], [40, 42], [50, 45], [60, 55]],
+    [[114, -22], [122, -17], [131, -12], [137, -16], [142, -11], [146, -19], [153, -27], [150, -37], [141, -38], [131, -32], [116, -34]],
+    [[-52, 62], [-42, 60], [-22, 70], [-20, 80], [-40, 83], [-60, 81], [-70, 77], [-55, 70]],
+    [[-6, 50], [1, 51], [0, 55], [-3, 58], [-6, 57], [-4, 53]], [[131, 32], [136, 34], [141, 36], [142, 43], [140, 43], [137, 37]], [[44, -25], [47, -16], [50, -15], [49, -24]],
+    [[96, 4], [104, -2], [106, -6], [115, -8], [118, -3], [117, 5], [110, 2], [102, 2]], [[166, -46], [172, -41], [178, -38], [174, -42], [169, -47]], [[120, 18], [122, 13], [126, 7], [125, 12]],
+  ];
+  const inPoly = (poly, x, y) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const land = [], sea = [], lines = [];
+  for (let i = 0, N = 12000; i < N; i++) { // pontos espalhados por igual na esfera; os que caem em terra ficam, do mar fica um em cada sete
+    const y = 1 - (i + 0.5) / (N / 2), r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.399963, x = Math.sin(a) * r, z = Math.cos(a) * r;
+    const lat = Math.asin(y) * 57.29578, lon = Math.atan2(x, z) * 57.29578;
+    if (lat < -72 || LAND.some((pl) => inPoly(pl, lon, lat))) land.push(x, y, z); else if (i % 10 === 0) sea.push(x, y, z);
+  }
+  for (let k = -2; k <= 2; k++) { const la = k * 0.5236, ln = []; for (let i = 0; i <= 72; i++) { const a = i / 72 * 6.28319; ln.push(Math.sin(a) * Math.cos(la), Math.sin(la), Math.cos(a) * Math.cos(la)); } lines.push(ln); } // paralelos
+  for (let k = 0; k < 6; k++) { const lo = k * 0.5236, ln = []; for (let i = 0; i <= 72; i++) { const a = i / 72 * 6.28319; ln.push(Math.sin(lo) * Math.cos(a), Math.sin(a), Math.cos(lo) * Math.cos(a)); } lines.push(ln); } // meridianos
+  let raf = 0, W = 0, H = 0, dpr = 1, cols = [], rows = 0, base = null, t0 = 0, glyph = [];
+  function size() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    rows = Math.ceil(H / STEP) + 1; cols = []; glyph = [];
+    for (let x = STEP / 2; x < W; x += STEP) { cols.push({ x, head: Math.random() * rows * 2, v: 2.5 + Math.random() * 6, len: 9 + Math.random() * 14 }); const col = []; for (let r = 0; r < rows; r++) col.push(GLY[(Math.random() * GLY.length) | 0]); glyph.push(col); }
+    base = null;
+  }
+  function drawBase() { // os códigos parados, bem apagados, desenhados uma vez; por quadro só entra a chuva
+    base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; const b = base.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+    b.font = FONT; b.textAlign = 'center'; b.textBaseline = 'middle'; b.fillStyle = 'rgba(255,255,255,.055)';
+    cols.forEach((c, i) => { for (let r = 0; r < rows; r++) b.fillText(glyph[i][r], c.x, r * STEP + STEP / 2); });
+  }
+  function frame(now) {
+    const t = (now - t0) / 1000, cx = W / 2, cy = H * 0.54, R = Math.min(W * 0.44, H * 0.62);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    if (!base) drawBase(); g.drawImage(base, 0, 0, W, H);
+    // chuva de códigos: cada coluna tem uma cabeça clara que desce e um rastro que apaga; dentro do mundo ela fica mais fraca
+    g.font = FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+    cols.forEach((c, i) => {
+      const span = rows + c.len + 6, head = (c.head + t * c.v) % span, dxr = (c.x - cx) / R;
+      for (let k = 0; k < c.len; k++) { const r = Math.floor(head - k); if (r < 0 || r >= rows) continue;
+        const y = r * STEP + STEP / 2, inside = dxr * dxr + ((y - cy) / R) ** 2 < 1, f = 1 - k / c.len, a = (k === 0 ? 0.85 : 0.42 * f * f) * (inside ? 0.3 : 1);
+        if (k === 0 && Math.random() < 0.06) glyph[i][r] = GLY[(Math.random() * GLY.length) | 0];
+        g.fillStyle = k === 0 ? `rgba(255,255,255,${a.toFixed(3)})` : `rgba(190,190,196,${a.toFixed(3)})`; g.fillText(glyph[i][r], c.x, y); }
+    });
+    // o mundo
+    const body = g.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R); body.addColorStop(0, 'rgba(40,40,43,.55)'); body.addColorStop(1, 'rgba(12,9,14,.78)');
+    g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
+    const air = g.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.16); air.addColorStop(0, 'rgba(255,255,255,0)'); air.addColorStop(0.42, 'rgba(235,235,240,.22)'); air.addColorStop(0.5, 'rgba(235,235,240,.11)'); air.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = air; g.beginPath(); g.arc(cx, cy, R * 1.16, 0, 6.2832); g.fill();
+    const ry = t * 0.16 + 0.9, sy = Math.sin(ry), cyy = Math.cos(ry), st = Math.sin(0.41), ct = Math.cos(0.41); // gira para o leste, inclinado como a Terra
+    const P = (x, y, z) => { const x1 = x * cyy + z * sy, z1 = -x * sy + z * cyy; return [x1, y * ct - z1 * st, y * st + z1 * ct]; };
+    g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.07)';
+    for (const ln of lines) { g.beginPath(); let pen = false; for (let i = 0; i < ln.length; i += 3) { const q = P(ln[i], ln[i + 1], ln[i + 2]); if (q[2] <= 0) { pen = false; continue; } const X = cx + q[0] * R, Y = cy - q[1] * R; if (pen) g.lineTo(X, Y); else { g.moveTo(X, Y); pen = true; } } g.stroke(); }
+    for (let i = 0; i < sea.length; i += 3) { const q = P(sea[i], sea[i + 1], sea[i + 2]); if (q[2] <= 0.02) continue; g.fillStyle = `rgba(170,170,178,${(0.05 + 0.13 * q[2]).toFixed(3)})`; g.fillRect(cx + q[0] * R - 0.6, cy - q[1] * R - 0.6, 1.2, 1.2); }
+    const ds = Math.max(1.4, R / 210);
+    for (let i = 0; i < land.length; i += 3) { const q = P(land[i], land[i + 1], land[i + 2]); if (q[2] <= 0.02) continue; { const v = (185 + 70 * q[2]) | 0; g.fillStyle = `rgba(${v},${v},${v},${(0.2 + 0.75 * q[2]).toFixed(3)})`; } g.fillRect(cx + q[0] * R - ds / 2, cy - q[1] * R - ds / 2, ds, ds); }
+    // satélite numa órbita inclinada: some quando passa por trás do mundo
+    const oa = t * 0.5, ox = Math.cos(oa) * 1.2, oz = Math.sin(oa) * 1.2, sxp = cx + (ox * 0.94 + 0) * R, syp = cy - (ox * 0.34 - oz * 0.12) * R;
+    g.strokeStyle = 'rgba(255,255,255,.09)'; g.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * 6.2832, X = cx + Math.cos(a) * 1.2 * 0.94 * R, Y = cy - (Math.cos(a) * 1.2 * 0.34 - Math.sin(a) * 1.2 * 0.12) * R; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke();
+    if (oz > 0 || Math.hypot(sxp - cx, syp - cy) > R) { g.fillStyle = '#fff'; g.beginPath(); g.arc(sxp, syp, 2.6, 0, 6.2832); g.fill(); g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.arc(sxp, syp, 7, 0, 6.2832); g.fill(); }
+    if (!still.matches) raf = requestAnimationFrame(frame);
+  }
+  if (document.fonts && document.fonts.load) document.fonts.load('500 12px "JetBrains Mono"').then(() => { base = null; }).catch(() => {});
+  return {
+    start() { cancelAnimationFrame(raf); size(); t0 = t0 || performance.now(); raf = requestAnimationFrame(frame); },
+    stop() { cancelAnimationFrame(raf); raf = 0; },
+    resize() { if (document.body.dataset.home) { size(); if (still.matches) frame(performance.now()); } },
+  };
+})();
+homeBg.start();
+addEventListener('resize', () => homeBg.resize());
+document.addEventListener('visibilitychange', () => (document.hidden ? homeBg.stop() : homeBg.start()));
+
+// scripts: as pílulas trocam o cartão, como as ferramentas do Início
+const SCRIPTS = [
+  { nome: 'Rádio', texto: 'Comunicação por frequência entre os jogadores da sua cidade. É o primeiro lançamento da Devity.', arq: 'radio.lua', linhas: ['frequência', 'canais', 'jogadores'] },
+  { nome: 'Painel Ilegal', texto: 'Painel para a gestão das organizações ilegais do servidor.', arq: 'painel.lua', linhas: ['organizações', 'membros', 'gestão'] },
+];
+const $ = (id) => document.getElementById(id);
+function show(k, first) {
+  const s = SCRIPTS[k]; [...$('pills').children].forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); });
+  $('cTitle').textContent = s.nome; $('cText').textContent = s.texto;
+  const f = $('cFile'); f.textContent = ''; const b = document.createElement('b'); b.textContent = s.arq; f.append(b, '\n' + s.linhas.map((l) => '  ' + l).join('\n'));
+  if (!first) { const c = $('card'); c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap'); }
+}
+SCRIPTS.forEach((s, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.nome; b.onclick = () => show(k); $('pills').append(b); });
+show(0, true);
+
+// hora de São Paulo no topo
+const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+const tick = () => { $('clock').textContent = 'São Paulo ' + fmt.format(new Date()); }; tick(); setInterval(tick, 20000);
+
+// cada bloco sobe quando chega na tela; a aba do topo acompanha a seção
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach((e, i) => { e.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(e); });
+const tabs = [...document.querySelectorAll('.tabs a')], secs = tabs.map((a) => document.querySelector(a.getAttribute('href')));
+const spy = () => { const y = scrollY + innerHeight * 0.4; let on = 0; secs.forEach((s, i) => { if (s && s.offsetTop <= y) on = i; }); tabs.forEach((a, i) => a.classList.toggle('on', i === on)); document.querySelector('.top').classList.toggle('scrolled', scrollY > 24); };
+addEventListener('scroll', spy, { passive: true }); spy();
+</script>
+</body>
+</html>
