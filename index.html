@@ -20,6 +20,10 @@ a{color:#e7e7e7} a:hover{color:#ffffff}
 .ghost:focus-visible{outline-offset:-5px}
 .ghost{border:0!important;border-radius:0!important;background:#212123!important;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace!important;letter-spacing:.16em;text-transform:uppercase;color:#f2f2f3!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 .ghost:hover{background:#2c2c2f!important;transform:translateY(-1px)}
+@keyframes iris{to{background-position:100% 50%}}
+.pearl:hover,.pearl:active,.pearl:focus-visible,.ghost:hover,.ghost:active,.ghost:focus-visible,.hr:not(:disabled):hover,.hr:not(:disabled):active{background-image:linear-gradient(100deg,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6)!important;background-size:200% 100%!important;background-position:0% 50%;border-color:transparent!important;color:#141414!important;animation:iris 2.2s linear infinite}
+.pearl:hover span{color:#55555b!important}
+@media (prefers-reduced-motion:reduce){.pearl:hover,.pearl:active,.pearl:focus-visible,.ghost:hover,.ghost:active,.ghost:focus-visible,.hr:not(:disabled):hover,.hr:not(:disabled):active{animation:none}}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
@@ -42,7 +46,13 @@ h1+p{color:#d0d0d4!important;text-shadow:0 2px 16px rgba(10,10,10,.95)}
 header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-delay:.12s}
 @media (prefers-reduced-motion:reduce){header,.hud{animation:none!important}html{scroll-behavior:auto}}
 /* seção Mundo: um computador escuro escrevendo código */
-.pcwrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:34px}
+.pcsec{position:relative;z-index:3;height:240vh;margin-top:-100vh;pointer-events:none}
+.pcpin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;padding:0 clamp(20px,3vw,40px);overflow:hidden}
+.pcwrap{width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:34px;transform:scale(var(--fit,1))}
+.pc-screen{position:relative;opacity:var(--o,1);transform:scale(var(--sx,1),var(--sy,1));filter:drop-shadow(0 0 calc(var(--flash,0) * 46px) rgba(255,255,255,.85));will-change:transform}
+.pc-screen::after{content:"";position:absolute;inset:0;background:#fff;opacity:var(--flash,0);pointer-events:none}
+.pc-t,.pc-neck,.pc-foot,.pc-keys{opacity:var(--rise,1);translate:0 calc((1 - var(--rise,1)) * 44px)}
+.pcsec.flat{height:auto;margin-top:0;padding:110px 0 120px;background:rgba(10,10,10,.8)}.pcsec.flat .pcpin{position:static;height:auto}
 .pc-t{margin:0;font-weight:700;font-size:clamp(17px,1.9vw,26px);letter-spacing:-.01em;color:#fff;text-align:center}
 .pc{width:100%;display:flex;flex-direction:column;align-items:center}
 .pc-screen{width:min(820px,100%);background:#060607;border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 0 0 6px #0d0d0e,0 0 0 7px rgba(255,255,255,.08),0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(255,255,255,.08);overflow:hidden;font:400 12.5px/1.75 'JetBrains Mono',ui-monospace,monospace;color:#8f8f95;text-align:left}
@@ -78,14 +88,13 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .pc-keys i.hit{background:#e6e6e8;transition:none}
 .pc-keys i.sp{grid-column:span 6}
 .pc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pc-sig{display:flex;justify-content:center;align-items:center;gap:14px;color:#fff}
 @media (max-width:720px){.pc-body{grid-template-columns:minmax(0,1fr)}.pc-tree,.pc-map{display:none}.pc-screen{font-size:10px}.pc-ln::before{width:20px;margin-right:8px}.pc-status span:nth-child(3),.pc-status span:nth-child(4){display:none}}
 @media (prefers-reduced-motion:reduce){.pc-caret{animation:none}.pc-code,.pc-term,.pc-map i,.pc-keys i{transition:none}}
 </style>
 </head>
 <body>
 <canvas class="bg" id="bg" aria-hidden="true"></canvas>
-<div id="topo" style="position:relative; z-index:1; min-height:100vh; background:transparent; color:#f2f2f2; font-family:Figtree, system-ui, sans-serif; overflow-x:hidden">
+<div id="topo" style="position:relative; z-index:1; min-height:100vh; background:transparent; color:#f2f2f2; font-family:Figtree, system-ui, sans-serif; overflow-x:clip">
 
 <header style="padding:22px clamp(20px,3vw,40px) 0">
 <nav style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:16px">
@@ -148,7 +157,8 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 </div>
 </section>
 
-<section id="mundo" style="position:relative; padding:110px clamp(20px,3vw,40px) 120px; background:rgba(10,10,10,.8); overflow:hidden">
+<section id="mundo" class="pcsec">
+<div class="pcpin">
 <div class="pcwrap">
 <p class="pc-t">Seu servidor. Precisamente.</p>
 <div class="pc" aria-hidden="true">
@@ -169,7 +179,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <div class="pc-keys" id="pcKeys"></div>
 </div>
 <p class="pc-sr">Animação: um computador escrevendo, linha por linha, o código Lua do script de rádio e iniciando o recurso no terminal.</p>
-<div class="pc-sig"><span style="font-family:Fredoka, sans-serif; font-size:clamp(13px,1.3vw,18px); letter-spacing:.2em">DEVITY</span><span style="width:1px; height:20px; background:rgba(255,255,255,.6)"></span><span style="font-size:clamp(14px,1.4vw,19px); font-weight:500">Scripts FiveM</span></div>
+</div>
 </div>
 </section>
 
@@ -334,7 +344,7 @@ const homeBg = (() => {
     cols.forEach((c, i) => { for (let r = 0; r < rows; r++) b.fillText(glyph[i][r], c.x, r * STEP + STEP / 2); });
   }
   function frame(now) {
-    const t = (now - t0) / 1000, sc = Math.min(1, Math.max(0, (window.scrollY || 0) / (H * 0.9))), vis = 1 - sc * sc * (3 - 2 * sc), cx = W / 2, cy = H * (0.54 - 0.16 * sc), R = Math.min(W * 0.44, H * 0.62) * (1 + 0.22 * sc); // ao rolar, o mundo sobe, cresce um pouco e apaga
+    const t = (now - t0) / 1000, sc = window.mapP != null ? window.mapP : Math.min(1, Math.max(0, (window.scrollY || 0) / (H * 0.9))), vis = 1 - sc * sc * (3 - 2 * sc), cx = W / 2, cy = H * (0.54 - 0.16 * sc), R = Math.min(W * 0.44, H * 0.62) * (1 + 0.22 * sc + 0.9 * sc * sc); // ao rolar, o mundo sobe, cresce um pouco e apaga
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (!base) drawBase(); g.drawImage(base, 0, 0, W, H);
     // chuva de códigos: cada coluna tem uma cabeça clara que desce e um rastro que apaga; dentro do mundo ela fica mais fraca
@@ -434,7 +444,29 @@ setHrs(5);
     timer = setTimeout(step, wait);
   }
   if (still.matches) { full(); return; }
-  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !timer) step(); }, { threshold: 0.15 }).observe(code);
+  window.pcPower = (on) => { if (on === seen) return; seen = on; if (on) { if (!timer) step(); } else { clearTimeout(timer); timer = 0; reset(); } };
+})();
+
+// transição do topo para o computador, ligada à rolagem: os quadros apagam, o mundo mergulha e some,
+// uma linha de luz acende no centro e abre na tela (como um monitor ligando); depois sobem o pé e o teclado e o código começa
+(() => {
+  const sec = document.getElementById('mundo'), wrap = sec.querySelector('.pcwrap'), hero = document.querySelector('#topo > section');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.classList.add('flat'); return; }
+  const cl = (x) => Math.min(1, Math.max(0, x)), seg = (p, a, b) => cl((p - a) / (b - a)), ease = (x) => x * x * (3 - 2 * x), set = (k, v) => sec.style.setProperty(k, v);
+  let raf = 0;
+  const fit = () => { set('--fit', Math.min(1, (innerHeight - 36) / Math.max(1, wrap.offsetHeight)).toFixed(3)); };
+  function update() {
+    raf = 0; const H = innerHeight, p = cl((scrollY - sec.offsetTop) / (H * 0.9));
+    window.mapP = cl(p / 0.6);
+    set('--o', p < 0.33 ? 0 : 1); set('--sx', (0.02 + 0.98 * ease(seg(p, 0.33, 0.5))).toFixed(4)); set('--sy', (0.004 + 0.996 * ease(seg(p, 0.5, 0.72))).toFixed(4));
+    set('--flash', (1 - ease(seg(p, 0.56, 0.86))).toFixed(3)); set('--rise', ease(seg(p, 0.68, 0.96)).toFixed(3));
+    hero.style.opacity = (1 - ease(seg(p, 0.02, 0.4))).toFixed(3); hero.style.transform = p > 0 ? `scale(${(1 + 0.05 * p).toFixed(4)})` : ''; hero.style.pointerEvents = p > 0.38 ? 'none' : '';
+    if (window.pcPower) window.pcPower(p >= 0.74 && sec.getBoundingClientRect().bottom > 0);
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { fit(); ask(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); ask(); });
+  fit(); update();
 })();
 </script>
 </body>
