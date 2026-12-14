@@ -99,10 +99,13 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .vol-bars i.on{background:#f2f2f2}
 .vol-bars i.top{box-shadow:0 0 14px rgba(255,255,255,.75)}
 .vol.drag .vol-bars i.on,.vol:hover .vol-bars i.on{background:var(--c)}
-.vol input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
-.vol:has(input:focus-visible){box-shadow:inset 0 0 0 2px #fff}
+.vol input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;outline:0}
+.vol.kb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .vol-scale{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin-top:-6px;padding:0 12px;font-size:9px;letter-spacing:.06em;color:#77777d}
 .vol-scale span{grid-row:1;text-align:center;white-space:nowrap}
+@keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(3.4);opacity:0}}
+.ping{fill:none;stroke:#fff;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ping 2.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.ping{display:none}}
 </style>
 </head>
 <body>
@@ -302,12 +305,9 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 </div>
 <div style="width:70%; height:1px; margin-top:-1px; background:linear-gradient(90deg,rgba(255,255,255,0),#ffffff,rgba(255,255,255,0)); box-shadow:0 0 12px #ffffff"></div>
 </div>
-<div style="position:relative; margin-top:-40px">
-<img src="img/jardim.webp" alt="Jardim noturno com dentes-de-leão translúcidos, flores e uma luz verde no centro" style="display:block; width:100%; height:clamp(420px,40vw,580px); object-fit:cover; object-position:50% 100%; -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%); mask-image:linear-gradient(180deg,transparent 0,#000 30%)">
-<div style="position:absolute; left:0; right:0; top:79%; display:flex; flex-direction:column; align-items:center; gap:12px; padding:0 20px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:56px 20px 110px">
 <a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver loja na Tebex <span style="color:#696969">agora</span></a>
 <span style="font-size:13px; color:#e0e0e0">Pagamento processado pela Tebex</span>
-</div>
 </div>
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:26px clamp(20px,3vw,40px) 30px; font-size:12.5px; color:#a6a6a6">
 <span>devity.com.br</span>
@@ -382,7 +382,6 @@ const homeBg = (() => {
     for (let i = 0; i < sea.length; i += 3) { const q = P(sea[i], sea[i + 1], sea[i + 2]); if (q[2] <= 0.02) continue; g.fillStyle = `rgba(170,170,178,${(0.05 + 0.13 * q[2]).toFixed(3)})`; g.fillRect(cx + q[0] * R - 0.6, cy - q[1] * R - 0.6, 1.2, 1.2); }
     const ds = Math.max(1.4, R / 210);
     for (let i = 0; i < land.length; i += 3) { const q = P(land[i], land[i + 1], land[i + 2]); if (q[2] <= 0.02) continue; { const v = (185 + 70 * q[2]) | 0; g.fillStyle = `rgba(${v},${v},${v},${(0.2 + 0.75 * q[2]).toFixed(3)})`; } g.fillRect(cx + q[0] * R - ds / 2, cy - q[1] * R - ds / 2, ds, ds); }
-    if (window.hudTrack) window.hudTrack(land, P, cx, cy, R);
     // satélite numa órbita inclinada: some quando passa por trás do mundo
     const oa = t * 0.5, ox = Math.cos(oa) * 1.2, oz = Math.sin(oa) * 1.2, sxp = cx + (ox * 0.94 + 0) * R, syp = cy - (ox * 0.34 - oz * 0.12) * R;
     g.strokeStyle = 'rgba(255,255,255,.09)'; g.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * 6.2832, X = cx + Math.cos(a) * 1.2 * 0.94 * R, Y = cy - (Math.cos(a) * 1.2 * 0.34 - Math.sin(a) * 1.2 * 0.12) * R; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke();
@@ -417,10 +416,11 @@ const setHrs = (n) => {
   hrsRange.value = hrs; hrsRange.setAttribute('aria-valuetext', hrs + ' ' + word + ', R$ ' + hrs * 20);
 };
 const volAt = (e) => { const r = volBars.getBoundingClientRect(); setHrs(1 + Math.floor((e.clientX - r.left) / r.width * 25)); };
-vol.addEventListener('pointerdown', (e) => { vol.setPointerCapture(e.pointerId); vol.classList.add('drag'); volAt(e); hrsRange.focus({ preventScroll: true }); e.preventDefault(); });
+vol.addEventListener('pointerdown', (e) => { vol.setPointerCapture(e.pointerId); vol.classList.add('drag'); vol.classList.remove('kb'); volAt(e); hrsRange.focus({ preventScroll: true }); e.preventDefault(); });
 vol.addEventListener('pointermove', (e) => { if (vol.classList.contains('drag')) volAt(e); });
 for (const ev of ['pointerup', 'pointercancel']) vol.addEventListener(ev, () => vol.classList.remove('drag'));
 hrsRange.addEventListener('input', () => setHrs(+hrsRange.value));
+hrsRange.addEventListener('keydown', () => vol.classList.add('kb')); hrsRange.addEventListener('blur', () => vol.classList.remove('kb'));
 setHrs(5);
 
 // computador da seção Mundo: escreve o código do rádio, inicia o recurso no terminal e começa de novo
@@ -500,33 +500,24 @@ setHrs(5);
   fit(); update();
 })();
 
-// quadros do topo: a ponta de cada linha fica presa num ponto de terra do mundo e anda com ele;
-// quando o ponto vai para trás do mundo, a linha desliza até outro ponto que esteja de frente
+// quadros do topo: cada quadro flutua de leve junto com a sua linha e o seu ponto, como uma peça só; o ponto pulsa.
+// o mouse empurra um pouco cada quadro, em medidas diferentes, para dar profundidade
 (() => {
-  const svg = document.querySelector('.stage > svg'), groups = svg ? svg.querySelectorAll('.hudl') : []; if (groups.length < 2) return;
-  const lines = [...groups[0].querySelectorAll('polyline')], dots = [...groups[1].querySelectorAll('circle')];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || dots.length < lines.length * 2) return;
-  const marks = lines.map((l, k) => { const p = l.getAttribute('points').trim().split(/\s+/).map((q) => q.split(',').map(Number)), end = p[p.length - 1], elbow = p[p.length - 2];
-    return { l, head: p.slice(0, -1).map((q) => q.join(',')).join(' '), elbow, side: end[0] > elbow[0] ? 1 : -1, home: end, x: end[0], y: end[1], fx: end[0], fy: end[1], k: 1, i: -1, a: dots[k * 2], b: dots[k * 2 + 1] }; });
-  window.hudTrack = (land, P, cx, cy, R) => {
-    const r = svg.getBoundingClientRect(); if (r.width < 10) return;
-    const sc = Math.max(r.width / 1200, r.height / 760), ox = r.left + (r.width - 1200 * sc) / 2, oy = r.top + (r.height - 760 * sc) / 2;
-    const at = (i) => { const q = P(land[i], land[i + 1], land[i + 2]); return [(cx + q[0] * R - ox) / sc, (cy - q[1] * R - oy) / sc, q[2]]; };
-    const ok = (m, p) => p[2] > 0.2 && p[0] > 300 && p[0] < 1010 && p[1] > 50 && p[1] < 715 && (p[0] - m.elbow[0]) * m.side > 40;
-    for (const m of marks) {
-      let p = m.i >= 0 ? at(m.i) : null;
-      if (!p || !ok(m, p)) { // procura outro ponto: de frente, perto de onde a linha nasceu e longe das outras pontas
-        let best = -1, bd = 1e9; p = null;
-        for (let i = (Math.random() * 7 | 0) * 3; i < land.length; i += 21) { const c = at(i); if (c[2] < 0.5 || !ok(m, c)) continue;
-          if (marks.some((o) => o !== m && (Math.hypot(o.x - c[0], o.y - c[1]) < 110 || Math.hypot((o.tx ?? o.x) - c[0], (o.ty ?? o.y) - c[1]) < 110))) continue;
-          const d = Math.hypot(c[0] - m.home[0], c[1] - m.home[1]); if (d < bd) { bd = d; best = i; p = c; } }
-        m.i = best; m.fx = m.x; m.fy = m.y; m.k = 0; // desliza do lugar atual até o ponto novo
-      }
-      const tx = p ? p[0] : m.home[0], ty = p ? p[1] : m.home[1]; m.tx = tx; m.ty = ty; m.k = Math.min(1, m.k + 0.045); const e = m.k * m.k * (3 - 2 * m.k); m.x = m.fx + (tx - m.fx) * e; m.y = m.fy + (ty - m.fy) * e; // depois de chegar, fica exatamente em cima do ponto
-      const X = m.x.toFixed(1), Y = m.y.toFixed(1); m.l.setAttribute('points', m.head + ' ' + X + ',' + Y);
-      m.a.setAttribute('cx', X); m.a.setAttribute('cy', Y); m.b.setAttribute('cx', X); m.b.setAttribute('cy', Y);
-    }
-  };
+  const stage = document.querySelector('.stage'), svg = stage && stage.querySelector(':scope > svg'), groups = svg ? svg.querySelectorAll('.hudl') : []; if (groups.length < 2) return;
+  const lines = [...groups[0].querySelectorAll('polyline')], dots = [...groups[1].querySelectorAll('circle')], huds = [...stage.querySelectorAll(':scope > .hud')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || dots.length < lines.length * 2 || huds.length < lines.length + 1) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const parts = lines.map((l, k) => { const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('cx', dots[k * 2].getAttribute('cx')); ring.setAttribute('cy', dots[k * 2].getAttribute('cy')); ring.setAttribute('r', 5); ring.setAttribute('class', 'ping'); ring.style.animationDelay = k * 0.7 + 's'; groups[1].append(ring);
+    return { box: huds[k + 1], svg: [l, dots[k * 2], dots[k * 2 + 1], ring], amp: 5 + (k % 2) * 2, sp: 0.5 + k * 0.09, ph: k * 1.7, depth: 5 + k * 2.5 }; });
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  function tick(now) {
+    requestAnimationFrame(tick); const r = svg.getBoundingClientRect(); if (r.width < 10 || r.bottom < 0) return; // no celular as linhas ficam escondidas; fora da tela não precisa mexer
+    const t = now / 1000, sc = Math.max(r.width / 1200, r.height / 760); mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
+    for (const p of parts) { const dx = Math.sin(t * p.sp + p.ph) * p.amp + mx * p.depth * 2, dy = Math.cos(t * p.sp * 0.8 + p.ph) * p.amp * 0.8 + my * p.depth * 2;
+      p.box.style.translate = dx.toFixed(2) + 'px ' + dy.toFixed(2) + 'px'; const tr = `translate(${(dx / sc).toFixed(2)} ${(dy / sc).toFixed(2)})`; for (const el of p.svg) el.setAttribute('transform', tr); }
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
