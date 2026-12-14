@@ -131,6 +131,19 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .dlg-x:hover{color:#fff}
 @media (max-width:720px){.dlg-box{grid-template-columns:1fr}.dlg-art{min-height:170px}.dlg-txt{padding:22px 22px 24px}.dlg h3{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.dlg[open] .dlg-box,.dlg[open]::backdrop{animation:none}}
+/* abas dos produtos */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.2);border-radius:0;background:transparent;color:#c9c9cf;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background-color .16s,color .16s,border-color .16s}
+.tab:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+.tab[aria-selected="true"]{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a}
+.tab:focus-visible{outline-offset:-4px}.tab[aria-selected="true"]:focus-visible{outline-color:#0a0a0a}
+.tabp[hidden]{display:none}
+.tabp:not([hidden]){animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.soon{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:640px;padding:34px 32px;background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.soon-k{font:500 10.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;color:#c9c9cf}
+.soon h3{margin:0;font-size:22px;letter-spacing:.04em;color:#fff}
+.soon p{margin:0;font-size:14.5px;line-height:1.6;color:#b7b7b7}
+@media (prefers-reduced-motion:reduce){.tabp:not([hidden]){animation:none}}
 </style>
 </head>
 <body>
@@ -232,6 +245,12 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 </div>
 <p style="flex:1 1 300px; max-width:400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">Cada script sai em duas versões — Escrow protegida ou Open Source pra você mexer à vontade. A compra é feita direto pela Tebex.</p>
 </div>
+<div class="tabs" role="tablist" aria-label="Tipos de produto">
+<button type="button" class="tab" role="tab" id="tab-scripts" aria-controls="painel-scripts" aria-selected="true">Scripts</button>
+<button type="button" class="tab" role="tab" id="tab-abertos" aria-controls="painel-abertos" aria-selected="false" tabindex="-1">Scripts abertos</button>
+<button type="button" class="tab" role="tab" id="tab-roupas" aria-controls="painel-roupas" aria-selected="false" tabindex="-1">Roupas</button>
+</div>
+<div class="tabp" id="painel-scripts" role="tabpanel" aria-labelledby="tab-scripts">
 <div style="display:flex; flex-wrap:wrap; gap:20px">
 <article style="flex:1 1 300px; min-width:0; padding:1px; background:rgba(255,255,255,.16); clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))">
 <div style="height:100%; box-sizing:border-box; background:#0b0b0b; clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); display:flex; flex-direction:column">
@@ -283,6 +302,15 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <div style="margin-top:auto; font-family:'JetBrains Mono', monospace; font-size:10.5px; line-height:1.9; letter-spacing:.14em; color:#a6a6a6">SEM KEY OU TRAVA DE IP PRÓPRIA<br>ASSINATURA DEVITY NOS CRÉDITOS</div>
 </div>
 </article>
+</div>
+</div>
+<div class="tabp" id="painel-abertos" role="tabpanel" aria-labelledby="tab-abertos" hidden>
+<div class="soon"><span class="soon-k">EM BREVE</span><h3>Scripts abertos</h3><p>Ainda não há scripts abertos publicados aqui. Quando saírem, aparecem nesta aba; os avisos chegam primeiro no Discord.</p>
+<a class="ghost" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; min-height:44px; padding:0 22px; text-decoration:none">Entrar no Discord</a></div>
+</div>
+<div class="tabp" id="painel-roupas" role="tabpanel" aria-labelledby="tab-roupas" hidden>
+<div class="soon"><span class="soon-k">EM BREVE</span><h3>Roupas</h3><p>Ainda não há roupas publicadas aqui. Quando saírem, aparecem nesta aba; os avisos chegam primeiro no Discord.</p>
+<a class="ghost" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; min-height:44px; padding:0 22px; text-decoration:none">Entrar no Discord</a></div>
 </div>
 </div>
 </section>
@@ -567,6 +595,14 @@ setHrs(5);
   document.getElementById('dlgX').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (from) from.focus({ preventScroll: true }); });
+})();
+
+// abas dos produtos: clique ou setas do teclado
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs .tab')]; if (!tabs.length) return;
+  const pick = (t, focus) => { for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } if (focus) t.focus(); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
 })();
 </script>
 </body>
