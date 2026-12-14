@@ -108,8 +108,6 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 @media (prefers-reduced-motion:reduce){.ping{display:none}}
 /* pontinho de informação ao lado do "Ver na Tebex" e o painel grande que ele abre */
 .info-b{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:#0d0d0e;color:#fff;font:500 15px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;transition:background-color .16s,color .16s,transform .12s}
-.info-b::after{content:"";position:absolute;inset:-1px;border:1px solid #fff;border-radius:50%;animation:infoPing 2.6s ease-out infinite;pointer-events:none}
-@keyframes infoPing{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}
 .info-b:hover,.info-b:focus-visible{background:#f2f2f2;color:#0a0a0a;transform:translateY(-1px)}
 .dlg{width:100%;max-width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;color:#f2f2f2;overflow:visible}
 .dlg::backdrop{background:rgba(5,5,6,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
@@ -132,7 +130,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .dlg-x{position:absolute;right:22px;top:10px;z-index:2;width:40px;height:40px;border:0;background:none;color:#c9c9cf;font:400 24px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .dlg-x:hover{color:#fff}
 @media (max-width:720px){.dlg-box{grid-template-columns:1fr}.dlg-art{min-height:170px}.dlg-txt{padding:22px 22px 24px}.dlg h3{font-size:24px}}
-@media (prefers-reduced-motion:reduce){.info-b::after{animation:none;opacity:0}.dlg[open] .dlg-box,.dlg[open]::backdrop{animation:none}}
+@media (prefers-reduced-motion:reduce){.dlg[open] .dlg-box,.dlg[open]::backdrop{animation:none}}
 </style>
 </head>
 <body>
@@ -247,7 +245,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff">Rádio</h3>
 <p style="margin:0; font-size:14.5px; line-height:1.6; color:#b7b7b7">Comunicação por frequência entre os jogadores da sua cidade.</p>
 <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">ESCROW</span><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">OPEN SOURCE</span></div>
-<div style="margin-top:auto; padding-top:8px; display:flex; align-items:center; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><button type="button" class="info-b" data-info="radio" aria-haspopup="dialog" aria-label="O que o Rádio tem">i</button></div>
+<div style="margin-top:auto; padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><button type="button" class="info-b" data-info="radio" aria-haspopup="dialog" aria-label="O que o Rádio tem">?</button></div>
 </div>
 </div>
 </article>
@@ -263,7 +261,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff">Painel Ilegal</h3>
 <p style="margin:0; font-size:14.5px; line-height:1.6; color:#b7b7b7">Painel para a gestão das organizações ilegais do servidor.</p>
 <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">ESCROW</span><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">OPEN SOURCE</span></div>
-<div style="margin-top:auto; padding-top:8px; display:flex; align-items:center; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><button type="button" class="info-b" data-info="painel" aria-haspopup="dialog" aria-label="O que o Painel Ilegal tem">i</button></div>
+<div style="margin-top:auto; padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><button type="button" class="info-b" data-info="painel" aria-haspopup="dialog" aria-label="O que o Painel Ilegal tem">?</button></div>
 </div>
 </div>
 </article>
@@ -304,7 +302,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <div style="display:inline-block; background:#f2f2f2; color:#0a0a0a; font-family:'JetBrains Mono', monospace; font-size:10.5px; font-weight:500; letter-spacing:.2em; padding:5px 12px; clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%)">TABELA DE ENCOMENDA</div>
 <div style="padding:1px; background:rgba(255,255,255,.7); clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))">
 <div style="background:radial-gradient(90% 70% at 100% 0%, rgba(193,193,193,.12) 0%, rgba(7,7,7,0) 60%), #070707; clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); padding:30px 30px 26px; display:flex; flex-direction:column; gap:22px">
-<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px"><span style="font-family:Fredoka, sans-serif; font-size:clamp(44px,5vw,68px); line-height:1; color:#ffffff">R$ 20</span><span style="font-size:17px; color:#b7b7b7">/ hora</span></div>
+<div aria-live="polite" style="display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px"><span id="hrs-big" style="font-family:Fredoka, sans-serif; font-size:clamp(46px,5.4vw,74px); line-height:1; color:#ffffff; font-variant-numeric:tabular-nums">R$ 100</span><span id="hrs-big-h" style="font-family:Fredoka, sans-serif; font-size:clamp(24px,2.6vw,36px); line-height:1; color:#b7b7b7; font-variant-numeric:tabular-nums">5 horas</span></div>
 <div style="display:flex; flex-direction:column; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em">
 <div style="display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1)"><span style="color:#a6a6a6">VALOR POR HORA</span><span style="color:#ffffff">R$ 20</span></div>
 <div style="display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1)"><span style="color:#a6a6a6">LIMITE POR PEDIDO</span><span style="color:#ffffff">25 HORAS</span></div>
@@ -314,7 +312,6 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px"><span id="hrs-label" style="color:#a6a6a6">QUANTAS HORAS?</span><span id="hrs-n" aria-hidden="true" style="color:#ffffff">05 / 25 H</span></div>
 <div class="vol" id="vol"><div class="vol-bars" id="volBars" aria-hidden="true"></div><input type="range" id="hrs-range" min="1" max="25" step="1" value="5" aria-labelledby="hrs-label"></div>
 <div class="vol-scale" aria-hidden="true"><span style="grid-column:1">01</span><span style="grid-column:5">05</span><span style="grid-column:10">10</span><span style="grid-column:15">15</span><span style="grid-column:20">20</span><span style="grid-column:25">25</span></div>
-<div style="display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1); border-bottom:1px solid rgba(255,255,255,.1)"><span style="color:#a6a6a6">TOTAL ESTIMADO</span><span id="hrs-total" style="color:#ffffff">R$ 100</span></div>
 <a class="pearl" href="https://ig.me/m/naluwsa" target="_blank" rel="noopener" style="letter-spacing:0"><span id="hrs-go">Agendar 5 horas</span></a>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.16em; color:#c9c9c9"><svg width="120" height="18" viewBox="0 0 120 18" fill="#c9c9c9" aria-hidden="true" style="display:block; flex:none"><rect x="0" y="0" width="1" height="18"></rect><rect x="2" y="0" width="3" height="18"></rect><rect x="10" y="0" width="1" height="18"></rect><rect x="12" y="0" width="1" height="18"></rect><rect x="15" y="0" width="2" height="18"></rect><rect x="18" y="0" width="1" height="18"></rect><rect x="24" y="0" width="2" height="18"></rect><rect x="27" y="0" width="2" height="18"></rect><rect x="34" y="0" width="1" height="18"></rect><rect x="38" y="0" width="2" height="18"></rect><rect x="42" y="0" width="1" height="18"></rect><rect x="44" y="0" width="1" height="18"></rect><rect x="46" y="0" width="1" height="18"></rect><rect x="48" y="0" width="1" height="18"></rect><rect x="54" y="0" width="1" height="18"></rect><rect x="57" y="0" width="2" height="18"></rect><rect x="60" y="0" width="2" height="18"></rect><rect x="63" y="0" width="2" height="18"></rect><rect x="66" y="0" width="2" height="18"></rect><rect x="69" y="0" width="1" height="18"></rect><rect x="72" y="0" width="2" height="18"></rect><rect x="75" y="0" width="2" height="18"></rect><rect x="79" y="0" width="1" height="18"></rect><rect x="84" y="0" width="1" height="18"></rect><rect x="91" y="0" width="1" height="18"></rect><rect x="95" y="0" width="1" height="18"></rect><rect x="104" y="0" width="3" height="18"></rect><rect x="108" y="0" width="2" height="18"></rect><rect x="114" y="0" width="1" height="18"></rect></svg><span>DEVITY · SOB MEDIDA</span></div>
@@ -439,7 +436,7 @@ for (let i = 0; i < 25; i++) { const b = document.createElement('i'); b.style.se
 const setHrs = (n) => {
   hrs = Math.min(25, Math.max(1, Math.round(n))); const word = hrs === 1 ? 'hora' : 'horas';
   document.getElementById('hrs-n').textContent = String(hrs).padStart(2, '0') + ' / 25 H';
-  document.getElementById('hrs-total').textContent = 'R$ ' + hrs * 20;
+  document.getElementById('hrs-big').textContent = 'R$ ' + hrs * 20; document.getElementById('hrs-big-h').textContent = hrs + ' ' + word;
   document.getElementById('hrs-go').textContent = 'Agendar ' + hrs + ' ' + word;
   [...volBars.children].forEach((b, i) => { b.classList.toggle('on', i < hrs); b.classList.toggle('top', i === hrs - 1); });
   hrsRange.value = hrs; hrsRange.setAttribute('aria-valuetext', hrs + ' ' + word + ', R$ ' + hrs * 20);
