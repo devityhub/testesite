@@ -13,10 +13,12 @@
 <style>
 body{margin:0;background:#0a0a0a;font-family:Figtree,system-ui,sans-serif} html{scroll-behavior:smooth}
 a{color:#e7e7e7} a:hover{color:#ffffff}
-.pearl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:700 15px/1 Figtree,system-ui,sans-serif;color:#141414;text-decoration:none;cursor:pointer;background:#fff;box-shadow:0 3px 0 rgba(255,255,255,.38);transition:background-color .16s,transform .12s,box-shadow .12s}
-.pearl:hover{color:#141414;background:#f1f1f1;transform:translateY(-1px)}
-.pearl:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.38)}
-.ghost{border:0!important;border-radius:12px!important;background:#212123!important;font:700 15px/1 Figtree,system-ui,sans-serif!important;color:#f2f2f3!important}
+.pearl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:0;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;text-decoration:none;cursor:pointer;background:#f2f2f2;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:background-color .16s,transform .12s}
+.pearl:hover{color:#0a0a0a;background:#fff;transform:translateY(-1px)}
+.pearl:active{transform:translateY(1px)}
+.pearl:focus-visible{outline-color:#0a0a0a;outline-offset:-5px}
+.ghost:focus-visible{outline-offset:-5px}
+.ghost{border:0!important;border-radius:0!important;background:#212123!important;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace!important;letter-spacing:.16em;text-transform:uppercase;color:#f2f2f3!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 .ghost:hover{background:#2c2c2f!important;transform:translateY(-1px)}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -26,14 +28,59 @@ a{color:#e7e7e7} a:hover{color:#ffffff}
 @media (prefers-reduced-motion:reduce){.ff,.bob,.blink,.pulse{animation:none!important}}
 @media (max-width:820px){.hud{position:static!important;width:auto!important;margin:18px 0 0!important} .hudl,.navc{display:none!important} .stage{aspect-ratio:auto!important} .stage>svg{display:none!important} .stage>img{position:relative!important;height:440px!important;margin-top:8px;object-position:56% 40%}}
 .bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-h1,h2,h3{font-family:Fredoka,sans-serif!important;font-weight:600!important}
-h1{letter-spacing:.01em!important;text-shadow:0 2px 22px rgba(10,10,10,.95),0 0 4px rgba(10,10,10,.8)}
-h2{letter-spacing:-.012em!important}
+h3{font-family:Fredoka,sans-serif!important;font-weight:600!important}
+h1{font-family:Figtree,system-ui,sans-serif!important;font-weight:500!important;line-height:1.1!important}
+h1{letter-spacing:-.02em!important;text-shadow:0 2px 22px rgba(10,10,10,.95),0 0 4px rgba(10,10,10,.8)}
 h1+p{color:#d0d0d4!important;text-shadow:0 2px 16px rgba(10,10,10,.95)}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hrs{display:flex;flex-wrap:wrap;gap:8px}
+.hr{min-width:44px;min-height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.2);border-radius:0;background:transparent;color:#d5d5d5;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s}
+.hr:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.hr[aria-pressed="true"]{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a}
+.hr:disabled{opacity:.35;cursor:default}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-delay:.12s}
 @media (prefers-reduced-motion:reduce){header,.hud{animation:none!important}html{scroll-behavior:auto}}
+/* seção Mundo: um computador escuro escrevendo código */
+.pcwrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:34px}
+.pc-t{margin:0;font-weight:700;font-size:clamp(17px,1.9vw,26px);letter-spacing:-.01em;color:#fff;text-align:center}
+.pc{width:100%;display:flex;flex-direction:column;align-items:center}
+.pc-screen{width:min(820px,100%);background:#060607;border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 0 0 6px #0d0d0e,0 0 0 7px rgba(255,255,255,.08),0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(255,255,255,.08);overflow:hidden;font:400 12.5px/1.75 'JetBrains Mono',ui-monospace,monospace;color:#8f8f95;text-align:left}
+.pc-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:11px;color:#6f6f75}
+.pc-bar i{width:8px;height:8px;border-radius:50%;background:#2c2c2f}
+.pc-bar span{flex:1;text-align:center;margin-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-body{display:grid;grid-template-columns:150px minmax(0,1fr) 44px}
+.pc-tree{padding:12px 10px;border-right:1px solid rgba(255,255,255,.06);font-size:11px;line-height:1.9;color:#5f5f65;white-space:nowrap;overflow:hidden}
+.pc-tree b{display:block;margin-bottom:4px;font-weight:500;letter-spacing:.1em;color:#8f8f95}
+.pc-tree span{display:block}.pc-tree .in{padding-left:12px}
+.pc-tree .on{margin:0 -10px;padding:0 10px;background:rgba(255,255,255,.06);color:#e6e6e8}
+.pc-main{display:flex;flex-direction:column;min-width:0}
+.pc-tabs{display:flex;gap:18px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.06);font-size:11px;color:#5f5f65}
+.pc-tabs b{font-weight:500;color:#e6e6e8}
+.pc-code{flex:1;padding:10px 0;counter-reset:ln;overflow:hidden;transition:opacity .45s}
+.pc-code.out,.pc-term.out{opacity:0}
+.pc-ln{display:block;min-height:1.75em;padding-right:14px;white-space:pre}
+.pc-ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:34px;margin-right:12px;text-align:right;color:#3d3d42}
+.pc-ln.cur{background:rgba(255,255,255,.05)}
+.pc-ln .k{color:#fff}.pc-ln .f{color:#d6d6da}.pc-ln .s{color:#a0a0a6}.pc-ln .n{color:#c4c4ca}
+.pc-caret{display:inline-block;width:7px;height:1.05em;margin-left:1px;vertical-align:text-bottom;background:#e6e6e8;animation:blink 1.1s steps(1) infinite}
+.pc-term{min-height:78px;padding:8px 14px 10px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;white-space:pre;overflow:hidden;transition:opacity .45s}
+.pc-term-t{font-size:10px;letter-spacing:.14em;color:#5f5f65}
+.pc-term .ok{color:#d6d6da}
+.pc-map{display:flex;flex-direction:column;gap:4px;padding:12px 8px;border-left:1px solid rgba(255,255,255,.06)}
+.pc-map i{display:block;height:2px;border-radius:1px;background:rgba(255,255,255,.2);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.pc-status{display:flex;gap:18px;padding:6px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0d0d0e;font-size:10.5px;color:#6f6f75;white-space:nowrap}
+.pc-status span:last-child{margin-left:auto}
+.pc-neck{width:74px;height:44px;background:linear-gradient(#0e0e0f,#161617);border-inline:1px solid rgba(255,255,255,.08)}
+.pc-foot{width:230px;height:10px;border-radius:6px 6px 2px 2px;background:#161617;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.pc-keys{width:min(520px,86%);margin-top:26px;display:grid;grid-template-columns:repeat(14,1fr);gap:4px;padding:10px;border-radius:8px;background:#0d0d0e;box-shadow:0 0 0 1px rgba(255,255,255,.08);transform:perspective(700px) rotateX(38deg);transform-origin:top}
+.pc-keys i{height:14px;border-radius:3px;background:#19191b;transition:background-color .3s}
+.pc-keys i.hit{background:#e6e6e8;transition:none}
+.pc-keys i.sp{grid-column:span 6}
+.pc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pc-sig{display:flex;justify-content:center;align-items:center;gap:14px;color:#fff}
+@media (max-width:720px){.pc-body{grid-template-columns:minmax(0,1fr)}.pc-tree,.pc-map{display:none}.pc-screen{font-size:10px}.pc-ln::before{width:20px;margin-right:8px}.pc-status span:nth-child(3),.pc-status span:nth-child(4){display:none}}
+@media (prefers-reduced-motion:reduce){.pc-caret{animation:none}.pc-code,.pc-term,.pc-map i,.pc-keys i{transition:none}}
 </style>
 </head>
 <body>
@@ -101,8 +148,29 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 </div>
 </section>
 
-<section id="mundo" style="position:relative; background:#120a26; overflow:hidden">
-<div style="position:relative; left:50%; transform:translateX(-50%); width:max(100%, 780px); aspect-ratio:1440 / 1000"><img src="img/mundo.webp" alt="Ilustração: uma ilha flutuante de musgo com um computador mostrando código Lua, num bosque lilás com névoa, vaga-lumes, uma placa neon e um rack de servidor dentro de uma árvore" style="position:absolute; inset:0; width:100%; height:100%; display:block"><img class="bob" src="img/terminal.webp" alt="" style="position:absolute; left:14.792%; top:28.2%; width:16.944%; height:auto; animation-delay:0s; animation-duration:8s; pointer-events:none"><img class="bob" src="img/chaves.webp" alt="" style="position:absolute; left:20.694%; top:45.075%; width:8.993%; height:auto; animation-delay:1.2s; animation-duration:6.5s; pointer-events:none"><img class="bob" src="img/caneca.webp" alt="" style="position:absolute; left:27.569%; top:49.1%; width:6.076%; height:auto; animation-delay:2.4s; animation-duration:7.5s; pointer-events:none"><img class="bob" src="img/pato.webp" alt="" style="position:absolute; left:71.389%; top:41.25%; width:7.535%; height:auto; animation-delay:0.6s; animation-duration:6.8s; pointer-events:none"><img class="bob" src="img/fone.webp" alt="" style="position:absolute; left:76.181%; top:25.9%; width:10.208%; height:auto; animation-delay:3s; animation-duration:8.5s; pointer-events:none"><svg viewBox="0 0 1440 1000" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none"><g class="ff" style="animation-delay:0.9s;animation-duration:5.0s"><circle cx="752" cy="789" r="11" fill="#ffe28a" opacity=".16"></circle><circle cx="752" cy="789" r="2.3" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:1.3s;animation-duration:4.3s"><circle cx="1321" cy="354" r="10" fill="#ffe28a" opacity=".16"></circle><circle cx="1321" cy="354" r="2.2" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:0.7s;animation-duration:4.5s"><circle cx="457" cy="820" r="10" fill="#ffe28a" opacity=".16"></circle><circle cx="457" cy="820" r="2.3" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:1.7s;animation-duration:3.0s"><circle cx="201" cy="777" r="6" fill="#fff3b0" opacity=".16"></circle><circle cx="201" cy="777" r="1.4" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:3.2s;animation-duration:4.6s"><circle cx="1030" cy="214" r="7" fill="#ffe28a" opacity=".16"></circle><circle cx="1030" cy="214" r="1.6" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:0.1s;animation-duration:3.9s"><circle cx="983" cy="479" r="8" fill="#ffe28a" opacity=".16"></circle><circle cx="983" cy="479" r="1.8" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:1.9s;animation-duration:5.2s"><circle cx="74" cy="747" r="7" fill="#ffe28a" opacity=".16"></circle><circle cx="74" cy="747" r="1.6" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:2.6s;animation-duration:3.8s"><circle cx="1250" cy="346" r="8" fill="#fff3b0" opacity=".16"></circle><circle cx="1250" cy="346" r="1.8" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:1.3s;animation-duration:3.6s"><circle cx="385" cy="773" r="6" fill="#fff3b0" opacity=".16"></circle><circle cx="385" cy="773" r="1.4" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:0.0s;animation-duration:5.2s"><circle cx="136" cy="608" r="10" fill="#ffe28a" opacity=".16"></circle><circle cx="136" cy="608" r="2.1" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:1.3s;animation-duration:5.1s"><circle cx="392" cy="654" r="9" fill="#ffe28a" opacity=".16"></circle><circle cx="392" cy="654" r="2.0" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:2.0s;animation-duration:5.1s"><circle cx="1030" cy="538" r="9" fill="#fff3b0" opacity=".16"></circle><circle cx="1030" cy="538" r="1.9" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:5.0s;animation-duration:5.9s"><circle cx="1382" cy="620" r="7" fill="#fff3b0" opacity=".16"></circle><circle cx="1382" cy="620" r="1.6" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:4.0s;animation-duration:5.7s"><circle cx="974" cy="868" r="5" fill="#ffe28a" opacity=".16"></circle><circle cx="974" cy="868" r="1.2" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:3.5s;animation-duration:3.7s"><circle cx="1168" cy="199" r="10" fill="#fff3b0" opacity=".16"></circle><circle cx="1168" cy="199" r="2.3" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:2.7s;animation-duration:5.9s"><circle cx="361" cy="938" r="8" fill="#fff3b0" opacity=".16"></circle><circle cx="361" cy="938" r="1.7" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:0.2s;animation-duration:5.6s"><circle cx="324" cy="907" r="8" fill="#ffe28a" opacity=".16"></circle><circle cx="324" cy="907" r="1.8" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:2.6s;animation-duration:4.1s"><circle cx="844" cy="803" r="6" fill="#ffe28a" opacity=".16"></circle><circle cx="844" cy="803" r="1.4" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:4.1s;animation-duration:5.9s"><circle cx="1393" cy="746" r="6" fill="#ffe28a" opacity=".16"></circle><circle cx="1393" cy="746" r="1.4" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:0.3s;animation-duration:5.4s"><circle cx="861" cy="910" r="8" fill="#ffe28a" opacity=".16"></circle><circle cx="861" cy="910" r="1.9" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:3.1s;animation-duration:3.9s"><circle cx="1389" cy="292" r="11" fill="#fff3b0" opacity=".16"></circle><circle cx="1389" cy="292" r="2.4" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:2.2s;animation-duration:2.9s"><circle cx="1437" cy="749" r="7" fill="#ffe28a" opacity=".16"></circle><circle cx="1437" cy="749" r="1.5" fill="#ffe28a"></circle></g><g class="ff" style="animation-delay:2.2s;animation-duration:4.1s"><circle cx="152" cy="168" r="10" fill="#fff3b0" opacity=".16"></circle><circle cx="152" cy="168" r="2.3" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:4.1s;animation-duration:4.2s"><circle cx="684" cy="169" r="6" fill="#fff3b0" opacity=".16"></circle><circle cx="684" cy="169" r="1.4" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:0.1s;animation-duration:4.2s"><circle cx="1083" cy="325" r="7" fill="#fff3b0" opacity=".16"></circle><circle cx="1083" cy="325" r="1.4" fill="#fff3b0"></circle></g><g class="ff" style="animation-delay:3.9s;animation-duration:5.4s"><circle cx="1305" cy="638" r="11" fill="#fff3b0" opacity=".16"></circle><circle cx="1305" cy="638" r="2.4" fill="#fff3b0"></circle></g></svg><div style="position:absolute; left:0; right:0; top:10%; padding:0 20px; text-align:center; pointer-events:none"><p style="margin:0; font-weight:700; font-size:clamp(17px,1.9vw,26px); letter-spacing:-.01em; color:#ffffff; text-shadow:0 2px 24px rgba(40,20,80,.6)">Seu servidor. Precisamente.</p></div><div style="position:absolute; left:0; right:0; bottom:5%; display:flex; justify-content:center; align-items:center; gap:14px; color:#ffffff; pointer-events:none"><span style="font-family:Fredoka, sans-serif; font-size:clamp(13px,1.3vw,18px); letter-spacing:.2em">DEVITY</span><span style="width:1px; height:20px; background:rgba(255,255,255,.6)"></span><span style="font-size:clamp(14px,1.4vw,19px); font-weight:500">Scripts FiveM</span></div></div>
+<section id="mundo" style="position:relative; padding:110px clamp(20px,3vw,40px) 120px; background:rgba(10,10,10,.8); overflow:hidden">
+<div class="pcwrap">
+<p class="pc-t">Seu servidor. Precisamente.</p>
+<div class="pc" aria-hidden="true">
+<div class="pc-screen">
+<div class="pc-bar"><i></i><i></i><i></i><span>devity-radio — client.lua</span></div>
+<div class="pc-body">
+<div class="pc-tree"><b>DEVITY-RADIO</b><span>fxmanifest.lua</span><span>config.lua</span><span class="on">client.lua</span><span>server.lua</span><span>html/</span><span class="in">index.html</span><span class="in">style.css</span><span>README.md</span></div>
+<div class="pc-main">
+<div class="pc-tabs"><b>client.lua</b><span>server.lua</span><span>config.lua</span></div>
+<div class="pc-code" id="pcCode"></div>
+<div class="pc-term"><div class="pc-term-t">TERMINAL</div><div id="pcTerm"></div><div id="pcOut" class="ok"></div></div>
+</div>
+<div class="pc-map" id="pcMap"></div>
+</div>
+<div class="pc-status"><span>main</span><span>0 erros</span><span>Lua 5.4</span><span>UTF-8</span><span id="pcPos">Ln 1, Col 1</span></div>
+</div>
+<div class="pc-neck"></div><div class="pc-foot"></div>
+<div class="pc-keys" id="pcKeys"></div>
+</div>
+<p class="pc-sr">Animação: um computador escrevendo, linha por linha, o código Lua do script de rádio e iniciando o recurso no terminal.</p>
+<div class="pc-sig"><span style="font-family:Fredoka, sans-serif; font-size:clamp(13px,1.3vw,18px); letter-spacing:.2em">DEVITY</span><span style="width:1px; height:20px; background:rgba(255,255,255,.6)"></span><span style="font-size:clamp(14px,1.4vw,19px); font-weight:500">Scripts FiveM</span></div>
+</div>
 </section>
 
 <section id="scripts" style="padding:120px clamp(20px,3vw,40px); background:rgba(10,10,10,.8)">
@@ -127,7 +195,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff">Rádio</h3>
 <p style="margin:0; font-size:14.5px; line-height:1.6; color:#b7b7b7">Comunicação por frequência entre os jogadores da sua cidade.</p>
 <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">ESCROW</span><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">OPEN SOURCE</span></div>
-<div style="margin-top:auto; padding-top:8px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px; font-size:14px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+<div style="margin-top:auto; padding-top:8px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div>
 </div>
 </article>
@@ -143,7 +211,7 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff">Painel Ilegal</h3>
 <p style="margin:0; font-size:14.5px; line-height:1.6; color:#b7b7b7">Painel para a gestão das organizações ilegais do servidor.</p>
 <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">ESCROW</span><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">OPEN SOURCE</span></div>
-<div style="margin-top:auto; padding-top:8px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px; font-size:14px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+<div style="margin-top:auto; padding-top:8px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div>
 </div>
 </article>
@@ -189,6 +257,12 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 <div style="display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1)"><span style="color:#a6a6a6">VALOR POR HORA</span><span style="color:#ffffff">R$ 20</span></div>
 <div style="display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1)"><span style="color:#a6a6a6">LIMITE POR PEDIDO</span><span style="color:#ffffff">25 HORAS</span></div>
 <div style="display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1); border-bottom:1px solid rgba(255,255,255,.1)"><span style="color:#a6a6a6">PEDIDO MÁXIMO</span><span style="color:#ffffff">R$ 500</span></div>
+</div>
+<div id="agendar" style="display:flex; flex-direction:column; gap:14px; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px"><span id="hrs-label" style="color:#a6a6a6">QUANTAS HORAS?</span><div style="display:flex; align-items:center; gap:10px"><button type="button" class="hr" data-step="-1" aria-label="Menos uma hora">−</button><span id="hrs-n" aria-live="polite" style="min-width:78px; text-align:center; color:#ffffff">5 HORAS</span><button type="button" class="hr" data-step="1" aria-label="Mais uma hora">+</button></div></div>
+<div class="hrs" role="group" aria-labelledby="hrs-label"><button type="button" class="hr" data-h="1" aria-pressed="false">1H</button><button type="button" class="hr" data-h="5" aria-pressed="true">5H</button><button type="button" class="hr" data-h="10" aria-pressed="false">10H</button><button type="button" class="hr" data-h="15" aria-pressed="false">15H</button><button type="button" class="hr" data-h="20" aria-pressed="false">20H</button><button type="button" class="hr" data-h="25" aria-pressed="false">25H</button></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1); border-bottom:1px solid rgba(255,255,255,.1)"><span style="color:#a6a6a6">TOTAL ESTIMADO</span><span id="hrs-total" style="color:#ffffff">R$ 100</span></div>
+<a class="pearl" href="https://ig.me/m/naluwsa" target="_blank" rel="noopener" style="letter-spacing:0"><span id="hrs-go">Agendar 5 horas</span></a>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.16em; color:#c9c9c9"><svg width="120" height="18" viewBox="0 0 120 18" fill="#c9c9c9" aria-hidden="true" style="display:block; flex:none"><rect x="0" y="0" width="1" height="18"></rect><rect x="2" y="0" width="3" height="18"></rect><rect x="10" y="0" width="1" height="18"></rect><rect x="12" y="0" width="1" height="18"></rect><rect x="15" y="0" width="2" height="18"></rect><rect x="18" y="0" width="1" height="18"></rect><rect x="24" y="0" width="2" height="18"></rect><rect x="27" y="0" width="2" height="18"></rect><rect x="34" y="0" width="1" height="18"></rect><rect x="38" y="0" width="2" height="18"></rect><rect x="42" y="0" width="1" height="18"></rect><rect x="44" y="0" width="1" height="18"></rect><rect x="46" y="0" width="1" height="18"></rect><rect x="48" y="0" width="1" height="18"></rect><rect x="54" y="0" width="1" height="18"></rect><rect x="57" y="0" width="2" height="18"></rect><rect x="60" y="0" width="2" height="18"></rect><rect x="63" y="0" width="2" height="18"></rect><rect x="66" y="0" width="2" height="18"></rect><rect x="69" y="0" width="1" height="18"></rect><rect x="72" y="0" width="2" height="18"></rect><rect x="75" y="0" width="2" height="18"></rect><rect x="79" y="0" width="1" height="18"></rect><rect x="84" y="0" width="1" height="18"></rect><rect x="91" y="0" width="1" height="18"></rect><rect x="95" y="0" width="1" height="18"></rect><rect x="104" y="0" width="3" height="18"></rect><rect x="108" y="0" width="2" height="18"></rect><rect x="114" y="0" width="1" height="18"></rect></svg><span>DEVITY · SOB MEDIDA</span></div>
 </div>
@@ -260,7 +334,7 @@ const homeBg = (() => {
     cols.forEach((c, i) => { for (let r = 0; r < rows; r++) b.fillText(glyph[i][r], c.x, r * STEP + STEP / 2); });
   }
   function frame(now) {
-    const t = (now - t0) / 1000, cx = W / 2, cy = H * 0.54, R = Math.min(W * 0.44, H * 0.62);
+    const t = (now - t0) / 1000, sc = Math.min(1, Math.max(0, (window.scrollY || 0) / (H * 0.9))), vis = 1 - sc * sc * (3 - 2 * sc), cx = W / 2, cy = H * (0.54 - 0.16 * sc), R = Math.min(W * 0.44, H * 0.62) * (1 + 0.22 * sc); // ao rolar, o mundo sobe, cresce um pouco e apaga
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (!base) drawBase(); g.drawImage(base, 0, 0, W, H);
     // chuva de códigos: cada coluna tem uma cabeça clara que desce e um rastro que apaga; dentro do mundo ela fica mais fraca
@@ -268,11 +342,12 @@ const homeBg = (() => {
     cols.forEach((c, i) => {
       const span = rows + c.len + 6, head = (c.head + t * c.v) % span, dxr = (c.x - cx) / R;
       for (let k = 0; k < c.len; k++) { const r = Math.floor(head - k); if (r < 0 || r >= rows) continue;
-        const y = r * STEP + STEP / 2, inside = dxr * dxr + ((y - cy) / R) ** 2 < 1, f = 1 - k / c.len, a = (k === 0 ? 0.85 : 0.42 * f * f) * (inside ? 0.3 : 1);
+        const y = r * STEP + STEP / 2, inside = dxr * dxr + ((y - cy) / R) ** 2 < 1, f = 1 - k / c.len, a = (k === 0 ? 0.85 : 0.42 * f * f) * (inside ? 1 - 0.7 * vis : 1);
         if (k === 0 && Math.random() < 0.06) glyph[i][r] = GLY[(Math.random() * GLY.length) | 0];
         g.fillStyle = k === 0 ? `rgba(255,255,255,${a.toFixed(3)})` : `rgba(190,190,196,${a.toFixed(3)})`; g.fillText(glyph[i][r], c.x, y); }
     });
     // o mundo
+    if (vis > 0.01) { g.globalAlpha = vis;
     const body = g.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R); body.addColorStop(0, 'rgba(40,40,43,.55)'); body.addColorStop(1, 'rgba(12,9,14,.78)');
     g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
     const air = g.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.16); air.addColorStop(0, 'rgba(255,255,255,0)'); air.addColorStop(0.42, 'rgba(235,235,240,.22)'); air.addColorStop(0.5, 'rgba(235,235,240,.11)'); air.addColorStop(1, 'rgba(255,255,255,0)');
@@ -288,21 +363,79 @@ const homeBg = (() => {
     const oa = t * 0.5, ox = Math.cos(oa) * 1.2, oz = Math.sin(oa) * 1.2, sxp = cx + (ox * 0.94 + 0) * R, syp = cy - (ox * 0.34 - oz * 0.12) * R;
     g.strokeStyle = 'rgba(255,255,255,.09)'; g.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * 6.2832, X = cx + Math.cos(a) * 1.2 * 0.94 * R, Y = cy - (Math.cos(a) * 1.2 * 0.34 - Math.sin(a) * 1.2 * 0.12) * R; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke();
     if (oz > 0 || Math.hypot(sxp - cx, syp - cy) > R) { g.fillStyle = '#fff'; g.beginPath(); g.arc(sxp, syp, 2.6, 0, 6.2832); g.fill(); g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.arc(sxp, syp, 7, 0, 6.2832); g.fill(); }
+    g.globalAlpha = 1; }
     if (!still.matches) raf = requestAnimationFrame(frame);
   }
   if (document.fonts && document.fonts.load) document.fonts.load('500 12px "JetBrains Mono"').then(() => { base = null; }).catch(() => {});
   return {
     start() { cancelAnimationFrame(raf); size(); t0 = t0 || performance.now(); raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; },
+    scroll() { if (still.matches) frame(t0); },
     resize() { if (document.body.dataset.home) { size(); if (still.matches) frame(performance.now()); } },
   };
 })();
 homeBg.start();
 addEventListener('resize', () => homeBg.resize());
+addEventListener('scroll', () => homeBg.scroll(), { passive: true });
 document.addEventListener('visibilitychange', () => (document.hidden ? homeBg.stop() : homeBg.start()));
 // hora de São Paulo no topo
 const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
 const tick = () => { document.getElementById('clock').textContent = fmt.format(new Date()); }; tick(); setInterval(tick, 15000);
+// escolha de horas da encomenda: de 1 a 25, a R$ 20 a hora
+const hrsBox = document.getElementById('agendar'); let hrs = 5;
+const setHrs = (n) => {
+  hrs = Math.min(25, Math.max(1, n)); const word = hrs === 1 ? 'hora' : 'horas';
+  document.getElementById('hrs-n').textContent = hrs + ' ' + word.toUpperCase();
+  document.getElementById('hrs-total').textContent = 'R$ ' + hrs * 20;
+  document.getElementById('hrs-go').textContent = 'Agendar ' + hrs + ' ' + word;
+  hrsBox.querySelectorAll('[data-h]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.h === hrs)));
+  hrsBox.querySelectorAll('[data-step]').forEach((b) => { const v = hrs + +b.dataset.step; b.disabled = v < 1 || v > 25; });
+};
+hrsBox.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; setHrs(b.dataset.h ? +b.dataset.h : hrs + +b.dataset.step); });
+setHrs(5);
+
+// computador da seção Mundo: escreve o código do rádio, inicia o recurso no terminal e começa de novo
+(() => {
+  const code = document.getElementById('pcCode'); if (!code) return;
+  const term = document.getElementById('pcTerm'), out = document.getElementById('pcOut'), map = document.getElementById('pcMap'), keys = document.getElementById('pcKeys'), pos = document.getElementById('pcPos');
+  const SRC = ["local Radio = { freq = 0, on = false }", "", "RegisterCommand('radio', function(_, args)", "    local freq = tonumber(args[1])", "    if not freq then return end", "    Radio.freq, Radio.on = freq, true",
+    "    TriggerServerEvent('devity:radio:join', freq)", "end)", "", "CreateThread(function()", "    while Radio.on do", "        DrawRadioHud(Radio.freq)", "        Wait(0)", "    end", "end)"];
+  const CMD = '> ensure devity-radio', DONE = '[devity-radio] Started resource devity-radio', KW = /^(local|function|if|not|then|return|end|while|do|true|false)$/;
+  const tokens = (line) => { const t = [], re = /('[^']*')|(\b\d+\b)|([A-Za-z_][\w.:]*)(?=\()|([A-Za-z_]\w*)|(\s+|.)/g; let m;
+    while ((m = re.exec(line))) t.push([m[0], m[1] ? 's' : m[2] ? 'n' : KW.test(m[3] || m[4] || '') ? 'k' : m[3] ? 'f' : '']); return t; };
+  const TOK = SRC.map(tokens), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const caret = () => { const c = document.createElement('span'); c.className = 'pc-caret'; return c; };
+  const draw = (el, toks, n, cur) => { el.textContent = ''; let left = n;
+    for (const [t, c] of toks) { if (left <= 0) break; const part = t.slice(0, left); left -= part.length; if (c) { const sp = document.createElement('span'); sp.className = c; sp.textContent = part; el.append(sp); } else el.append(part); }
+    if (cur) el.append(caret()); };
+  code.style.minHeight = SRC.length * 1.75 + 'em';
+  for (let r = 0; r < 4; r++) for (let k = 0; k < 14; k++) keys.append(document.createElement('i'));
+  for (let k = 0; k < 9; k++) { const i = document.createElement('i'); if (k === 4) i.className = 'sp'; keys.append(i); }
+  const K = [...keys.children], space = K.find((k) => k.classList.contains('sp'));
+  const hit = (ch) => { const k = ch === ' ' ? space : K[(Math.random() * 56) | 0]; k.classList.add('hit'); setTimeout(() => k.classList.remove('hit'), 70); };
+  SRC.forEach(() => map.append(document.createElement('i')));
+  let lines = [], li = 0, ci = 0, phase = 'code', timer = 0, seen = false;
+  const reset = () => { code.textContent = ''; term.textContent = ''; out.textContent = ''; lines = []; li = 0; ci = 0; phase = 'code'; [...map.children].forEach((m) => { m.style.transform = ''; }); code.classList.remove('out'); term.parentNode.classList.remove('out'); };
+  const newLine = () => { const el = document.createElement('span'); el.className = 'pc-ln cur'; lines.forEach((l) => l.classList.remove('cur')); code.append(el); lines.push(el); return el; };
+  function full() { reset(); SRC.forEach((src, i) => { const el = newLine(); draw(el, TOK[i], src.length, false); map.children[i].style.transform = `scaleX(${Math.min(1, src.length / 46)})`; }); lines.forEach((l) => l.classList.remove('cur')); term.textContent = CMD; out.textContent = DONE; pos.textContent = `Ln ${SRC.length}, Col 5`; }
+  function step() {
+    timer = 0; if (!seen) return; let wait = 34 + Math.random() * 46;
+    if (phase === 'code') {
+      const src = SRC[li], el = lines[li] || newLine();
+      if (ci < src.length) { const ch = src[ci]; ci += ch === ' ' && src.slice(0, ci + 1).trim() === '' ? src.length - src.trimStart().length : 1; draw(el, TOK[li], ci, true); hit(ch); if (/[,(]/.test(ch)) wait += 90; }
+      else { draw(el, TOK[li], ci, false); map.children[li].style.transform = `scaleX(${Math.min(1, src.length / 46)})`; li++; ci = 0; wait = src ? 260 : 110; if (li >= SRC.length) { phase = 'term'; wait = 700; lines.forEach((l) => l.classList.remove('cur')); } else draw(newLine(), [], 0, true); }
+      pos.textContent = `Ln ${Math.min(li + 1, SRC.length)}, Col ${ci + 1}`;
+    } else if (phase === 'term') {
+      if (ci < CMD.length) { ci++; term.textContent = CMD.slice(0, ci); term.append(caret()); hit(CMD[ci - 1]); wait = 60 + Math.random() * 50; }
+      else { term.textContent = CMD; phase = 'done'; wait = 650; }
+    } else if (phase === 'done') { out.textContent = DONE; phase = 'hold'; wait = 3600; }
+    else if (phase === 'hold') { code.classList.add('out'); term.parentNode.classList.add('out'); phase = 'clear'; wait = 500; }
+    else { reset(); wait = 400; }
+    timer = setTimeout(step, wait);
+  }
+  if (still.matches) { full(); return; }
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !timer) step(); }, { threshold: 0.15 }).observe(code);
+})();
 </script>
 </body>
 </html>
