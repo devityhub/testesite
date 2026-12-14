@@ -49,8 +49,10 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .pcsec{position:relative;z-index:3;height:240vh;margin-top:-100vh;pointer-events:none}
 .pcpin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;padding:0 clamp(20px,3vw,40px);overflow:hidden}
 .pcwrap{width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:34px;transform:scale(var(--fit,1))}
-.pc-screen{position:relative;opacity:var(--o,1);transform:scale(var(--sx,1),var(--sy,1));filter:drop-shadow(0 0 calc(var(--flash,0) * 46px) rgba(255,255,255,.85));will-change:transform}
-.pc-screen::after{content:"";position:absolute;inset:0;background:#fff;opacity:var(--flash,0);pointer-events:none}
+.pc-screen{position:relative;opacity:var(--o,1);transform:scale(var(--fs,1));will-change:transform,opacity}
+.pcsec:not(.flat) .pc-screen{background:rgba(6,6,7,.2)}
+.pcsec:not(.flat) .pc-ln{text-shadow:0 0 7px #000,0 0 2px #000}
+.pc-bar,.pc-tree,.pc-tabs,.pc-term,.pc-status,.pc-map{opacity:var(--ui,1)}
 .pc-t,.pc-neck,.pc-foot,.pc-keys{opacity:var(--rise,1);translate:0 calc((1 - var(--rise,1)) * 44px)}
 .pcsec.flat{height:auto;margin-top:0;padding:110px 0 120px;background:rgba(10,10,10,.8)}.pcsec.flat .pcpin{position:static;height:auto}
 .pc-t{margin:0;font-weight:700;font-size:clamp(17px,1.9vw,26px);letter-spacing:-.01em;color:#fff;text-align:center}
@@ -344,7 +346,7 @@ const homeBg = (() => {
     cols.forEach((c, i) => { for (let r = 0; r < rows; r++) b.fillText(glyph[i][r], c.x, r * STEP + STEP / 2); });
   }
   function frame(now) {
-    const t = (now - t0) / 1000, sc = window.mapP != null ? window.mapP : Math.min(1, Math.max(0, (window.scrollY || 0) / (H * 0.9))), vis = 1 - sc * sc * (3 - 2 * sc), cx = W / 2, cy = H * (0.54 - 0.16 * sc), R = Math.min(W * 0.44, H * 0.62) * (1 + 0.22 * sc + 0.9 * sc * sc); // ao rolar, o mundo sobe, cresce um pouco e apaga
+    const t = (now - t0) / 1000, M = window.mapT, e = M ? M.e : 0, R0 = Math.min(W * 0.44, H * 0.62), vis = M ? M.vis : 1, cx = W / 2 + ((M ? M.x : 0) - W / 2) * e, cy = H * 0.54 + ((M ? M.y : 0) - H * 0.54) * e, R = R0 + ((M ? M.r : R0) - R0) * e, box = M && M.box; // ao rolar, o mundo encolhe e vai para dentro da tela do computador
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (!base) drawBase(); g.drawImage(base, 0, 0, W, H);
     // chuva de códigos: cada coluna tem uma cabeça clara que desce e um rastro que apaga; dentro do mundo ela fica mais fraca
@@ -352,7 +354,7 @@ const homeBg = (() => {
     cols.forEach((c, i) => {
       const span = rows + c.len + 6, head = (c.head + t * c.v) % span, dxr = (c.x - cx) / R;
       for (let k = 0; k < c.len; k++) { const r = Math.floor(head - k); if (r < 0 || r >= rows) continue;
-        const y = r * STEP + STEP / 2, inside = dxr * dxr + ((y - cy) / R) ** 2 < 1, f = 1 - k / c.len, a = (k === 0 ? 0.85 : 0.42 * f * f) * (inside ? 1 - 0.7 * vis : 1);
+        const y = r * STEP + STEP / 2, inside = dxr * dxr + ((y - cy) / R) ** 2 < 1, f = 1 - k / c.len, a = (k === 0 ? 0.85 : 0.42 * f * f) * (inside ? 1 - 0.7 * vis : 1) * (box && c.x > box[0] && c.x < box[2] && y > box[1] && y < box[3] ? 0.16 : 1);
         if (k === 0 && Math.random() < 0.06) glyph[i][r] = GLY[(Math.random() * GLY.length) | 0];
         g.fillStyle = k === 0 ? `rgba(255,255,255,${a.toFixed(3)})` : `rgba(190,190,196,${a.toFixed(3)})`; g.fillText(glyph[i][r], c.x, y); }
     });
@@ -447,21 +449,21 @@ setHrs(5);
   window.pcPower = (on) => { if (on === seen) return; seen = on; if (on) { if (!timer) step(); } else { clearTimeout(timer); timer = 0; reset(); } };
 })();
 
-// transição do topo para o computador, ligada à rolagem: os quadros apagam, o mundo mergulha e some,
-// uma linha de luz acende no centro e abre na tela (como um monitor ligando); depois sobem o pé e o teclado e o código começa
+// transição do topo para o computador, ligada à rolagem: os quadros do topo apagam e o mundo, sem apagar, encolhe até caber na tela;
+// a moldura do monitor se fecha em volta dele, o editor aparece e o código passa a ser escrito por cima do mundo girando
 (() => {
-  const sec = document.getElementById('mundo'), wrap = sec.querySelector('.pcwrap'), hero = document.querySelector('#topo > section');
+  const sec = document.getElementById('mundo'), wrap = sec.querySelector('.pcwrap'), scr = sec.querySelector('.pc-screen'), hero = document.querySelector('#topo > section');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.classList.add('flat'); return; }
   const cl = (x) => Math.min(1, Math.max(0, x)), seg = (p, a, b) => cl((p - a) / (b - a)), ease = (x) => x * x * (3 - 2 * x), set = (k, v) => sec.style.setProperty(k, v);
-  let raf = 0;
-  const fit = () => { set('--fit', Math.min(1, (innerHeight - 36) / Math.max(1, wrap.offsetHeight)).toFixed(3)); };
+  let raf = 0, fitK = 1;
+  const fit = () => { fitK = Math.min(1, (innerHeight - 36) / Math.max(1, wrap.offsetHeight)); set('--fit', fitK.toFixed(3)); };
   function update() {
-    raf = 0; const H = innerHeight, p = cl((scrollY - sec.offsetTop) / (H * 0.9));
-    window.mapP = cl(p / 0.6);
-    set('--o', p < 0.33 ? 0 : 1); set('--sx', (0.02 + 0.98 * ease(seg(p, 0.33, 0.5))).toFixed(4)); set('--sy', (0.004 + 0.996 * ease(seg(p, 0.5, 0.72))).toFixed(4));
-    set('--flash', (1 - ease(seg(p, 0.56, 0.86))).toFixed(3)); set('--rise', ease(seg(p, 0.68, 0.96)).toFixed(3));
-    hero.style.opacity = (1 - ease(seg(p, 0.02, 0.4))).toFixed(3); hero.style.transform = p > 0 ? `scale(${(1 + 0.05 * p).toFixed(4)})` : ''; hero.style.pointerEvents = p > 0.38 ? 'none' : '';
-    if (window.pcPower) window.pcPower(p >= 0.74 && sec.getBoundingClientRect().bottom > 0);
+    raf = 0; const H = innerHeight, p = cl((scrollY - Math.max(0, sec.offsetTop)) / (H * 0.9)), r = scr.getBoundingClientRect(), on = r.bottom > 0;
+    // o mundo: do lugar do topo até o centro da tela do monitor, e segue o monitor quando ele sai rolando
+    window.mapT = { e: ease(seg(p, 0, 0.58)), x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.min(scr.offsetHeight, scr.offsetWidth) * fitK * 0.36, vis: 1 - 0.18 * ease(seg(p, 0.6, 0.86)), box: p > 0.5 ? [r.left, r.top, r.right, r.bottom] : null };
+    set('--o', ease(seg(p, 0.3, 0.56)).toFixed(3)); set('--fs', (1.16 - 0.16 * ease(seg(p, 0.3, 0.6))).toFixed(4)); set('--ui', ease(seg(p, 0.56, 0.8)).toFixed(3)); set('--rise', ease(seg(p, 0.62, 0.94)).toFixed(3));
+    hero.style.opacity = (1 - ease(seg(p, 0.02, 0.4))).toFixed(3); hero.style.transform = p > 0 ? `scale(${(1 - 0.04 * p).toFixed(4)})` : ''; hero.style.pointerEvents = p > 0.38 ? 'none' : '';
+    if (window.pcPower) window.pcPower(p >= 0.8 && on);
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { fit(); ask(); });
