@@ -296,8 +296,13 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .scd:hover,.scd:focus-within{background:rgba(255,255,255,.45)}
 .scd-in{height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:#0b0b0b;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
 .scd-art{position:relative;aspect-ratio:16/8.2;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#242424 0%,#0b0b0b 70%)}
-.scd-art svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.scd-art svg,.scd-art img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .scd:hover .scd-art svg{transform:scale(1.06)}
+.scd:hover .scd-art img{transform:scale(1.03)}
+.scd-art{aspect-ratio:16/9}
+.scd-art img,.it-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scd-tags .scd-first{border-color:#f2f2f2;background:#f2f2f2;color:#0a0a0a;font-weight:500;text-transform:uppercase}
+.it-art.photo{aspect-ratio:16/9}
 .scd-file{position:absolute;left:20px;top:18px;font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:#a6a6a6}
 .scd-new{position:absolute;right:30px;top:14px;padding:6px 10px;background:#f2f2f2;color:#0a0a0a;font:500 10px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% 100%,7px 100%,0 calc(100% - 7px))}
 .scd-body{display:flex;flex-direction:column;gap:16px;flex:1;padding:26px 28px 28px}
@@ -318,7 +323,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .vs p{margin:4px 0 0;font-size:14.5px;line-height:1.55;color:#b0b0b6}
 @media (max-width:1100px){.vs{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}.scd-body{padding:22px 22px 24px}.scd-act a{flex:1 1 auto}}
-@media (prefers-reduced-motion:reduce){.scd-art svg{transition:none}.scd:hover .scd-art svg{transform:none}}
+@media (prefers-reduced-motion:reduce){.scd-art svg,.scd-art img{transition:none}.scd:hover .scd-art svg,.scd:hover .scd-art img{transform:none}}
 .tabp-col{display:flex;flex-direction:column;gap:56px}
 .tabp[hidden]{display:none}
 .tabp:not([hidden]){animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
@@ -446,12 +451,11 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="pg">
 <article class="scd">
 <div class="scd-in">
-<div class="scd-art">
-<svg viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%"><defs><linearGradient id="rv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3d3d3"></stop><stop offset=".5" stop-color="#c1c1c1"></stop><stop offset="1" stop-color="#d3d3d3"></stop></linearGradient><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".6" stop-color="#e4e4e4"></stop><stop offset="1" stop-color="#e3e3e3"></stop></linearGradient></defs><path class="pulse" style="animation-delay:0.00s" d="M174.6,46.6 A22,22 0 0 1 205.4,46.6" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.90"></path><path class="pulse" style="animation-delay:0.35s" d="M163.4,35.4 A38,38 0 0 1 216.6,35.4" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.75"></path><path class="pulse" style="animation-delay:0.70s" d="M152.2,24.2 A54,54 0 0 1 227.8,24.2" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.60"></path><path class="pulse" style="animation-delay:1.05s" d="M141,13 A70,70 0 0 1 239,13" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.45"></path><path class="pulse" style="animation-delay:1.40s" d="M129.8,1.8 A86,86 0 0 1 250.2,1.8" fill="none" stroke="url(#rv)" stroke-width="1.6" stroke-opacity="0.30"></path><path d="M190,62 V104" stroke="#e6e6e6" stroke-width="3" stroke-linecap="round"></path><rect x="158" y="100" width="44" height="78" rx="10" fill="url(#rb)"></rect><rect x="166" y="110" width="28" height="18" rx="3" fill="#171717"></rect><text x="180" y="122.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#c9c9c9">CH 01</text><path d="M168,140 H192 M168,146 H192 M168,152 H192 M168,158 H192" stroke="#b5b5b5" stroke-width="1.4" stroke-linecap="round"></path><circle cx="190" cy="62" r="3.5" fill="#ffffff"></circle></svg>
-<span class="scd-file">radio.lua</span><span class="scd-new">Primeiro lançamento</span>
+<div class="scd-art scd-photo">
+<img src="img/radio-vhs.webp" width="1600" height="878" alt="Arte do Rádio VHS: uma personagem de cabelo azul fala num rádio comunicador. Texto da arte: um rádio de verdade na sua mão, levanta a antena e fala com a cidade." decoding="async">
 </div>
 <div class="scd-body">
-<div class="scd-top"><h3><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3><div class="scd-tags"><span>ESCROW</span><span>OPEN SOURCE</span></div></div>
+<div class="scd-top"><h3><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3><div class="scd-tags"><span class="scd-first">Primeiro lançamento</span><span>ESCROW</span><span>OPEN SOURCE</span></div></div>
 <p class="scd-desc">Comunicação por frequência entre os jogadores da sua cidade.</p>
 <ul class="scd-list"><li>Frequências de 1 a 999 MHz, com voz pelo pma-voice</li><li>Memória por personagem, com até 8 canais</li><li>Painel <code class="pn-code">/devity</code> para mudar nome, cores e fonte dentro da cidade</li></ul>
 <div class="scd-act"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="ghost" href="#radio" data-item="radio" aria-label="Detalhes do Rádio">Detalhes</a></div>
@@ -1024,7 +1028,9 @@ setHrs(5);
   for (const a of document.querySelectorAll('a[data-doc]')) a.addEventListener('click', (e) => { e.preventDefault(); openDocs(true); const t = document.getElementById('ds-' + a.dataset.doc); if (t) t.click(); });
   for (const a of document.querySelectorAll('a[data-item]')) a.addEventListener('click', (e) => { e.preventDefault(); openItem(a.dataset.item, true); });
   // o desenho da página do script é o mesmo do cartão dele
-  for (const box of document.querySelectorAll('.it-art[data-art]')) { const a = document.querySelector(`#scripts a[data-item="${box.dataset.art}"]`), svg = a && a.closest('article').querySelector('svg'); if (!svg) continue; const c = svg.cloneNode(true);
+  for (const box of document.querySelectorAll('.it-art[data-art]')) { const a = document.querySelector(`#scripts a[data-item="${box.dataset.art}"]`), art = a && a.closest('article').querySelector('.scd-art'), img = art && art.querySelector('img'), svg = art && art.querySelector('svg');
+    if (img) { box.classList.add('photo'); box.removeAttribute('aria-hidden'); box.firstElementChild.append(img.cloneNode(true)); continue; }
+    if (!svg) continue; const c = svg.cloneNode(true);
     for (const d of c.querySelectorAll('[id]')) { const o = d.id, n = o + '-' + box.dataset.art; d.id = n; for (const u of c.querySelectorAll('[fill],[stroke]')) for (const at of ['fill', 'stroke']) if (u.getAttribute(at) === `url(#${o})`) u.setAttribute(at, `url(#${n})`); } // ids próprios: os do cartão ficam escondidos junto com o início
     box.firstElementChild.append(c); }
   for (const a of document.querySelectorAll('a[data-ir]')) a.addEventListener('click', (e) => { e.preventDefault(); route(null, a.dataset.ir); });
