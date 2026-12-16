@@ -121,30 +121,37 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 #topo{padding-left:var(--rail)}
 .hbrand{visibility:hidden}
 .rail{position:fixed;left:0;top:0;bottom:0;z-index:30;width:var(--rail);box-sizing:border-box;display:flex;flex-direction:column;padding:22px 0 26px;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-right:1px solid rgba(255,255,255,.12)}
-.rail-brand{padding:0 26px;font:400 15px/1.4 Fredoka,sans-serif;letter-spacing:.22em;color:#fff;text-decoration:none}
-.rail .rail-list{margin-top:38px}
-.rail-a{padding:0 26px}
-.rail-a[aria-current]{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.09))}
-.rail-g>ul{margin-left:32px}
-.rail-g>ul>li{position:relative}
-.rail-g>ul>li::before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.22)}
-.rail-g>ul>li:last-child::before{bottom:50%}
-.rail-g>ul>li::after{content:'';position:absolute;left:0;top:50%;width:11px;border-top:1px solid rgba(255,255,255,.22)}
-.rail-a.sub{min-height:36px;padding:0 14px 0 20px;font-size:11px}
-.rail-ind{position:absolute;right:-2px;top:0;width:3px;height:40px;background:linear-gradient(180deg,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6);background-size:100% 200%;animation:irisv 2.6s linear infinite;transition:transform .38s cubic-bezier(.2,.8,.2,1),height .2s;opacity:0}
+.rail-brand{padding:0 24px;font:400 15px/1.4 Fredoka,sans-serif;letter-spacing:.22em;color:#fff;text-decoration:none}
+.rail{overflow-y:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .rail-list{position:relative;z-index:1;margin-top:34px}
+.rail-a{gap:12px;padding:0 24px}
+.rail-i{flex:none;opacity:.7;transition:opacity .16s}
+.rail-a:hover .rail-i,.rail-a.in .rail-i,.rail-a[aria-current] .rail-i{opacity:1}
+.rail-g{margin:10px 0}
+.rail-g>ul{padding-bottom:2px}
+.rail-a.sub{min-height:34px;padding:0 24px 0 52px;font:400 13.5px/1 Figtree,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.rail-a.sub[aria-current]{font-weight:500}
+.rail-ind{position:absolute;left:10px;right:10px;top:0;height:40px;background:rgba(255,255,255,.08);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);transition:transform .38s cubic-bezier(.2,.8,.2,1),height .2s;opacity:0;pointer-events:none}
+.rail-ind::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6);background-size:100% 200%;animation:irisv 2.6s linear infinite}
 .rail-ind.on{opacity:1}
+.rail-foot{position:relative;z-index:1;margin-top:auto;padding-top:28px;display:flex;flex-direction:column}
+.rail-x{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 24px;font-size:10.5px;color:#8b8b93;text-decoration:none;white-space:nowrap;transition:color .16s}
+.rail-x:hover{color:#fff}
+.rail-x:focus-visible{outline-offset:-3px}
+.rail-x .rail-i{width:15px;height:15px}
 }
 @media (max-width:959px){
 .rail{position:sticky;top:0;z-index:30;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;padding:0 clamp(8px,2vw,28px);background:rgba(10,10,10,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12)}
 .rail::-webkit-scrollbar{display:none}
-.rail-brand,.rail-ind{display:none}
+.rail-brand,.rail-ind,.rail-i,.rail-foot{display:none}
 .rail-list,.rail-g,.rail-g>ul{display:flex;align-items:stretch}
 .rail-a{min-height:46px;padding:0 12px;font-size:11px}
 .rail-a[aria-current]{box-shadow:inset 0 -2px 0 #fff}
 .rail-g{margin:0 6px;padding:0 4px;border-left:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14)}
 .rail-g>.rail-a{color:#85858d}
 }
-@media (prefers-reduced-motion:reduce){.rail-ind{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.rail-ind{transition:none}.rail-ind::before{animation:none}}
 body:not([data-page="docs"]) #docs{display:none}
 body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
 .docs{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
@@ -272,17 +279,21 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <nav class="rail" id="rail" aria-label="Menu do site">
 <a class="rail-brand" href="#topo">DEVITY</a>
 <ul class="rail-list">
-<li><a class="rail-a" href="#topo" data-go="inicio">Início</a></li>
-<li class="rail-g"><a class="rail-a" href="#scripts" data-go="fivem">FiveM</a>
+<li><a class="rail-a" href="#topo" data-go="inicio"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</a></li>
+<li class="rail-g"><a class="rail-a" href="#scripts" data-go="fivem"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>FiveM</a>
 <ul>
 <li><a class="rail-a sub" href="#scripts" data-cat="scripts">Scripts</a></li>
 <li><a class="rail-a sub" href="#scripts" data-cat="abertos">Open Source</a></li>
 <li><a class="rail-a sub" href="#scripts" data-cat="roupas">Roupas</a></li>
 </ul></li>
-<li><a class="rail-a" href="#docs" data-go="docs">Documentação</a></li>
-<li><a class="rail-a" href="#encomendas" data-go="encomendas">Encomendas</a></li>
+<li><a class="rail-a" href="#docs" data-go="docs"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></svg>Documentação</a></li>
+<li><a class="rail-a" href="#encomendas" data-go="encomendas"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Encomendas</a></li>
 </ul>
 <span class="rail-ind" aria-hidden="true"></span>
+<div class="rail-foot">
+<a class="rail-x" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Discord</a>
+<a class="rail-x" href="https://rtx.tebex.io" target="_blank" rel="noopener"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1"/></svg>Loja na Tebex</a>
+</div>
 </nav>
 
 <header style="padding:22px clamp(20px,3vw,40px) 0">
