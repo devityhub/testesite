@@ -108,30 +108,6 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .ping{fill:none;stroke:#fff;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ping 2.8s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.ping{display:none}}
 /* pontinho de informação ao lado do "Ver na Tebex" e o painel grande que ele abre */
-.info-b{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:#0d0d0e;color:#fff;font:500 15px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;transition:background-color .16s,color .16s,transform .12s}
-.info-b:hover,.info-b:focus-visible{background:#f2f2f2;color:#0a0a0a;transform:translateY(-1px)}
-.dlg{width:100%;max-width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;color:#f2f2f2;overflow:visible}
-.dlg::backdrop{background:rgba(5,5,6,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-.dlg-box{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);max-height:calc(100dvh - 32px);overflow:auto;background:#0b0b0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
-.dlg[open] .dlg-box{animation:dlgIn .3s cubic-bezier(.2,.8,.2,1)}
-.dlg[open]::backdrop{animation:dlgFade .3s ease-out}
-@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
-@keyframes dlgFade{from{opacity:0}}
-.dlg-art{position:relative;min-height:300px;background:radial-gradient(120% 90% at 50% 100%,#2b2b2b 0%,#0b0b0c 70%);overflow:hidden}
-.dlg-art svg{position:absolute;inset:0;width:100%;height:100%}
-.dlg-txt{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:34px 34px 30px}
-.dlg-k{font:500 10.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;color:#c9c9cf}
-.dlg h3{margin:0;font-size:30px;letter-spacing:.02em;color:#fff}
-.dlg p{margin:0;font-size:14.5px;line-height:1.6;color:#b0b0b6}
-.dlg ul{margin:4px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.5;color:#e6e6ea}
-.dlg li{position:relative;padding-left:18px}
-.dlg li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:#c9c9cf}
-.dlg-tags{display:flex;flex-wrap:wrap;gap:8px}
-.dlg-tags span{padding:5px 9px;border:1px solid rgba(255,255,255,.2);font:400 10.5px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:#d5d5d5}
-.dlg-x{position:absolute;right:22px;top:10px;z-index:2;width:40px;height:40px;border:0;background:none;color:#c9c9cf;font:400 24px/1 Figtree,system-ui,sans-serif;cursor:pointer}
-.dlg-x:hover{color:#fff}
-@media (max-width:720px){.dlg-box{grid-template-columns:1fr}.dlg-art{min-height:170px}.dlg-txt{padding:22px 22px 24px}.dlg h3{font-size:24px}}
-@media (prefers-reduced-motion:reduce){.dlg[open] .dlg-box,.dlg[open]::backdrop{animation:none}}
 /* abas dos produtos */
 :root{--rail:0px}
 .rail{font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
@@ -218,6 +194,60 @@ body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
 .doc details>div{padding:0 0 6px}
 .doc-note{padding:12px 16px;background:#141415;box-shadow:inset 2px 0 0 #fff;color:#dcdce0}
 @media (max-width:820px){.docs-body{grid-template-columns:minmax(0,1fr);min-height:0}.docs-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.docs-t{flex:none;min-height:46px;padding:0 16px;white-space:nowrap}.docs-t[aria-selected="true"]{background:none;box-shadow:inset 0 -2px 0 #fff}.docs-s{padding:0 16px}.doc pre{padding-right:18px;padding-top:46px}}
+body:not([data-page="item"]) #item{display:none}
+body[data-page="item"] #topo>:not(.rail):not(#item){display:none!important}
+.card-t{color:inherit;text-decoration:none}
+.card-t:hover{text-decoration:underline;text-underline-offset:4px}
+.it-wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.it{display:flex;flex-direction:column;gap:84px}
+.it[hidden]{display:none}
+.it-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.it-name{margin:0;font-family:Figtree,system-ui,sans-serif;font-weight:500;font-size:clamp(40px,5.2vw,72px);line-height:1.02;letter-spacing:-.035em;color:#fff;outline:0}
+.it-lead{max-width:44ch;margin:20px 0 0;font-size:17px;line-height:1.6;color:#c6c6cc}
+.it-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.it-tags span{padding:5px 9px;border:1px solid rgba(255,255,255,.2);font:400 10.5px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:#d5d5d5}
+.it-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.it-art{aspect-ratio:360/230;padding:1px;background:rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.it-art>div{position:relative;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#262626 0%,#0b0b0b 70%);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.it-art svg{display:block;width:100%;height:100%}
+h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-weight:500!important;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.03em;color:#fff}
+.it-p{max-width:64ch;margin:-10px 0 28px;font-size:15.5px;line-height:1.65;color:#b7b7b7}
+.it-s{margin:44px 0 6px;font:600 16px/1.3 Figtree,system-ui,sans-serif;color:#fff}
+.it-dl{margin:0 0 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+.it-dl>div{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.it-dl dt{margin:0 0 6px;font:500 15.5px/1.3 Figtree,system-ui,sans-serif;color:#fff}
+.it-dl dd{margin:0;font-size:14.5px;line-height:1.6;color:#b7b7b7}
+.it>div:nth-child(2) .it-dl{margin-bottom:0}
+.it .pn-grid{margin-bottom:28px}
+.it .pn-card h4{margin:0 0 12px;font:600 19px/1.25 Fredoka,sans-serif;letter-spacing:.03em;color:#fff}
+.dm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.dm-view{display:grid;place-items:center;padding:84px 20px 36px;background:radial-gradient(120% 90% at 50% 100%,#232323 0%,#0b0b0b 70%);border-right:1px solid rgba(255,255,255,.12)}
+.dm-radio{--scr:#0d1a12;--acc:#7dffb0;position:relative;width:184px;padding:16px 14px 18px;border-radius:16px;background:linear-gradient(160deg,#f6f6f6,#cdcdcd);box-shadow:0 22px 44px rgba(0,0,0,.55)}
+.dm-radio::before{content:'';position:absolute;left:28px;bottom:100%;width:8px;height:54px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#e9e9e9,#bdbdbd)}
+.dm-scr{position:relative;overflow:hidden;height:96px;border-radius:6px;background:var(--scr);color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'JetBrains Mono',ui-monospace,monospace;transition:background-color .2s,color .2s}
+.dm-scr.vhs::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,transparent 1px 3px);pointer-events:none}
+.dm-air{position:absolute;left:8px;top:8px;padding:2px 5px;background:var(--acc);color:var(--scr);font-size:8.5px;line-height:1.3;letter-spacing:.16em;transition:background-color .2s,color .2s}
+.dm-f{margin-top:10px;font-size:30px;font-weight:500;line-height:1;letter-spacing:.04em}
+.dm-u{margin-top:6px;font-size:10px;letter-spacing:.2em;opacity:.8}
+.dm-plate{margin-top:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font:500 11px/20px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#1a1a1a}
+.dm-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.dm-keys i{height:14px;border-radius:3px;background:#1d1d1f}
+.dm-ctl{display:flex;flex-direction:column;gap:24px;padding:30px clamp(20px,3vw,32px) 28px}
+.dm-ctl fieldset{margin:0;padding:0;border:0;min-width:0}
+.dm-ctl label[for],.dm-ctl legend{display:block;padding:0;font:500 14px/1.3 Figtree,system-ui,sans-serif;color:#fff}
+.dm-ctl input[type="text"]{display:block;width:100%;max-width:300px;box-sizing:border-box;margin-top:10px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:0;background:#111112;color:#fff;font:400 15px/1 Figtree,system-ui,sans-serif}
+.dm-ctl input[type="text"]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dm-sw{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.dm-sw label{position:relative;width:36px;height:36px;cursor:pointer}
+.dm-sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dm-sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.dm-sw input:checked+span{outline:2px solid #fff;outline-offset:3px}
+.dm-sw input:focus-visible+span{outline:2px solid #fff;outline-offset:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 0 8px rgba(255,255,255,.22)}
+.dm-tg{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:500 14px/1.3 Figtree,system-ui,sans-serif;color:#fff;cursor:pointer}
+.dm-tg input{width:20px;height:20px;margin:0;accent-color:#f2f2f2}
+.dm-note{margin:0;font-size:13.5px;line-height:1.55;color:#9c9ca3}
+@media (max-width:820px){.it{gap:60px}.it-top,.it-dl,.dm{grid-template-columns:minmax(0,1fr)}.it-art{order:-1}.dm-view{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}}
+@media (prefers-reduced-motion:reduce){.dm-scr,.dm-air{transition:none}}
 .pn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
 .pn-card{padding:30px 28px 28px;background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .pn-card h3{margin:0 0 12px;font-size:21px;letter-spacing:.03em;color:#fff}
@@ -249,7 +279,6 @@ body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
 <li><a class="rail-a sub" href="#scripts" data-cat="abertos">Open Source</a></li>
 <li><a class="rail-a sub" href="#scripts" data-cat="roupas">Roupas</a></li>
 </ul></li>
-<li><a class="rail-a" href="#painel" data-go="painel">Painel da cidade</a></li>
 <li><a class="rail-a" href="#docs" data-go="docs">Documentação</a></li>
 <li><a class="rail-a" href="#encomendas" data-go="encomendas">Encomendas</a></li>
 </ul>
@@ -355,10 +384,10 @@ body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
 </div>
 <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:14px; flex:1">
 <div style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.16em; color:#c9c9c9">PRIMEIRO LANÇAMENTO</div>
-<h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff">Rádio</h3>
+<h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff"><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3>
 <p style="margin:0; font-size:14.5px; line-height:1.6; color:#b7b7b7">Comunicação por frequência entre os jogadores da sua cidade.</p>
 <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">ESCROW</span><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">OPEN SOURCE</span></div>
-<div style="margin-top:auto; padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><button type="button" class="info-b" data-info="radio" aria-haspopup="dialog" aria-label="O que o Rádio tem">?</button></div>
+<div style="margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="ghost" href="#radio" data-item="radio" aria-label="Detalhes do Rádio" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; text-decoration:none">Detalhes</a></div>
 </div>
 </div>
 </article>
@@ -370,10 +399,10 @@ body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
 </div>
 <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:14px; flex:1">
 <div style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.16em; color:#c9c9c9">ORGANIZAÇÕES</div>
-<h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff">Painel Ilegal</h3>
+<h3 style="margin:0; font-family:Fredoka, sans-serif; font-weight:400; font-size:22px; letter-spacing:.04em; color:#ffffff"><a class="card-t" href="#painel-ilegal" data-item="painel-ilegal">Painel Ilegal</a></h3>
 <p style="margin:0; font-size:14.5px; line-height:1.6; color:#b7b7b7">Painel para a gestão das organizações ilegais do servidor.</p>
 <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">ESCROW</span><span style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.14em; color:#d5d5d5; border:1px solid rgba(255,255,255,.2); padding:5px 9px">OPEN SOURCE</span></div>
-<div style="margin-top:auto; padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><button type="button" class="info-b" data-info="painel" aria-haspopup="dialog" aria-label="O que o Painel Ilegal tem">?</button></div>
+<div style="margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="ghost" href="#painel-ilegal" data-item="painel-ilegal" aria-label="Detalhes do Painel Ilegal" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; text-decoration:none">Detalhes</a></div>
 </div>
 </div>
 </article>
@@ -408,23 +437,101 @@ body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
 </div>
 </section>
 
-<section id="painel" style="padding:0 clamp(20px,3vw,40px) 120px; background:rgba(10,10,10,.8)">
-<div style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:44px">
-<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:28px">
-<h2 style="flex:1 1 520px; margin:0; font-weight:500; font-size:clamp(32px,4.2vw,56px); line-height:1.06; letter-spacing:-.035em; color:#ffffff">Personalize tudo sem sair da cidade.</h2>
-<p style="flex:1 1 300px; max-width:400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">Todo script da Devity entra no painel <code class="pn-code">/devity</code>. Você troca nome, fonte, cores e regras, vê a prévia na hora e salva para a cidade inteira, sem abrir código.</p>
+<section id="item" style="min-height:100vh; box-sizing:border-box; padding:34px clamp(20px,3vw,40px) 110px; background:rgba(10,10,10,.86)">
+<div class="it-wrap">
+<a class="docs-back" href="#scripts" data-ir="fivem"><span aria-hidden="true">←</span> Voltar para os scripts</a>
+<article class="it" id="it-radio" aria-labelledby="it-radio-h" hidden>
+<div class="it-top">
+<div>
+<h2 class="it-name" id="it-radio-h" tabindex="-1">Rádio</h2>
+<p class="it-lead">Rádio comunicador para FiveM, com voz pelo pma-voice. Os jogadores da cidade falam por frequência, como num rádio de verdade.</p>
+<div class="it-tags"><span>ESCROW</span><span>OPEN SOURCE</span></div>
+<div class="it-act"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="ghost" href="#documentacao" data-doc="radio" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver a documentação</a></div>
 </div>
+<div class="it-art" data-art="radio" aria-hidden="true"><div></div></div>
+</div>
+<div>
+<h3 class="it-h">O que o Rádio tem</h3>
+<dl class="it-dl">
+<div><dt>Voz por frequência</dt><dd>Funciona pelo pma-voice, na base vRP Creative, com frequências de 1 a 999 MHz.</dd></div>
+<div><dt>Frequências restritas</dt><dd>Canais só para a Polícia e para o Paramédico em serviço. A cidade cria os seus.</dd></div>
+<div><dt>Memória por personagem</dt><dd>Guarda o volume, até 8 canais com nome e a última frequência usada.</dd></div>
+<div><dt>No ar</dt><dd>Mostra na tela quem está falando no canal, mesmo com o rádio escondido.</dd></div>
+<div><dt>Animações</dt><dd>Ao falar, toca uma de 10 animações com o rádio na mão.</dd></div>
+<div><dt>Duas versões</dt><dd>Escrow protegida ou Open Source, sem key ou trava de IP própria.</dd></div>
+</dl>
+</div>
+<div>
+<h3 class="it-h">Personalize sem sair da cidade</h3>
+<p class="it-p">O Rádio vem com o painel <code class="pn-code">/devity</code>. Você abre dentro da cidade, mexe, vê a prévia na hora e salva para todos os jogadores, sem abrir código. Experimente:</p>
+<div class="dm" id="dm">
+<div class="dm-view"><div class="dm-radio" id="dmR" aria-hidden="true"><div class="dm-scr vhs" id="dmS"><span class="dm-air">NO AR</span><b class="dm-f">104.5</b><span class="dm-u">MHz</span></div><div class="dm-plate" id="dmN">Rádio</div><div class="dm-keys"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="dm-ctl">
+<div><label for="dmName">Nome do rádio</label><input type="text" id="dmName" maxlength="16" value="Rádio" autocomplete="off" spellcheck="false"></div>
+<fieldset><legend>Cor da tela</legend><div class="dm-sw"><label title="Verde escuro"><input type="radio" name="dmScr" value="#0d1a12" aria-label="Verde escuro" checked><span style="background:#0d1a12"></span></label><label title="Azul-marinho"><input type="radio" name="dmScr" value="#101830" aria-label="Azul-marinho"><span style="background:#101830"></span></label><label title="Roxo"><input type="radio" name="dmScr" value="#1d1024" aria-label="Roxo"><span style="background:#1d1024"></span></label><label title="Âmbar escuro"><input type="radio" name="dmScr" value="#22150c" aria-label="Âmbar escuro"><span style="background:#22150c"></span></label><label title="Preto"><input type="radio" name="dmScr" value="#111111" aria-label="Preto"><span style="background:#111111"></span></label></div></fieldset>
+<fieldset><legend>Cor do destaque</legend><div class="dm-sw"><label title="Verde"><input type="radio" name="dmAcc" value="#7dffb0" aria-label="Verde" checked><span style="background:#7dffb0"></span></label><label title="Azul"><input type="radio" name="dmAcc" value="#7cc4ff" aria-label="Azul"><span style="background:#7cc4ff"></span></label><label title="Rosa"><input type="radio" name="dmAcc" value="#ff9ad5" aria-label="Rosa"><span style="background:#ff9ad5"></span></label><label title="Amarelo"><input type="radio" name="dmAcc" value="#ffd36b" aria-label="Amarelo"><span style="background:#ffd36b"></span></label><label title="Branco"><input type="radio" name="dmAcc" value="#f2f2f2" aria-label="Branco"><span style="background:#f2f2f2"></span></label></div></fieldset>
+<label class="dm-tg"><input type="checkbox" id="dmVhs" checked><span>Efeito de fita VHS</span></label>
+<p class="dm-note">Demonstração com um desenho, não a tela real do rádio. No jogo, a prévia aparece no próprio rádio.</p>
+</div>
+</div>
+<h4 class="it-s">O que dá para mudar no Rádio</h4>
+<dl class="it-dl">
+<div><dt>Nome do rádio</dt><dd>Gravado no aparelho e no título dos avisos, com até 16 letras.</dd></div>
+<div><dt>Fonte</dt><dd>Oito fontes.</dd></div>
+<div><dt>Cores</dt><dd>Tela, texto da tela, destaque e “no ar”.</dd></div>
+<div><dt>Tamanho</dt><dd>De 70% a 130%.</dd></div>
+<div><dt>Efeito de fita VHS</dt><dd>Liga ou desliga.</dd></div>
+<div><dt>Animação ao falar</dt><dd>Liga ou desliga.</dd></div>
+<div><dt>Quem está falando</dt><dd>Mostra ou esconde o aviso na tela.</dd></div>
+<div><dt>Canais na memória</dt><dd>De 1 a 8 por personagem.</dd></div>
+</dl>
 <div class="pn-grid">
-<div class="pn-card"><h3>Com um script</h3><p>O painel abre só com a aba dele. Quem tem o Rádio configura o Rádio com o comando <code class="pn-code">/devity</code>.</p></div>
-<div class="pn-card"><h3>Com a base completa</h3><p>O painel abre com todos os scripts da base, cada um na sua aba, e uma busca que acha qualquer opção em todos eles.</p></div>
-<div class="pn-card"><h3>O que já dá para mudar</h3>
-<ul class="pn-list">
-<li><b>Rádio:</b> nome, fonte, cores, tamanho e funções.</li>
-<li><b>Painel Ilegal:</b> fontes, cores, regras do cofre e da lavagem, e o que o líder pode alterar.</li>
-<li><b>Inventário:</b> posição na tela, fundo de vidro, cantos, estilo do peso, abas e cores.</li>
-</ul></div>
+<div class="pn-card"><h4>Com um script</h4><p>O painel abre só com a aba dele. É o caso de quem compra o script sozinho.</p></div>
+<div class="pn-card"><h4>Com a base completa</h4><p>O painel abre com todos os scripts da base, cada um na sua aba, e uma busca que acha qualquer opção em todos eles.</p></div>
 </div>
-<div><a class="ghost" href="#documentacao" data-doc="devity" style="display:inline-flex; align-items:center; min-height:46px; padding:0 22px; text-decoration:none">Ver como o painel funciona</a></div>
+<div><a class="ghost" href="#documentacao" data-doc="devity" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver como o painel funciona</a></div>
+</div>
+</article>
+<article class="it" id="it-painel-ilegal" aria-labelledby="it-painel-ilegal-h" hidden>
+<div class="it-top">
+<div>
+<h2 class="it-name" id="it-painel-ilegal-h" tabindex="-1">Painel Ilegal</h2>
+<p class="it-lead">Painel para a gestão das organizações ilegais do servidor, na base vRP Creative.</p>
+<div class="it-tags"><span>ESCROW</span><span>OPEN SOURCE</span></div>
+<div class="it-act"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="ghost" href="#documentacao" data-doc="painel" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver a documentação</a></div>
+</div>
+<div class="it-art" data-art="painel-ilegal" aria-hidden="true"><div></div></div>
+</div>
+<div>
+<h3 class="it-h">O que o Painel Ilegal tem</h3>
+<dl class="it-dl">
+<div><dt>Abre por comando</dt><dd><code class="pn-code">/painelilegal</code>, <code class="pn-code">/ilegal</code> ou <code class="pn-code">/fac</code>, dentro da cidade.</dd></div>
+<div><dt>Cofre</dt><dd>Saque diário e limites para o dinheiro sujo e o limpo.</dd></div>
+<div><dt>Lavagem</dt><dd>Taxa e tempo definidos pela cidade.</dd></div>
+<div><dt>Estoque e meta</dt><dd>Peso máximo do estoque e meta semanal da organização.</dd></div>
+<div><dt>Liderança</dt><dd>O líder troca o nome e a tag, a foto e o banner, e a cor da organização.</dd></div>
+<div><dt>Duas versões</dt><dd>Escrow protegida ou Open Source, sem key ou trava de IP própria.</dd></div>
+</dl>
+</div>
+<div>
+<h3 class="it-h">Personalize sem sair da cidade</h3>
+<p class="it-p">O Painel Ilegal vem com o painel <code class="pn-code">/devity</code>. Você abre dentro da cidade, mexe nas regras e na aparência, vê a prévia na hora e salva para todos os jogadores, sem abrir código.</p>
+<h4 class="it-s">O que dá para mudar no Painel Ilegal</h4>
+<dl class="it-dl">
+<div><dt>Fontes</dt><dd>Uma para os títulos e outra para os textos.</dd></div>
+<div><dt>Cores</dt><dd>Fundo, cartões, texto, positivo e alerta.</dd></div>
+<div><dt>O que o líder pode mudar</dt><dd>Nome e tag, foto e banner, e cor. Cada um pode ficar só para a administração.</dd></div>
+<div><dt>Cofre</dt><dd>Saque diário e limites de dinheiro sujo e limpo.</dd></div>
+<div><dt>Lavagem</dt><dd>Taxa e tempo.</dd></div>
+<div><dt>Organização</dt><dd>Peso máximo do estoque e meta semanal.</dd></div>
+</dl>
+<div class="pn-grid">
+<div class="pn-card"><h4>Com um script</h4><p>O painel abre só com a aba dele. É o caso de quem compra o script sozinho.</p></div>
+<div class="pn-card"><h4>Com a base completa</h4><p>O painel abre com todos os scripts da base, cada um na sua aba, e uma busca que acha qualquer opção em todos eles.</p></div>
+</div>
+<div><a class="ghost" href="#documentacao" data-doc="devity" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver como o painel funciona</a></div>
+</div>
+</article>
 </div>
 </section>
 
@@ -623,15 +730,6 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </section>
 
 </div>
-<dialog class="dlg" id="dlg" aria-labelledby="dlgT">
-<div class="dlg-box">
-<button type="button" class="dlg-x" id="dlgX" aria-label="Fechar">×</button>
-<div class="dlg-art" id="dlgArt" aria-hidden="true"></div>
-<div class="dlg-txt"><span class="dlg-k">O QUE TEM</span><h3 id="dlgT"></h3><p id="dlgD"></p><ul id="dlgL"></ul>
-<div class="dlg-tags"><span>ESCROW</span><span>OPEN SOURCE</span></div>
-<a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener" style="min-height:44px; padding:0 22px">Ver na Tebex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
-</div>
-</dialog>
 <script>
 document.body.dataset.home = '1';
 // fundo: o mesmo mundo de pontos com chuva de códigos do Início do Roblox UGC
@@ -840,35 +938,15 @@ setHrs(5);
 
 
 
-// pontinho de informação: abre um painel grande com o que o script tem (fecha no ×, no Esc ou clicando fora)
-(() => {
-  const dlg = document.getElementById('dlg'); if (!dlg || !dlg.showModal) return;
-  const INFO = {
-    radio: { nome: 'Rádio', texto: 'Comunicação por frequência entre os jogadores da sua cidade.', itens: ['Voz pelo pma-voice, na base vRP Creative', 'Frequências de 1 a 999 MHz', 'Frequências restritas para a Polícia e para o Paramédico em serviço',
-      'Memória por personagem: guarda o volume, até 8 canais com nome e a última frequência usada', 'No ar: mostra na tela quem está falando no canal, mesmo com o rádio escondido', 'Animações: ao falar, toca uma de 10 animações com o rádio na mão', 'Personalizável dentro da cidade pelo painel /devity: nome, fonte, cores e funções'] },
-    painel: { nome: 'Painel Ilegal', texto: 'Painel para a gestão das organizações ilegais do servidor.', itens: ['Gestão das organizações ilegais do servidor', 'Versões Escrow e Open Source', 'Sem key ou trava de IP própria', 'Regras e aparência ajustáveis dentro da cidade pelo painel /devity'] },
-  };
-  let from = null;
-  for (const b of document.querySelectorAll('.info-b')) b.addEventListener('click', () => {
-    const d = INFO[b.dataset.info]; if (!d) return; from = b;
-    document.getElementById('dlgT').textContent = d.nome; document.getElementById('dlgD').textContent = d.texto;
-    const ul = document.getElementById('dlgL'); ul.textContent = ''; for (const t of d.itens) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
-    const art = document.getElementById('dlgArt'), svg = b.closest('article').querySelector('svg'); art.textContent = ''; if (svg) art.append(svg.cloneNode(true)); // o mesmo desenho do cartão
-    document.documentElement.style.overflow = 'hidden'; dlg.showModal();
-  });
-  document.getElementById('dlgX').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (from) from.focus({ preventScroll: true }); });
-})();
-
 // menu do site: troca de página (início / documentação), leva às seções, troca o tipo de produto e marca onde a pessoa está
 (() => {
   const rail = document.getElementById('rail'); if (!rail) return;
   const links = [...rail.querySelectorAll('.rail-a')], ind = rail.querySelector('.rail-ind'), grp = rail.querySelector('[data-go="fivem"]');
-  const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secD = document.getElementById('docs'), secP = document.getElementById('painel'), secE = document.getElementById('encomendas');
+  const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secD = document.getElementById('docs'), secE = document.getElementById('encomendas');
   const panels = { scripts: 'painel-scripts', abertos: 'painel-abertos', roupas: 'painel-roupas' }, wide = matchMedia('(min-width:960px)');
-  let cat = 'scripts', cur = null, lock = 0, raf = 0, page = 'home', homeY = 0;
-  const inDocs = () => /^#\/?documentacao/.test(location.hash);
+  let cat = 'scripts', cur = null, lock = 0, raf = 0, page = 'home', item = '', homeY = 0;
+  const ITEMS = { radio: 'Rádio', 'painel-ilegal': 'Painel Ilegal' };
+  const inDocs = () => /^#\/?documentacao/.test(location.hash), inItem = () => { const m = /^#\/?([a-z-]+)$/.exec(location.hash); return m && ITEMS[m[1]] ? m[1] : ''; };
   const place = () => { window.railW = wide.matches ? rail.offsetWidth : 0; if (!cur) return;
     const r = cur.getBoundingClientRect(), o = rail.getBoundingClientRect();
     if (wide.matches) { ind.style.height = r.height + 'px'; ind.style.transform = `translateY(${r.top - o.top}px)`; ind.classList.add('on'); }
@@ -877,31 +955,47 @@ setHrs(5);
   const setCat = (c) => { cat = c; for (const k in panels) document.getElementById(panels[k]).hidden = k !== c; };
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
-  const spy = () => { raf = 0; if (page === 'docs') return mark(by('[data-go="docs"]')); if (performance.now() < lock) return; const y = scrollY + innerHeight * 0.45;
-    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secP) ? by('[data-go="painel"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
-  // mostra uma das páginas; "url" grava o endereço para o botão Voltar do navegador funcionar
-  const show = (pg, url) => { if (pg === page) return false; if (page === 'home') homeY = scrollY; page = pg;
-    if (pg === 'docs') document.body.dataset.page = 'docs'; else delete document.body.dataset.page;
-    document.title = pg === 'docs' ? 'Documentação — Devity' : 'Devity — Scripts FiveM';
-    if (url) { try { history.pushState(null, '', pg === 'docs' ? '#documentacao' : location.pathname + location.search); } catch (e) {} }
+  const spy = () => { raf = 0; if (page === 'docs') return mark(by('[data-go="docs"]')); if (page === 'item') return mark(by('[data-cat="scripts"]')); if (performance.now() < lock) return; const y = scrollY + innerHeight * 0.45;
+    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
+  // mostra uma das páginas (início, documentação ou a de um script); "url" grava o endereço para o botão Voltar do navegador funcionar
+  const show = (pg, url, it) => { it = pg === 'item' ? it : ''; if (pg === page && it === item) return false; if (page === 'home') homeY = scrollY; page = pg; item = it;
+    if (pg === 'home') delete document.body.dataset.page; else document.body.dataset.page = pg;
+    if (it) for (const x of document.querySelectorAll('#item .it')) x.hidden = x.id !== 'it-' + it;
+    document.title = pg === 'docs' ? 'Documentação — Devity' : it ? ITEMS[it] + ' — Devity' : 'Devity — Scripts FiveM';
+    if (url) { try { history.pushState(null, '', pg === 'docs' ? '#documentacao' : it ? '#' + it : location.pathname + location.search); } catch (e) {} }
     dispatchEvent(new Event('resize')); return true; };
   const openDocs = (url) => { if (show('docs', url)) { jump(0); const h = document.getElementById('docs-h'); if (h) h.focus({ preventScroll: true }); } spy(); };
-  // vai para um ponto do início; se estava na documentação, troca de página antes e pula direto para lá
+  const openItem = (it, url) => { if (show('item', url, it)) { jump(0); const h = document.getElementById('it-' + it + '-h'); if (h) h.focus({ preventScroll: true }); } spy(); };
+  // vai para um ponto do início; se estava em outra página, troca antes e pula direto para lá
   const go = (a, el) => { const sw = show('home', true); mark(a); const y = el ? top(el) : 0;
     if (sw) { jump(y); dispatchEvent(new Event('scroll')); } else { lock = performance.now() + 1100; setTimeout(spy, 1150); scrollTo({ top: y }); } };
-  const route = (c, g) => { if (c) { setCat(c); go(by(`[data-cat="${c}"]`), secS); } else if (g === 'docs') openDocs(true); else if (g === 'painel') go(by('[data-go="painel"]'), secP); else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'encomendas') go(by('[data-go="encomendas"]'), secE); else go(by('[data-go="inicio"]'), null); };
+  const route = (c, g) => { if (c) { setCat(c); go(by(`[data-cat="${c}"]`), secS); } else if (g === 'docs') openDocs(true); else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'encomendas') go(by('[data-go="encomendas"]'), secE); else go(by('[data-go="inicio"]'), null); };
   for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); route(a.dataset.cat, a.dataset.go); });
   by('.rail-brand').addEventListener('click', (e) => { e.preventDefault(); route(null, 'inicio'); });
   // link que abre a documentação já num assunto
   for (const a of document.querySelectorAll('a[data-doc]')) a.addEventListener('click', (e) => { e.preventDefault(); openDocs(true); const t = document.getElementById('ds-' + a.dataset.doc); if (t) t.click(); });
+  for (const a of document.querySelectorAll('a[data-item]')) a.addEventListener('click', (e) => { e.preventDefault(); openItem(a.dataset.item, true); });
+  // o desenho da página do script é o mesmo do cartão dele
+  for (const box of document.querySelectorAll('.it-art[data-art]')) { const a = document.querySelector(`#scripts a[data-item="${box.dataset.art}"]`), svg = a && a.closest('article').querySelector('svg'); if (!svg) continue; const c = svg.cloneNode(true);
+    for (const d of c.querySelectorAll('[id]')) { const o = d.id, n = o + '-' + box.dataset.art; d.id = n; for (const u of c.querySelectorAll('[fill],[stroke]')) for (const at of ['fill', 'stroke']) if (u.getAttribute(at) === `url(#${o})`) u.setAttribute(at, `url(#${n})`); } // ids próprios: os do cartão ficam escondidos junto com o início
+    box.firstElementChild.append(c); }
   for (const a of document.querySelectorAll('a[data-ir]')) a.addEventListener('click', (e) => { e.preventDefault(); route(null, a.dataset.ir); });
   // botões Voltar e Avançar do navegador, ou endereço digitado
-  const sync = () => { if (inDocs()) openDocs(false); else if (show('home', false)) { jump(homeY); dispatchEvent(new Event('scroll')); spy(); } };
+  const sync = () => { const it = inItem(); if (inDocs()) openDocs(false); else if (it) openItem(it, false); else if (show('home', false)) { jump(homeY); requestAnimationFrame(() => { if (page === 'home' && Math.abs(scrollY - homeY) > 1) jump(homeY); }); dispatchEvent(new Event('scroll')); spy(); } };
   addEventListener('popstate', sync); addEventListener('hashchange', sync);
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
   addEventListener('resize', place); wide.addEventListener('change', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  place(); if (inDocs()) openDocs(false); else spy();
+  place(); if (inDocs()) openDocs(false); else if (inItem()) openItem(inItem(), false); else spy();
+})();
+
+// demonstração do painel na página do Rádio: muda o nome, as cores e o efeito no desenho
+(() => {
+  const r = document.getElementById('dmR'); if (!r) return;
+  const n = document.getElementById('dmName'), pl = document.getElementById('dmN'), sc = document.getElementById('dmS');
+  n.addEventListener('input', () => { pl.textContent = n.value.trim() || 'Rádio'; });
+  for (const i of document.querySelectorAll('#dm input[type="radio"]')) i.addEventListener('change', () => r.style.setProperty(i.name === 'dmScr' ? '--scr' : '--acc', i.value));
+  document.getElementById('dmVhs').addEventListener('change', (e) => sc.classList.toggle('vhs', e.target.checked));
 })();
 
 // documentação: escolhe o assunto e o tópico (clique ou setas) e copia os comandos
