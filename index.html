@@ -252,7 +252,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .it-dl>div{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .it-dl dt{margin:0 0 6px;font:500 15.5px/1.3 Figtree,system-ui,sans-serif;color:#fff}
 .it-dl dd{margin:0;font-size:14.5px;line-height:1.6;color:#b7b7b7}
-.it>div:nth-child(2) .it-dl{margin-bottom:0}
+.it-dl.end{margin-bottom:0}
 .it .pn-grid{margin-bottom:28px}
 .it .pn-card h4{margin:0 0 12px;font:600 19px/1.25 Fredoka,sans-serif;letter-spacing:.03em;color:#fff}
 .md-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -264,34 +264,30 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .md figcaption span{display:block;margin-top:5px;font-size:14.5px;line-height:1.55;color:#b0b0b6}
 .md-note{margin:18px 0 0;font-size:13.5px;line-height:1.55;color:#9c9ca3}
 @media (max-width:1028px){.md-grid,.md-grid.md-2{grid-template-columns:minmax(0,1fr);max-width:420px}}
-.dm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
-.dm-view{display:grid;place-items:center;padding:84px 20px 36px;background:radial-gradient(120% 90% at 50% 100%,#232323 0%,#0b0b0b 70%);border-right:1px solid rgba(255,255,255,.12)}
-.dm-radio{--scr:#0d1a12;--acc:#7dffb0;position:relative;width:184px;padding:16px 14px 18px;border-radius:16px;background:linear-gradient(160deg,#f6f6f6,#cdcdcd);box-shadow:0 22px 44px rgba(0,0,0,.55)}
-.dm-radio::before{content:'';position:absolute;left:28px;bottom:100%;width:8px;height:54px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#e9e9e9,#bdbdbd)}
-.dm-scr{position:relative;overflow:hidden;height:96px;border-radius:6px;background:var(--scr);color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'JetBrains Mono',ui-monospace,monospace;transition:background-color .2s,color .2s}
-.dm-scr.vhs::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,transparent 1px 3px);pointer-events:none}
-.dm-air{position:absolute;left:8px;top:8px;padding:2px 5px;background:var(--acc);color:var(--scr);font-size:8.5px;line-height:1.3;letter-spacing:.16em;transition:background-color .2s,color .2s}
-.dm-f{margin-top:10px;font-size:30px;font-weight:500;line-height:1;letter-spacing:.04em}
-.dm-u{margin-top:6px;font-size:10px;letter-spacing:.2em;opacity:.8}
-.dm-plate{margin-top:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font:500 11px/20px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#1a1a1a}
-.dm-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.dm-keys i{height:14px;border-radius:3px;background:#1d1d1f}
-.dm-ctl{display:flex;flex-direction:column;gap:24px;padding:30px clamp(20px,3vw,32px) 28px}
-.dm-ctl fieldset{margin:0;padding:0;border:0;min-width:0}
-.dm-ctl label[for],.dm-ctl legend{display:block;padding:0;font:500 14px/1.3 Figtree,system-ui,sans-serif;color:#fff}
-.dm-ctl input[type="text"]{display:block;width:100%;max-width:300px;box-sizing:border-box;margin-top:10px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:0;background:#111112;color:#fff;font:400 15px/1 Figtree,system-ui,sans-serif}
-.dm-ctl input[type="text"]:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.dm-sw{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.dm-sw label{position:relative;width:36px;height:36px;cursor:pointer}
-.dm-sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.dm-sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.dm-sw input:checked+span{outline:2px solid #fff;outline-offset:3px}
-.dm-sw input:focus-visible+span{outline:2px solid #fff;outline-offset:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 0 8px rgba(255,255,255,.22)}
-.dm-tg{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:500 14px/1.3 Figtree,system-ui,sans-serif;color:#fff;cursor:pointer}
-.dm-tg input{width:20px;height:20px;margin:0;accent-color:#f2f2f2}
-.dm-note{margin:0;font-size:13.5px;line-height:1.55;color:#9c9ca3}
-@media (max-width:960px){.it{gap:60px}.it-top,.it-dl,.dm{grid-template-columns:minmax(0,1fr)}.it-art{order:-1}.dm-view{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}}
-@media (prefers-reduced-motion:reduce){.dm-scr,.dm-air{transition:none}}
+.fn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(24px,4vw,56px);align-items:start}
+.fn-i{display:contents}
+.fn-b{grid-column:2;display:block;width:100%;margin:0;padding:15px 0 15px 20px;border:0;border-left:2px solid rgba(255,255,255,.14);border-radius:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.fn-b b{display:block;font:500 17px/1.3 Figtree,system-ui,sans-serif;color:#a9a9b0;transition:color .15s}
+.fn-b span{display:block;margin-top:5px;font-size:14.5px;line-height:1.55;color:#8d8d94;transition:color .15s}
+.fn-b:hover b{color:#fff}
+.fn-i.on .fn-b{border-left-color:#fff}
+.fn-i.on .fn-b b{color:#fff}
+.fn-i.on .fn-b span{color:#c2c2c8}
+.fn-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fn-f{grid-column:1;grid-row:1 / span var(--n);position:sticky;top:24px;margin:0;height:clamp(480px,46vw,600px);box-sizing:border-box;padding:20px 24px;background:radial-gradient(120% 90% at 50% 100%,#26262a 0%,#0c0c0d 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));visibility:hidden;opacity:0;transition:opacity .2s}
+.fn-i.on .fn-f{visibility:visible;opacity:1}
+.fn-f>div{position:relative;height:100%;aspect-ratio:563/1120;margin:0 auto}
+.fn-f img{position:absolute;right:0;top:0;display:block;height:100%;width:auto;max-width:none}
+.fn-f.fn-free>div{aspect-ratio:auto;display:grid;place-items:center}
+.fn-f.fn-free img{position:static;height:auto;width:auto;max-width:min(342px,100%)}
+@media (prefers-reduced-motion:reduce){.fn-f,.fn-b b,.fn-b span{transition:none}}
+.pv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}
+.pv-img{display:grid;place-items:center;height:640px;box-sizing:border-box;padding:28px 18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#26262a 0%,#0c0c0d 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.pv-img img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.pv-cut{padding-bottom:0;place-items:start center}
+@media (max-width:1260px){.pv{grid-template-columns:minmax(0,1fr);max-width:620px}}
+.pv-cut img{width:min(480px,100%);max-height:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
+@media (max-width:960px){.it{gap:60px}.it-top,.it-dl{grid-template-columns:minmax(0,1fr)}.it-art{order:-1}.fn{display:block}.fn-i{display:block}.fn-i+.fn-i{margin-top:44px}.fn-b{padding:0 0 16px;border-left:0;pointer-events:none}.fn-b b,.fn-i .fn-b b{color:#fff}.fn-b span,.fn-i .fn-b span{color:#b7b7b7}.fn-f{position:static;height:460px;padding:24px 18px;visibility:visible;opacity:1}.fn-f>div{aspect-ratio:auto;display:grid;place-items:center}.fn-f img,.fn-f.fn-free img{position:static;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0}.fn-f.fn-free img{max-width:min(342px,100%)}.pv-img{padding-left:10px;padding-right:10px}.pv-img{height:auto;max-height:640px}.pv-img:not(.pv-cut) img{max-height:560px}}
 .pn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
 .pn-card{padding:30px 28px 28px;background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .pn-card h3{margin:0 0 12px;font-size:21px;letter-spacing:.03em;color:#fff}
@@ -516,12 +512,24 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="it-art" data-art="radio" aria-hidden="true"><div></div></div>
 </div>
 <div>
-<h3 class="it-h">O que o Rádio tem</h3>
-<dl class="it-dl">
+<h3 class="it-h">Cada função do Rádio</h3>
+<div class="fn" style="--n:7">
+<div class="fn-i on"><button type="button" class="fn-b" aria-pressed="true"><b>Frequência</b><span>Digite o número e aperte OK, ou vá pelas setas e pelo giratório. De 1 a 999 MHz.</span></button><figure class="fn-f"><div><img src="img/radio-frequencia.webp" width="563" height="1120" decoding="async" alt="Rádio ligado na frequência 190, com o nome do canal e o relógio na tela."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Canais na memória</b><span>Até 8 canais com nome para cada personagem. Um clique no canal já conecta.</span></button><figure class="fn-f"><div><img src="img/radio-memoria.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Tela de memória do rádio com três canais salvos: Polícia, Hospital e Mecânica."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Salvar um canal</b><span>Na memória, aperte OK para guardar a frequência atual com um nome de até 12 letras.</span></button><figure class="fn-f"><div><img src="img/radio-salvar.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Tela de salvar canal, pedindo o nome para a frequência 155."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Volume</b><span>De 0 a 100, só do rádio. Fica guardado no personagem.</span></button><figure class="fn-f"><div><img src="img/radio-volume.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Tela de volume do rádio, em 65."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Falar</b><span>Segure CAPS. A tela marca REC, a luz TX acende e o personagem leva o rádio à mão.</span></button><figure class="fn-f"><div><img src="img/radio-falando.webp" width="725" height="1120" decoding="async" loading="lazy" alt="Rádio transmitindo, com o botão vermelho e a lista de quem está no ar ao lado."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Quem está no ar</b><span>O nome de quem fala no canal aparece no canto da tela, mesmo com o rádio guardado.</span></button><figure class="fn-f fn-free"><div><img src="img/radio-no-ar.webp" width="684" height="388" decoding="async" loading="lazy" alt="Lista “no ar” do canal 190 com dois nomes, sem o rádio na tela."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Ligar e desligar</b><span>Um clique na antena desliga e sai da frequência. Outro clique liga de novo.</span></button><figure class="fn-f"><div><img src="img/radio-desligado.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Rádio desligado, com a antena abaixada e a tela apagada."></div></figure></div>
+</div>
+<p class="md-note">Telas do próprio script, tiradas fora do jogo.</p>
+</div>
+<div>
+<h3 class="it-h">O que mais vem no Rádio</h3>
+<dl class="it-dl end">
 <div><dt>Voz por frequência</dt><dd>Funciona pelo pma-voice, na base vRP Creative, com frequências de 1 a 999 MHz.</dd></div>
 <div><dt>Frequências restritas</dt><dd>Canais só para a Polícia e para o Paramédico em serviço. A cidade cria os seus.</dd></div>
-<div><dt>Memória por personagem</dt><dd>Guarda o volume, até 8 canais com nome e a última frequência usada.</dd></div>
-<div><dt>No ar</dt><dd>Mostra na tela quem está falando no canal, mesmo com o rádio escondido.</dd></div>
+<div><dt>Memória por personagem</dt><dd>Guarda o volume, os canais com nome e a última frequência usada.</dd></div>
 <div><dt>Animações</dt><dd>Ao falar, toca uma de 10 animações com o rádio na mão.</dd></div>
 <div><dt>Duas versões</dt><dd>Escrow protegida ou Open Source, sem key ou trava de IP própria.</dd></div>
 </dl>
@@ -537,16 +545,10 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 </div>
 <div>
 <h3 class="it-h">Personalize sem sair da cidade</h3>
-<p class="it-p">O Rádio vem com o painel <code class="pn-code">/devity</code>. Você abre dentro da cidade, mexe, vê a prévia na hora e salva para todos os jogadores, sem abrir código. Experimente:</p>
-<div class="dm" id="dm">
-<div class="dm-view"><div class="dm-radio" id="dmR" aria-hidden="true"><div class="dm-scr vhs" id="dmS"><span class="dm-air">NO AR</span><b class="dm-f">104.5</b><span class="dm-u">MHz</span></div><div class="dm-plate" id="dmN">Rádio</div><div class="dm-keys"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-<div class="dm-ctl">
-<div><label for="dmName">Nome do rádio</label><input type="text" id="dmName" maxlength="16" value="Rádio" autocomplete="off" spellcheck="false"></div>
-<fieldset><legend>Cor da tela</legend><div class="dm-sw"><label title="Verde escuro"><input type="radio" name="dmScr" value="#0d1a12" aria-label="Verde escuro" checked><span style="background:#0d1a12"></span></label><label title="Azul-marinho"><input type="radio" name="dmScr" value="#101830" aria-label="Azul-marinho"><span style="background:#101830"></span></label><label title="Roxo"><input type="radio" name="dmScr" value="#1d1024" aria-label="Roxo"><span style="background:#1d1024"></span></label><label title="Âmbar escuro"><input type="radio" name="dmScr" value="#22150c" aria-label="Âmbar escuro"><span style="background:#22150c"></span></label><label title="Preto"><input type="radio" name="dmScr" value="#111111" aria-label="Preto"><span style="background:#111111"></span></label></div></fieldset>
-<fieldset><legend>Cor do destaque</legend><div class="dm-sw"><label title="Verde"><input type="radio" name="dmAcc" value="#7dffb0" aria-label="Verde" checked><span style="background:#7dffb0"></span></label><label title="Azul"><input type="radio" name="dmAcc" value="#7cc4ff" aria-label="Azul"><span style="background:#7cc4ff"></span></label><label title="Rosa"><input type="radio" name="dmAcc" value="#ff9ad5" aria-label="Rosa"><span style="background:#ff9ad5"></span></label><label title="Amarelo"><input type="radio" name="dmAcc" value="#ffd36b" aria-label="Amarelo"><span style="background:#ffd36b"></span></label><label title="Branco"><input type="radio" name="dmAcc" value="#f2f2f2" aria-label="Branco"><span style="background:#f2f2f2"></span></label></div></fieldset>
-<label class="dm-tg"><input type="checkbox" id="dmVhs" checked><span>Efeito de fita VHS</span></label>
-<p class="dm-note">Demonstração com um desenho, não a tela real do rádio. No jogo, a prévia aparece no próprio rádio.</p>
-</div>
+<p class="it-p">O Rádio vem com o painel <code class="pn-code">/devity</code>. Você abre dentro da cidade, mexe, vê a prévia na hora e salva para todos os jogadores, sem abrir código.</p>
+<div class="pv">
+<figure class="md"><div class="pv-img pv-cut"><img src="img/radio-painel-devity.webp" width="960" height="1240" loading="lazy" decoding="async" alt="Painel /devity aberto na aba do Rádio, com a escolha do modelo, o nome do rádio e as fontes."></div><figcaption><b>O painel <code class="pn-code">/devity</code></b><span>Aberto dentro da cidade, na aba do Rádio.</span></figcaption></figure>
+<figure class="md"><div class="pv-img"><img src="img/radio-previa.webp" width="689" height="1120" loading="lazy" decoding="async" alt="Prévia do rádio com o nome Rádio Santa, tela azul e destaque rosa."></div><figcaption><b>A prévia no rádio</b><span>O aparelho mostra a mudança na hora. Aqui, com outro nome e outras cores.</span></figcaption></figure>
 </div>
 <h4 class="it-s">O que dá para mudar no Rádio</h4>
 <dl class="it-dl">
@@ -579,7 +581,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 </div>
 <div>
 <h3 class="it-h">O que o Painel Ilegal tem</h3>
-<dl class="it-dl">
+<dl class="it-dl end">
 <div><dt>Abre por comando</dt><dd><code class="pn-code">/painelilegal</code>, <code class="pn-code">/ilegal</code> ou <code class="pn-code">/fac</code>, dentro da cidade.</dd></div>
 <div><dt>Cofre</dt><dd>Saque diário e limites para o dinheiro sujo e o limpo.</dd></div>
 <div><dt>Lavagem</dt><dd>Taxa e tempo definidos pela cidade.</dd></div>
@@ -1059,13 +1061,12 @@ setHrs(5);
   place(); if (inDocs()) openDocs(false); else if (inItem()) openItem(inItem(), false); else spy();
 })();
 
-// demonstração do painel na página do Rádio: muda o nome, as cores e o efeito no desenho
+// página do Rádio: cada função mostra a tela dela (no celular todas ficam abertas, uma embaixo da outra)
 (() => {
-  const r = document.getElementById('dmR'); if (!r) return;
-  const n = document.getElementById('dmName'), pl = document.getElementById('dmN'), sc = document.getElementById('dmS');
-  n.addEventListener('input', () => { pl.textContent = n.value.trim() || 'Rádio'; });
-  for (const i of document.querySelectorAll('#dm input[type="radio"]')) i.addEventListener('change', () => r.style.setProperty(i.name === 'dmScr' ? '--scr' : '--acc', i.value));
-  document.getElementById('dmVhs').addEventListener('change', (e) => sc.classList.toggle('vhs', e.target.checked));
+  for (const f of document.querySelectorAll('.fn')) {
+    const bs = [...f.querySelectorAll('.fn-b')];
+    for (const b of bs) b.addEventListener('click', () => { for (const x of bs) { x.setAttribute('aria-pressed', x === b); x.parentElement.classList.toggle('on', x === b); } });
+  }
 })();
 
 // documentação: escolhe o assunto e o tópico (clique ou setas) e copia os comandos
