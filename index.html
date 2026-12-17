@@ -256,13 +256,14 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .it .pn-grid{margin-bottom:28px}
 .it .pn-card h4{margin:0 0 12px;font:600 19px/1.25 Fredoka,sans-serif;letter-spacing:.03em;color:#fff}
 .md-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.md-grid.md-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
 .md{margin:0;min-width:0;display:flex;flex-direction:column;gap:16px}
 .md-img{display:grid;place-items:center;height:400px;box-sizing:border-box;padding:24px 18px;background:radial-gradient(120% 90% at 50% 100%,#26262a 0%,#0c0c0d 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .md-img img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;object-fit:contain}
 .md figcaption b{display:block;font:500 17px/1.3 Figtree,system-ui,sans-serif;color:#fff}
 .md figcaption span{display:block;margin-top:5px;font-size:14.5px;line-height:1.55;color:#b0b0b6}
 .md-note{margin:18px 0 0;font-size:13.5px;line-height:1.55;color:#9c9ca3}
-@media (max-width:1028px){.md-grid{grid-template-columns:minmax(0,1fr);max-width:420px}}
+@media (max-width:1028px){.md-grid,.md-grid.md-2{grid-template-columns:minmax(0,1fr);max-width:420px}}
 .dm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .dm-view{display:grid;place-items:center;padding:84px 20px 36px;background:radial-gradient(120% 90% at 50% 100%,#232323 0%,#0b0b0b 70%);border-right:1px solid rgba(255,255,255,.12)}
 .dm-radio{--scr:#0d1a12;--acc:#7dffb0;position:relative;width:184px;padding:16px 14px 18px;border-radius:16px;background:linear-gradient(160deg,#f6f6f6,#cdcdcd);box-shadow:0 22px 44px rgba(0,0,0,.55)}
@@ -464,7 +465,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="scd-body">
 <div class="scd-top"><h3><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3><div class="scd-tags"><span class="scd-first">Primeiro lançamento</span><span>ESCROW</span><span>OPEN SOURCE</span></div></div>
 <p class="scd-desc">Comunicação por frequência entre os jogadores da sua cidade.</p>
-<ul class="scd-list"><li>Frequências de 1 a 999 MHz, com voz pelo pma-voice</li><li>Três modelos de aparelho: de mão, de painel e redondo</li><li>Painel <code class="pn-code">/devity</code> para mudar modelo, nome, cores e fonte dentro da cidade</li></ul>
+<ul class="scd-list"><li>Frequências de 1 a 999 MHz, com voz pelo pma-voice</li><li>Dois modelos de aparelho: de mão e de painel</li><li>Painel <code class="pn-code">/devity</code> para mudar modelo, nome, cores e fonte dentro da cidade</li></ul>
 <div class="scd-act"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver na Tebex</a><a class="ghost" href="#radio" data-item="radio" aria-label="Detalhes do Rádio">Detalhes</a></div>
 </div>
 </div>
@@ -526,12 +527,11 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 </dl>
 </div>
 <div>
-<h3 class="it-h">Três modelos de aparelho</h3>
-<p class="it-p">Cada modelo tem um formato: de mão, de painel ou redondo. A cidade escolhe um no <code class="pn-code">/devity</code> e ele vale para todos os jogadores. A fonte e as cores de cada um também podem ser trocadas.</p>
-<div class="md-grid">
+<h3 class="it-h">Dois modelos de aparelho</h3>
+<p class="it-p">Cada modelo tem um formato: de mão ou de painel. A cidade escolhe um no <code class="pn-code">/devity</code> e ele vale para todos os jogadores. A fonte e as cores de cada um também podem ser trocadas.</p>
+<div class="md-grid md-2">
 <figure class="md"><div class="md-img"><img src="img/radio-modelo-fita-vhs.webp" width="468" height="931" loading="lazy" decoding="async" alt="Prévia do rádio no modelo Fita VHS, com a tela ligada na frequência 190."></div><figcaption><b>Fita VHS</b><span>De mão. O original: aparelho preto, tela laranja e efeito de fita.</span></figcaption></figure>
 <figure class="md"><div class="md-img"><img src="img/radio-modelo-viatura.webp" width="805" height="511" loading="lazy" decoding="async" alt="Prévia do rádio no modelo Viatura, com a tela ligada na frequência 190."></div><figcaption><b>Viatura</b><span>De painel, deitado. Tela larga, um giratório de cada lado e o botão de falar à direita.</span></figcaption></figure>
-<figure class="md"><div class="md-img"><img src="img/radio-modelo-orbe.webp" width="606" height="654" loading="lazy" decoding="async" alt="Prévia do rádio no modelo Orbe, com a tela ligada na frequência 190."></div><figcaption><b>Orbe</b><span>Redondo e sem carcaça. O volume é o anel em volta da tela e as teclas ficam em arco.</span></figcaption></figure>
 </div>
 <p class="md-note">Prévias da tela do próprio script, tiradas fora do jogo.</p>
 </div>
@@ -550,7 +550,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 </div>
 <h4 class="it-s">O que dá para mudar no Rádio</h4>
 <dl class="it-dl">
-<div><dt>Modelo do aparelho</dt><dd>Fita VHS (de mão), Viatura (de painel) ou Orbe (redondo).</dd></div>
+<div><dt>Modelo do aparelho</dt><dd>Fita VHS (de mão) ou Viatura (de painel).</dd></div>
 <div><dt>Nome do rádio</dt><dd>Gravado no aparelho e no título dos avisos, com até 16 letras.</dd></div>
 <div><dt>Fonte</dt><dd>Oito fontes.</dd></div>
 <div><dt>Cores</dt><dd>Tela, texto da tela, destaque e “no ar”.</dd></div>
@@ -744,7 +744,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-opcoes" aria-labelledby="dt-devity-opcoes" hidden>
 <h3>O que dá para mudar</h3>
-<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Fita VHS (de mão), Viatura (de painel) ou Orbe (redondo). Cada modelo tem a fonte e as cores dele; fonte ou cor que ficar no padrão acompanha o modelo</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Fita VHS)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
+<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Fita VHS (de mão) ou Viatura (de painel). Cada modelo tem a fonte e as cores dele; fonte ou cor que ficar no padrão acompanha o modelo</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Fita VHS)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-problemas" aria-labelledby="dt-devity-problemas" hidden>
 <h3>Problemas comuns</h3>
