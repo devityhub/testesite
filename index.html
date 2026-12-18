@@ -281,13 +281,21 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .fn-f.fn-free>div{aspect-ratio:auto;display:grid;place-items:center}
 .fn-f.fn-free img{position:static;height:auto;width:auto;max-width:min(342px,100%)}
 @media (prefers-reduced-motion:reduce){.fn-f,.fn-b b,.fn-b span{transition:none}}
+/* telas largas (painel inteiro): a tela fica em cima, na largura toda, e as funções embaixo, em quatro colunas */
+.fn.fn-land{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:22px;row-gap:0}
+.fn-land .fn-f{grid-column:1 / -1;grid-row:1;position:relative;top:auto;height:auto;padding:16px;margin-bottom:26px}
+.fn-land .fn-f>div{height:auto;aspect-ratio:auto;margin:0}
+.fn-land .fn-f img{position:static;width:100%;height:auto;max-width:100%}
+.fn-land .fn-b{grid-column:auto;padding:14px 0 18px;border-left:0;border-top:2px solid rgba(255,255,255,.14)}
+.fn-land .fn-i.on .fn-b{border-top-color:#fff}
+@media (max-width:1180px) and (min-width:961px){.fn.fn-land{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}
 .pv-img{display:grid;place-items:center;height:640px;box-sizing:border-box;padding:28px 18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#26262a 0%,#0c0c0d 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .pv-img img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;object-fit:contain}
 .pv-cut{padding-bottom:0;place-items:start center}
 @media (max-width:1260px){.pv{grid-template-columns:minmax(0,1fr);max-width:620px}}
 .pv-cut img{width:min(480px,100%);max-height:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
-@media (max-width:960px){.it{gap:60px}.it-top,.it-dl{grid-template-columns:minmax(0,1fr)}.it-art{order:-1}.fn{display:block}.fn-i{display:block}.fn-i+.fn-i{margin-top:44px}.fn-b{padding:0 0 16px;border-left:0;pointer-events:none}.fn-b b,.fn-i .fn-b b{color:#fff}.fn-b span,.fn-i .fn-b span{color:#b7b7b7}.fn-f{position:static;height:460px;padding:24px 18px;visibility:visible;opacity:1}.fn-f>div{aspect-ratio:auto;display:grid;place-items:center}.fn-f img,.fn-f.fn-free img{position:static;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0}.fn-f.fn-free img{max-width:min(342px,100%)}.pv-img{padding-left:10px;padding-right:10px}.pv-img{height:auto;max-height:640px}.pv-img:not(.pv-cut) img{max-height:560px}}
+@media (max-width:960px){.it{gap:60px}.it-top,.it-dl{grid-template-columns:minmax(0,1fr)}.it-art{order:-1}.fn{display:block}.fn-i{display:block}.fn-i+.fn-i{margin-top:44px}.fn-b{padding:0 0 16px;border-left:0;pointer-events:none}.fn-b b,.fn-i .fn-b b{color:#fff}.fn-b span,.fn-i .fn-b span{color:#b7b7b7}.fn-f{position:static;height:460px;padding:24px 18px;visibility:visible;opacity:1}.fn-f>div{aspect-ratio:auto;display:grid;place-items:center}.fn-f img,.fn-f.fn-free img{position:static;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0}.fn-f.fn-free img{max-width:min(342px,100%)}.pv-img{padding-left:10px;padding-right:10px}.pv-img{height:auto;max-height:640px}.pv-img:not(.pv-cut) img{max-height:560px}.fn-land .fn-f{padding:10px;margin-bottom:0}.fn-land .fn-b{padding:0 0 16px;border-top:0}}
 .pn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
 .pn-card{padding:30px 28px 28px;background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .pn-card h3{margin:0 0 12px;font-size:21px;letter-spacing:.03em;color:#fff}
@@ -580,7 +588,21 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="it-art" data-art="painel-ilegal" aria-hidden="true"><div></div></div>
 </div>
 <div>
-<h3 class="it-h">O que o Painel Ilegal tem</h3>
+<h3 class="it-h">Cada função do Painel Ilegal</h3>
+<div class="fn fn-land">
+<div class="fn-i on"><button type="button" class="fn-b" aria-pressed="true"><b>Início</b><span>O dia a dia num lugar só: entrar na rádio da facção, marcar o ponto no mapa, vestir a roupa e iniciar o farm. Embaixo, o melhor membro e o ranking da semana.</span></button><figure class="fn-f"><div><img src="img/painel-inicio.webp" width="1600" height="975" decoding="async" alt="Aba Início do painel, com rádio, localização, roupa, farm, melhor membro e total farmado na semana."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Cada membro</b><span>Clique num nome para ver o que a pessoa entregou e retirou, quanto falta da meta individual e se está marcada como procurada.</span></button><figure class="fn-f"><div><img src="img/painel-membro.webp" width="1600" height="975" decoding="async" loading="lazy" alt="Ficha de um membro com o histórico de farms, a meta individual e o cartão de procurado."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Enquetes</b><span>A liderança abre a pergunta, cada membro vota e o resultado aparece na hora. Dá para encerrar quando quiser.</span></button><figure class="fn-f"><div><img src="img/painel-enquetes.webp" width="1600" height="975" decoding="async" loading="lazy" alt="Aba Enquetes com duas votações abertas e uma encerrada."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Estoque</b><span>O baú de farm da facção: o que tem, quanto de cada item e o peso contra o limite.</span></button><figure class="fn-f"><div><img src="img/painel-estoque.webp" width="1600" height="975" decoding="async" loading="lazy" alt="Aba Estoque com seis itens e a barra de peso."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Sede</b><span>O baú, a garagem pessoal e a garagem da facção, cada um com GPS até o ponto.</span></button><figure class="fn-f"><div><img src="img/painel-sede.webp" width="1600" height="975" decoding="async" loading="lazy" alt="Aba Sede com o baú e as duas garagens."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Territórios</b><span>Cada área com a situação (dominado, em guerra ou neutro), quanto é da facção e quanto rende.</span></button><figure class="fn-f"><div><img src="img/painel-territorios.webp" width="1600" height="975" decoding="async" loading="lazy" alt="Aba Territórios com quatro áreas, uma delas em guerra."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Cargos</b><span>O salário por semana e o que cada cargo pode fazer: cofre, estoque, convidar, expulsar, promover, guerra, lavagem e enquete. Só o Líder muda.</span></button><figure class="fn-f"><div><img src="img/painel-cargos.webp" width="1600" height="975" decoding="async" loading="lazy" alt="Aba Cargos com quatro cargos e as permissões de cada um."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Registros</b><span>Tudo fica anotado com nome e hora: depósitos, retiradas, entregas, promoções e convites.</span></button><figure class="fn-f"><div><img src="img/painel-registros.webp" width="1600" height="975" decoding="async" loading="lazy" alt="Aba Registros com as últimas ações da facção."></div></figure></div>
+</div>
+<p class="md-note">Telas do próprio script, com uma facção de exemplo.</p>
+</div>
+<div>
+<h3 class="it-h">O que mais vem no Painel Ilegal</h3>
 <dl class="it-dl end">
 <div><dt>Abre por comando</dt><dd><code class="pn-code">/painelilegal</code>, <code class="pn-code">/ilegal</code> ou <code class="pn-code">/fac</code>, dentro da cidade.</dd></div>
 <div><dt>Cofre</dt><dd>Saque diário e limites para o dinheiro sujo e o limpo.</dd></div>
