@@ -533,7 +533,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Canais na memória</b><span>Até 8 canais com nome para cada personagem. Um clique no canal já conecta.</span></button><figure class="fn-f"><div><img src="img/radio-memoria.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Tela de memória do rádio com três canais salvos: Polícia, Hospital e Mecânica."></div></figure></div>
 <div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Salvar um canal</b><span>Na memória, aperte OK para guardar a frequência atual com um nome de até 12 letras.</span></button><figure class="fn-f"><div><img src="img/radio-salvar.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Tela de salvar canal, pedindo o nome para a frequência 155."></div></figure></div>
 <div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Volume</b><span>De 0 a 100, só do rádio. Fica guardado no personagem.</span></button><figure class="fn-f"><div><img src="img/radio-volume.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Tela de volume do rádio, em 65."></div></figure></div>
-<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Falar</b><span>Segure CAPS. A tela marca REC, a luz TX acende e o personagem leva o rádio à mão.</span></button><figure class="fn-f"><div><img src="img/radio-falando.webp" width="725" height="1120" decoding="async" loading="lazy" alt="Rádio transmitindo, com o botão vermelho e a lista de quem está no ar ao lado."></div></figure></div>
+<div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Falar</b><span>Segure CAPS. A tela marca REC, a luz TX acende e o personagem faz o gesto de falar no rádio.</span></button><figure class="fn-f"><div><img src="img/radio-falando.webp" width="725" height="1120" decoding="async" loading="lazy" alt="Rádio transmitindo, com o botão vermelho e a lista de quem está no ar ao lado."></div></figure></div>
 <div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Quem está no ar</b><span>O nome de quem fala no canal aparece no canto da tela, mesmo com o rádio guardado.</span></button><figure class="fn-f fn-free"><div><img src="img/radio-no-ar.webp" width="684" height="388" decoding="async" loading="lazy" alt="Lista “no ar” do canal 190 com dois nomes, sem o rádio na tela."></div></figure></div>
 <div class="fn-i"><button type="button" class="fn-b" aria-pressed="false"><b>Ligar e desligar</b><span>Um clique na antena desliga e sai da frequência. Outro clique liga de novo.</span></button><figure class="fn-f"><div><img src="img/radio-desligado.webp" width="563" height="1120" decoding="async" loading="lazy" alt="Rádio desligado, com a antena abaixada e a tela apagada."></div></figure></div>
 </div>
@@ -543,7 +543,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <h3 class="it-h">O que mais vem no Rádio</h3>
 <dl class="it-dl end">
 <div><dt>Voz por frequência</dt><dd>Funciona pelo pma-voice, na base vRP Creative, com frequências de 1 a 999 MHz.</dd></div>
-<div><dt>Frequências restritas</dt><dd>Canais só para a Polícia e para o Paramédico em serviço. A cidade cria os seus.</dd></div>
+<div><dt>Canais privados</dt><dd>Polícia, Hospital, Mecânica e os que a cidade criar. O número não aparece para ninguém.</dd></div>
 <div><dt>Memória por personagem</dt><dd>Guarda o volume, os canais com nome e a última frequência usada.</dd></div>
 <div><dt>Animações</dt><dd>Ao falar, o personagem leva a mão ao rádio no ombro.</dd></div>
 <div><dt>Duas versões</dt><dd>Escrow protegida ou Open Source, sem key ou trava de IP própria.</dd></div>
@@ -677,63 +677,94 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="docs-view">
 <article class="doc" role="tabpanel" id="doc-radio-geral" aria-labelledby="dt-radio-geral">
 <h3>Visão geral</h3>
-<p>O Rádio da Devity (resource <code>radio</code>) é um rádio comunicador para servidores FiveM na base vRP Creative, com voz pelo <b>pma-voice</b>. Ele abre com o item <b>Rádio</b> e liga as frequências de <b>1 a 999 MHz</b>.</p>
+<p>O Rádio da Devity é um rádio comunicador para servidores FiveM na base vRP Creative, com voz pelo <b>pma-voice</b>. Ele abre com o item <b>Rádio</b> e liga as frequências de <b>1 a 999 MHz</b>.</p>
 <ul>
-<li><b>Frequências restritas:</b> 190 e 912–920 só para a Polícia em serviço; 112–114 só para o Paramédico em serviço.</li>
-<li><b>Memória por personagem:</b> guarda o volume, até 8 canais com nome e a última frequência usada.</li>
-<li><b>No ar:</b> mostra na tela quem está falando no canal, como <code>#ID NOME</code>, mesmo com o rádio escondido.</li>
-<li><b>Animações:</b> ao falar (CAPS), toca uma de 10 animações do pacote de emotes, com o rádio na mão.</li>
-<li><b>Personalização:</b> pelo painel <code>/devity</code>, a cidade troca o nome do rádio, a fonte, as cores, o tamanho e liga ou desliga o efeito VHS, a animação e a lista de quem está falando.</li>
+<li><b>8 modelos:</b> os aparelhos Portátil, Explorer, Pixel e Glow, e os digitais Painel, Órbita, Linha e Bolhas. A cidade escolhe um no <code>/devity</code>.</li>
+<li><b>Rádio da viatura:</b> dentro do carro, o rádio vira um de painel, deitado. Dá para usar só em viaturas, em todo carro ou nunca.</li>
+<li><b>Canais privados:</b> Polícia, Hospital, Mecânica e os que a cidade criar. Quem é do grupo vê o canal pelo nome, e o número não aparece para ninguém.</li>
+<li><b>Memória por personagem:</b> guarda o volume, os canais com nome e a última frequência usada.</li>
+<li><b>No ar:</b> mostra quem está falando no canal, como <code>#ID NOME</code>, mesmo com o rádio escondido.</li>
+<li><b>Som:</b> efeito de rádio na voz, com chiado e cliques. Tudo pode ser desligado.</li>
+<li><b>Repetidoras (opcional):</b> torres no mapa que dão sinal ao rádio. Desligadas, o rádio funciona no mapa inteiro.</li>
 </ul>
+<p>Na compra vêm dois scripts: o <code>radio</code> e o <code>devity</code>, que é o painel de configuração.</p>
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-instalacao" aria-labelledby="dt-radio-instalacao" hidden>
 <h3>Instalação</h3>
-<p>O script fica em <code>resources/[scripts]/radio</code> e precisa do <code>emotes</code> iniciado antes dele.</p>
-<p>O painel da Devity (<code>devity</code>) é opcional: com ele rodando, o Rádio entra no painel sozinho.</p>
+<p>Você precisa da <code>vrp</code> (base Creative), do <code>pma-voice</code> e do servidor no artefato <b>5181</b> ou mais novo. Não tem SQL para rodar.</p>
 <ol>
-<li>Confira que estes resources existem e iniciam: <code>vrp</code>, <code>PolyZone</code>, <code>pma-voice</code> e <code>emotes</code>.</li>
-<li>No <code>server.cfg</code>, coloque o <code>ensure emotes</code> antes do <code>ensure radio</code>.</li>
-<li>Garanta que o item <code>radio</code> existe no <code>vrp/config/Item.lua</code> e que, ao usar, ele dispara o evento <code>radio:Open</code>.</li>
-<li>Reinicie o servidor ou rode no console:</li>
-</ol><div class="doc-code"><pre>ensure emotes
-ensure radio</pre><button type="button" class="doc-copy">Copiar</button></div><h4>O que tem em cada pasta</h4><div class="doc-tw"><table><thead><tr><th scope="col">Pasta</th><th scope="col">O que tem</th></tr></thead><tbody><tr><td><code>client-side/core.lua</code></td><td>Abrir e fechar, conexão no pma-voice, animação ao falar, teclas PageUp e PageDown</td></tr><tr><td><code>server-side/core.lua</code></td><td>Permissão das frequências, memória do personagem, comando <code>/radiof</code>, exports</td></tr><tr><td><code>shared-side/radio-anims.lua</code></td><td>Lista das 10 animações (pradioa a pradioj)</td></tr><tr><td><code>web-side/</code></td><td>Tela do rádio (HTML, CSS, JS, fonte e imagem)</td></tr></tbody></table></div>
+<li>Baixe o rádio e o painel em <a href="https://portal.cfx.re/assets/granted-assets" target="_blank" rel="noopener">portal.cfx.re</a>, na aba <b>Granted Assets</b>, com a conta da Cfx usada na compra.</li>
+<li>Se a sua base já tem um script chamado <code>radio</code>, tire ele da pasta <code>resources</code>.</li>
+<li>Coloque as pastas <code>radio</code> e <code>devity</code> em <code>resources/[scripts]/</code>, sem mudar os nomes.</li>
+<li>No <code>server.cfg</code>, depois da <code>vrp</code> e do <code>pma-voice</code>, coloque:</li>
+</ol><div class="doc-code"><pre>ensure devity
+ensure radio</pre><button type="button" class="doc-copy">Copiar</button></div><p>Reinicie o servidor. Se deu certo, o console mostra <code>[Devity] Rádio</code> com a versão.</p>
+<p class="doc-note">Se enviar por FTP, mande também o arquivo oculto <code>.fxap</code>, que é a licença. Sem ele, o script não liga.</p>
+<h4>O item não abre o rádio?</h4>
+<p>O item <code>radio</code> já vem na base Creative. Se nada acontecer ao usar, coloque isto na tabela <code>Use</code> do <code>inventory/server-side/itens.lua</code>:</p><div class="doc-code"><pre>["radio"] = function(source,Passport,Amount,Slot,Full,Item,Split)
+    TriggerClientEvent("inventory:Close",source)
+    TriggerClientEvent("radio:Open",source)
+end,</pre><button type="button" class="doc-copy">Copiar</button></div><h4>O que dá para editar</h4><div class="doc-tw"><table><thead><tr><th scope="col">Arquivo</th><th scope="col">O que tem</th></tr></thead><tbody><tr><td><code>radio/config-server.lua</code></td><td>Grupo do admin, canais privados e torres iniciais, receita da repetidora portátil</td></tr><tr><td><code>radio/shared-side/radio-anims.lua</code></td><td>Animações ao falar</td></tr><tr><td><code>radio/extras/</code></td><td>Imagem e passo a passo do item Repetidora (opcional)</td></tr><tr><td><code>devity/shared/config.lua</code></td><td>Comando, grupo que abre o painel e fontes</td></tr></tbody></table></div><p>Na versão Escrow, esses arquivos ficam abertos e o resto do Lua é protegido. Na Open Source, tudo é aberto.</p>
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-uso" aria-labelledby="dt-radio-uso" hidden>
 <h3>Como usar</h3>
-<p>Use o item Rádio, levante a antena, digite a frequência e aperte OK. Depois é só segurar CAPS para falar.</p>
+<p>Use o item Rádio, ligue, digite a frequência e confirme. Depois é só segurar CAPS para falar.</p>
+<h4>Nos aparelhos</h4>
 <ol>
 <li><b>Abrir:</b> use o item <b>Rádio</b> no inventário ou digite <code>/radiof</code> (precisa ter o item).</li>
-<li><b>Ligar:</b> clique na <b>antena</b>. Ela liga o rádio e já entra na última frequência da tela.</li>
+<li><b>Ligar:</b> clique na <b>antena</b>. Ela liga o rádio e já entra na última frequência.</li>
 <li><b>Trocar de frequência:</b> digite os números e aperte <b>OK</b> ou <b>Enter</b>. Também dá para usar as setas ‹ › (±1), « » (±10) ou a roda do mouse no botão de frequência.</li>
-<li><b>Volume:</b> aba <b>VOL</b>, ou a roda do mouse no botão de volume (passos de 5).</li>
-<li><b>Salvar um canal:</b> aba <b>MEM</b> → <b>OK</b> → digite o nome (até 12 letras) → <b>OK</b>. Cabem 8 canais.</li>
+<li><b>Volume:</b> aba <b>VOL</b>, ou a roda do mouse no botão de volume.</li>
+<li><b>Salvar um canal:</b> aba <b>MEM</b> → <b>OK</b> → digite o nome (até 12 letras) → <b>OK</b>.</li>
 <li><b>Apagar um canal:</b> aba <b>MEM</b>, escolha com as setas e aperte <b>CLR</b>.</li>
-<li><b>Falar:</b> segure <b>CAPS</b>. Com o painel aberto, segure o botão <b>SEGURE PARA FALAR</b>.</li>
-<li><b>Esconder:</b> aperte <b>ESC</b>. O rádio some da tela, mas continua conectado.</li>
 <li><b>Desligar:</b> clique na antena de novo. Você sai da frequência.</li>
 </ol>
+<h4>Nos digitais</h4>
+<ul>
+<li><b>Ligar e desligar:</b> botão de energia.</li>
+<li><b>Conectar:</b> digite a frequência, ou o nome de um canal salvo, e aperte <b>Enter</b>.</li>
+<li><b>Travar o canal:</b> o cadeado evita trocar sem querer.</li>
+<li><b>Canal salvo:</b> os digitais guardam um canal. Conecte nele e use o botão de salvar, embaixo da lista.</li>
+</ul>
+<h4>Em todos</h4>
+<ul>
+<li><b>Falar:</b> segure <b>CAPS</b>, a tecla de rádio do pma-voice. Com o rádio aberto, também dá para segurar o botão de falar.</li>
+<li><b>Esconder:</b> aperte <b>ESC</b>. O rádio some da tela, mas continua conectado.</li>
+<li><b>Canais privados:</b> quem é do grupo já vê o canal na lista e entra com um clique.</li>
+</ul>
 <p class="doc-note">O rádio também desliga sozinho quando o personagem morre, é algemado ou perde o item.</p>
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-teclas" aria-labelledby="dt-radio-teclas" hidden>
 <h3>Comandos e teclas</h3>
-<p>As teclas da tela só funcionam com o painel aberto. CAPS, PageUp e PageDown funcionam no jogo.</p><div class="doc-tw"><table><thead><tr><th scope="col">Tecla ou comando</th><th scope="col">Onde</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td><code>/radiof</code></td><td>Chat</td><td>Abre o rádio sem usar o item (precisa ter o item)</td></tr><tr><td>CAPS (segurar)</td><td>Jogo</td><td>Fala no canal (pma-voice)</td></tr><tr><td>PageUp / PageDown</td><td>Jogo</td><td>Polícia: sobe ou desce entre as frequências 911 e 920</td></tr><tr><td>0–9</td><td>Painel</td><td>Começa a digitar a frequência</td></tr><tr><td>Enter / OK</td><td>Painel</td><td>Conecta (FRQ), abre o salvar (MEM) ou confirma o nome</td></tr><tr><td>← →</td><td>Painel</td><td>Frequência ±1, volume ±5</td></tr><tr><td>↑ ↓</td><td>Painel</td><td>Frequência ±10, volume ±25, ou navega na lista MEM</td></tr><tr><td>Tab / MENU</td><td>Painel</td><td>Troca a aba: FRQ → VOL → MEM</td></tr><tr><td>Delete, Backspace / CLR</td><td>Painel</td><td>Apaga o canal escolhido (MEM) ou cancela</td></tr><tr><td>ESC</td><td>Painel</td><td>Esconde o rádio e continua conectado</td></tr></tbody></table></div><p>PageUp e PageDown podem ser trocados em Configurações → Teclas → FiveM (“Aumentar/Diminuir frequencia do rádio”).</p>
+<div class="doc-tw"><table><thead><tr><th scope="col">Comando</th><th scope="col">Quem</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td><code>/radiof</code></td><td>Jogador</td><td>Abre o rádio sem usar o item (precisa ter o item)</td></tr><tr><td><code>/devity</code></td><td>Admin</td><td>Abre o painel de configuração</td></tr><tr><td><code>/repetidora criar Nome</code></td><td>Admin</td><td>Cria uma torre onde você está. Um número no fim define o raio em metros</td></tr><tr><td><code>/repetidora remover Nome</code></td><td>Admin</td><td>Remove a torre</td></tr><tr><td><code>/repetidora lista</code></td><td>Admin</td><td>Mostra as torres e o raio de cada uma</td></tr><tr><td><code>/repetidora ver</code></td><td>Admin</td><td>Mostra ou esconde os círculos no mapa</td></tr></tbody></table></div><h4>No jogo</h4><div class="doc-tw"><table><thead><tr><th scope="col">Tecla</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td>CAPS (segurar)</td><td>Fala no canal</td></tr><tr><td>PageUp / PageDown</td><td>Passa pelos canais privados que você pode usar</td></tr></tbody></table></div><h4>Com o rádio aberto</h4><div class="doc-tw"><table><thead><tr><th scope="col">Tecla</th><th scope="col">Aparelhos</th><th scope="col">Digitais</th></tr></thead><tbody><tr><td>0–9</td><td>Começa a digitar a frequência</td><td>Começa a digitar a frequência ou o nome</td></tr><tr><td>Enter</td><td>Conecta, ou confirma o nome</td><td>Conecta, ou confirma o nome</td></tr><tr><td>← →</td><td>Frequência ±1, volume ±5</td><td>Frequência ±1</td></tr><tr><td>↑ ↓</td><td>Frequência ±10, volume, ou navega na aba MEM</td><td>Volume ±5</td></tr><tr><td>Tab</td><td>Troca a aba: FRQ → VOL → MEM</td><td>—</td></tr><tr><td>Delete, Backspace</td><td>Apaga o canal escolhido ou cancela</td><td>—</td></tr><tr><td>ESC</td><td>Esconde e continua conectado</td><td>Esconde e continua conectado</td></tr></tbody></table></div><p>PageUp e PageDown podem ser trocados em Configurações → Teclas → FiveM (“Aumentar/Diminuir frequencia do rádio”).</p>
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-config" aria-labelledby="dt-radio-config" hidden>
 <h3>Configuração</h3>
-<p>As frequências restritas ficam na tabela <code>Actives</code>, no topo do <code>server-side/core.lua</code>. Cada frequência aponta para um serviço, e só quem está em serviço nele (<code>vRP.HasService</code>) consegue entrar.</p><div class="doc-tw"><table><thead><tr><th scope="col">Frequências</th><th scope="col">Serviço</th></tr></thead><tbody><tr><td>190, 912–920</td><td>Policia</td></tr><tr><td>112, 113, 114</td><td>Paramedico</td></tr></tbody></table></div><p>Para criar uma frequência privada, adicione uma linha na tabela, por exemplo <code>["300"] = "Mecanico"</code>.</p>
-<p>Outros scripts podem registrar frequências sem editar o arquivo:</p><div class="doc-code"><pre><i>-- cria a frequência 300 só para Mecanico (salva no banco)</i>
+<p>Quase tudo muda dentro da cidade, no <code>/devity</code>, sem reiniciar: modelo, cores, fonte, som, alcance e canais privados.</p>
+<h4>Canais privados</h4>
+<p class="doc-note"><b>Antes de abrir a cidade, troque os números que vêm de fábrica.</b> Eles são iguais para todo mundo que comprou.</p>
+<p>No <code>/devity</code>, em <b>Canais privados</b>, cada canal tem:</p>
+<ul>
+<li><b>Nome no rádio:</b> o que aparece para quem é do grupo.</li>
+<li><b>Número:</b> de 1 a 999. O 0 desliga o canal.</li>
+<li><b>Grupos que entram:</b> o nome do grupo na sua base. Mais de um, separe por vírgula.</li>
+<li><b>Só em serviço:</b> ligado, só entra quem está em serviço.</li>
+</ul>
+<p>Quem não é do grupo e digita o número cai em uma frequência comum, sem aviso.</p>
+<h4>Repetidoras</h4>
+<p>Vêm desligadas. Para usar, ligue <b>Usar repetidoras</b> no <code>/devity</code>. A partir daí, o rádio só alcança quem está perto ou coberto por uma torre. Crie as torres com <code>/repetidora criar Nome</code> e veja a cobertura em <b>Ver no mapa</b>.</p>
+<p>A repetidora portátil é um item opcional. O passo a passo está em <code>radio/extras/INSTALAR-REPETIDORA.md</code>.</p>
+<h4>Animações</h4>
+<p>Vem com uma animação do próprio jogo, a mão no rádio do ombro. Se a sua cidade tem o pacote <b>New Radio Emotes</b>, da Pazeee, com o nome <code>pazeee_newradioemotes</code>, o rádio usa as animações dele sozinho. Esse pacote é vendido à parte e não vem na compra.</p>
+<h4>Para programadores</h4>
+<p>Outros scripts podem reservar uma frequência:</p><div class="doc-code"><pre><i>-- só quem está no serviço Mecanico entra na 300 (salva no banco)</i>
 exports["radio"]:Add("300","Mecanico")
 <i>-- devolve o serviço dono, ou nil se for livre</i>
-exports["radio"]:Exist("300")</pre><button type="button" class="doc-copy">Copiar</button></div><h4>Outros ajustes</h4>
-<ul>
-<li><b>Memória:</b> até 8 canais (<code>MAX_SLOTS</code> no servidor). Fica salva no banco pela chave <code>RadioMemory:&lt;passaporte&gt;</code>.</li>
-<li><b>Animações:</b> em <code>shared-side/radio-anims.lua</code>. Para tirar uma, apague a linha dela. A cada fala, o script sorteia uma das que sobrarem.</li>
-<li><b>Nome no ar:</b> vem do passaporte + nome da identidade, no formato <code>#12 JOAO SILVA</code>.</li>
-</ul>
+exports["radio"]:Exist("300")</pre><button type="button" class="doc-copy">Copiar</button></div>
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-problemas" aria-labelledby="dt-radio-problemas" hidden>
 <h3>Problemas comuns</h3>
-<p>A tela mostra o motivo quando a conexão falha. A maioria se resolve entrando em serviço ou reconectando a voz.</p><details><summary>Aparece “SEM PERMISSÃO”</summary><div><p><b>Causa:</b> a frequência é restrita e você não está em serviço.</p><p><b>Solução:</b> entre em serviço (Polícia ou Paramédico) ou use outra frequência.</p></div></details><details><summary>Aparece “SEM SINAL”</summary><div><p><b>Causa:</b> o pma-voice (Mumble) não está conectado.</p><p><b>Solução:</b> espere a voz conectar ou dê <code>restart pma-voice</code>.</p></div></details><details><summary>Aparece “FREQ INVÁLIDA”</summary><div><p><b>Causa:</b> número fora de 1 a 999.</p><p><b>Solução:</b> digite uma frequência válida.</p></div></details><details><summary>Aparece “DESLIGADO”</summary><div><p><b>Causa:</b> a antena está abaixada.</p><p><b>Solução:</b> clique na antena para ligar.</p></div></details><details><summary>Aparece “MEMÓRIA CHEIA (8)”</summary><div><p><b>Causa:</b> já tem 8 canais salvos.</p><p><b>Solução:</b> apague um na aba MEM com CLR.</p></div></details><details><summary>A animação não aparece ao falar</summary><div><p><b>Causa:</b> o <code>emotes</code> não iniciou, ou você está num veículo.</p><p><b>Solução:</b> dê <code>ensure</code> nele antes do rádio. Dentro de veículo a animação não toca de propósito.</p></div></details><details><summary>O <code>/radiof</code> não abre</summary><div><p><b>Causa:</b> você está sem o item no inventário ou preso.</p><p><b>Solução:</b> pegue um Rádio. Na prisão o rádio fica bloqueado.</p></div></details><p class="doc-note" style="margin-top:22px">A frequência 911 vem livre de fábrica, mesmo estando no PageUp/PageDown da polícia. Para deixá-la só para a polícia, adicione <code>["911"] = "Policia"</code> na tabela <code>Actives</code>.</p>
+<h4>No console do servidor</h4><details><summary>Aparece “You lack the required entitlement”</summary><div><p><b>Causa:</b> a chave do servidor é de outra conta da Cfx.</p><p><b>Solução:</b> use no <code>server.cfg</code> uma <code>sv_licenseKey</code> criada na mesma conta da compra e reinicie o servidor inteiro.</p></div></details><details><summary>Diz que a pasta precisa se chamar <code>radio</code></summary><div><p><b>Causa:</b> a pasta foi renomeada.</p><p><b>Solução:</b> volte o nome para <code>radio</code> e reinicie. Com outro nome, o item e o painel não encontram o script.</p></div></details><h4>Na tela do rádio</h4><details><summary>Aparece “SEM PERMISSÃO”</summary><div><p><b>Causa:</b> a frequência é reservada e você não está no serviço dela.</p><p><b>Solução:</b> entre em serviço ou use outra frequência.</p></div></details><details><summary>Aparece “SEM ACESSO”</summary><div><p><b>Causa:</b> você não é do grupo daquele canal privado ou não está em serviço.</p><p><b>Solução:</b> entre em serviço. Se continuar, confira os grupos do canal no <code>/devity</code>.</p></div></details><details><summary>Aparece “SEM SINAL”</summary><div><p><b>Causa:</b> a voz (pma-voice) não está conectada.</p><p><b>Solução:</b> espere a voz conectar ou dê <code>restart pma-voice</code>.</p></div></details><details><summary>Aparece “FREQ INVÁLIDA”</summary><div><p><b>Causa:</b> número fora de 1 a 999.</p><p><b>Solução:</b> digite uma frequência válida.</p></div></details><details><summary>Aparece “MEMÓRIA CHEIA”</summary><div><p><b>Causa:</b> você chegou no limite de canais salvos.</p><p><b>Solução:</b> apague um canal, ou aumente o limite no <code>/devity</code>, em “Canais na memória” (até 8).</p></div></details><h4>No jogo</h4><details><summary>O <code>/radiof</code> não abre</summary><div><p><b>Causa:</b> você está sem o item Rádio no inventário.</p><p><b>Solução:</b> pegue o item e tente de novo.</p></div></details><details><summary>Alguns jogadores não se ouvem</summary><div><p><b>Causa:</b> as repetidoras estão ligadas e alguém está fora de alcance.</p><p><b>Solução:</b> crie mais torres, aumente o raio ou desligue “Usar repetidoras” no <code>/devity</code>.</p></div></details><details><summary>A animação não aparece ao falar</summary><div><p><b>Causa:</b> a opção está desligada no painel, ou você está em um veículo.</p><p><b>Solução:</b> ligue “Animação ao falar” no <code>/devity</code>. Dentro de veículo ela não toca de propósito.</p></div></details>
 </article>
 </div>
 </div>
@@ -785,7 +816,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-opcoes" aria-labelledby="dt-devity-opcoes" hidden>
 <h3>O que dá para mudar</h3>
-<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Aparelhos: Portátil, Explorer, Pixel e Glow. Digitais: Painel, Órbita, Linha e Bolhas. Cada modelo tem as cores dele</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Portátil)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
+<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Aparelhos: Portátil, Explorer, Pixel e Glow. Digitais: Painel, Órbita, Linha e Bolhas. Cada modelo tem as cores dele</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Portátil)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem, nos aparelhos</td></tr><tr><td>Som</td><td>Efeito na voz, chiado e cliques</td></tr><tr><td>Alcance e repetidoras</td><td>Liga ou desliga, raio, sinal aleatório e prévia no mapa</td></tr><tr><td>Canais privados</td><td>Nome, número e grupos de cada canal</td></tr><tr><td>Rádio da viatura</td><td>Quando aparece, fonte e cores</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-problemas" aria-labelledby="dt-devity-problemas" hidden>
 <h3>Problemas comuns</h3>
