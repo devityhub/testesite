@@ -266,7 +266,11 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .md figcaption b{display:block;font:500 17px/1.3 Figtree,system-ui,sans-serif;color:#fff}
 .md figcaption span{display:block;margin-top:5px;font-size:14.5px;line-height:1.55;color:#b0b0b6}
 .md-note{margin:18px 0 0;font-size:13.5px;line-height:1.55;color:#9c9ca3}
+.md-grid.md-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md-4 .md-img{height:340px;padding:20px 14px}.md-dig .md-img{height:250px}.md-4+.it-s{margin-top:44px}
 @media (max-width:1028px){.md-grid,.md-grid.md-2{grid-template-columns:minmax(0,1fr);max-width:420px}}
+@media (max-width:1028px){.md-grid.md-4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
+@media (max-width:560px){.md-grid.md-4{gap:28px 12px}.md-4 .md-img{height:250px;padding:16px 10px}.md-dig .md-img{height:170px}}
+#it-radio .pv-img{height:760px}
 .fn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(24px,4vw,56px);align-items:start}
 .fn-i{display:contents}
 .fn-b{grid-column:2;display:block;width:100%;margin:0;padding:15px 0 15px 20px;border:0;border-left:2px solid rgba(255,255,255,.14);border-radius:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
@@ -472,7 +476,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="scd-body">
 <div class="scd-top"><h3><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3><div class="scd-tags"><span class="scd-first">Primeiro lançamento</span><span>ESCROW</span><span>OPEN SOURCE</span></div></div>
 <p class="scd-desc">Comunicação por frequência entre os jogadores da sua cidade.</p>
-<ul class="scd-list"><li>Frequências de 1 a 999 MHz, com voz pelo pma-voice</li><li>Dois modelos de aparelho: de mão e de painel</li><li>Painel <code class="pn-code">/devity</code> para mudar modelo, nome, cores e fonte dentro da cidade</li></ul>
+<ul class="scd-list"><li>Frequências de 1 a 999 MHz, com voz pelo pma-voice</li><li>8 modelos: 4 aparelhos e 4 digitais</li><li>Painel <code class="pn-code">/devity</code> para mudar modelo, nome, cores e fonte dentro da cidade</li></ul>
 <div class="scd-act"><a class="pearl" href="https://rtx.tebex.io" target="_blank" rel="noopener">Ver na Tebex</a><a class="ghost" href="#radio" data-item="radio" aria-label="Detalhes do Rádio">Detalhes</a></div>
 </div>
 </div>
@@ -541,16 +545,26 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div><dt>Voz por frequência</dt><dd>Funciona pelo pma-voice, na base vRP Creative, com frequências de 1 a 999 MHz.</dd></div>
 <div><dt>Frequências restritas</dt><dd>Canais só para a Polícia e para o Paramédico em serviço. A cidade cria os seus.</dd></div>
 <div><dt>Memória por personagem</dt><dd>Guarda o volume, os canais com nome e a última frequência usada.</dd></div>
-<div><dt>Animações</dt><dd>Ao falar, toca uma de 10 animações com o rádio na mão.</dd></div>
+<div><dt>Animações</dt><dd>Ao falar, o personagem leva a mão ao rádio no ombro.</dd></div>
 <div><dt>Duas versões</dt><dd>Escrow protegida ou Open Source, sem key ou trava de IP própria.</dd></div>
 </dl>
 </div>
 <div>
-<h3 class="it-h">Dois modelos de aparelho</h3>
-<p class="it-p">Cada modelo tem um formato: de mão ou de painel. A cidade escolhe um no <code class="pn-code">/devity</code> e ele vale para todos os jogadores. A fonte e as cores de cada um também podem ser trocadas.</p>
-<div class="md-grid md-2">
-<figure class="md"><div class="md-img"><img src="img/radio-modelo-de-mao.webp" width="468" height="931" loading="lazy" decoding="async" alt="Prévia do modelo Rádio, com a tela ligada na frequência 190."></div><figcaption><b>Rádio</b><span>De mão. O original: aparelho preto, tela laranja e efeito de fita.</span></figcaption></figure>
-<figure class="md"><div class="md-img"><img src="img/radio-modelo-viatura.webp" width="805" height="511" loading="lazy" decoding="async" alt="Prévia do rádio no modelo Viatura, com a tela ligada na frequência 190."></div><figcaption><b>Viatura</b><span>De painel, deitado. Tela larga, um giratório de cada lado e o botão de falar à direita.</span></figcaption></figure>
+<h3 class="it-h">8 modelos de rádio</h3>
+<p class="it-p">São 4 aparelhos, para usar na mão, e 4 digitais, que são só a tela. A cidade escolhe um no <code class="pn-code">/devity</code> e ele vale para todos os jogadores. As cores de cada um também podem ser trocadas.</p>
+<h4 class="it-s">Aparelhos</h4>
+<div class="md-grid md-4">
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-portatil.webp" width="415" height="900" loading="lazy" decoding="async" alt="Prévia do modelo Portátil do Rádio, ligado na frequência 107."></div><figcaption><b>Portátil</b><span>Aparelho preto, tela laranja e efeito de fita.</span></figcaption></figure>
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-explorer.webp" width="438" height="900" loading="lazy" decoding="async" alt="Prévia do modelo Explorer do Rádio, ligado na frequência 107."></div><figcaption><b>Explorer</b><span>Verde de campo, com tela escura e teclado claro.</span></figcaption></figure>
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-pixel.webp" width="522" height="900" loading="lazy" decoding="async" alt="Prévia do modelo Pixel do Rádio, ligado na frequência 107."></div><figcaption><b>Pixel</b><span>Grafite, com letra de pontinhos e botão laranja.</span></figcaption></figure>
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-glow.webp" width="566" height="900" loading="lazy" decoding="async" alt="Prévia do modelo Glow do Rádio, ligado na frequência 107."></div><figcaption><b>Glow</b><span>Preto arredondado, com luzes nas laterais.</span></figcaption></figure>
+</div>
+<h4 class="it-s">Digitais</h4>
+<div class="md-grid md-4 md-dig">
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-painel.webp" width="760" height="561" loading="lazy" decoding="async" alt="Prévia do modelo Painel do Rádio, ligado na frequência 107."></div><figcaption><b>Painel</b><span>Uma tela de ajustes, com volume e canais à vista.</span></figcaption></figure>
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-orbita.webp" width="760" height="888" loading="lazy" decoding="async" alt="Prévia do modelo Órbita do Rádio, ligado na frequência 107."></div><figcaption><b>Órbita</b><span>A frequência no meio de um mostrador redondo.</span></figcaption></figure>
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-linha.webp" width="760" height="598" loading="lazy" decoding="async" alt="Prévia do modelo Linha do Rádio, ligado na frequência 107."></div><figcaption><b>Linha</b><span>Só texto e linhas finas, sem caixa.</span></figcaption></figure>
+<figure class="md"><div class="md-img"><img src="img/radio-modelo-bolhas.webp" width="720" height="615" loading="lazy" decoding="async" alt="Prévia do modelo Bolhas do Rádio, ligado na frequência 107."></div><figcaption><b>Bolhas</b><span>Claro, com cada parte em uma bolha.</span></figcaption></figure>
 </div>
 <p class="md-note">Prévias da tela do próprio script, tiradas fora do jogo.</p>
 </div>
@@ -558,17 +572,17 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <h3 class="it-h">Personalize sem sair da cidade</h3>
 <p class="it-p">O Rádio vem com o painel <code class="pn-code">/devity</code>. Você abre dentro da cidade, mexe, vê a prévia na hora e salva para todos os jogadores, sem abrir código.</p>
 <div class="pv">
-<figure class="md"><div class="pv-img pv-cut"><img src="img/radio-painel-devity.webp" width="960" height="1240" loading="lazy" decoding="async" alt="Painel /devity aberto na aba do Rádio, com a escolha do modelo, o nome do rádio e as fontes."></div><figcaption><b>O painel <code class="pn-code">/devity</code></b><span>Aberto dentro da cidade, na aba do Rádio.</span></figcaption></figure>
+<figure class="md"><div class="pv-img pv-cut"><img src="img/radio-painel-devity.webp" width="889" height="1350" loading="lazy" decoding="async" alt="Painel /devity aberto na aba do Rádio, com a escolha do modelo entre aparelhos e digitais."></div><figcaption><b>O painel <code class="pn-code">/devity</code></b><span>Aberto dentro da cidade, na aba do Rádio.</span></figcaption></figure>
 <figure class="md"><div class="pv-img"><img src="img/radio-previa.webp" width="689" height="1120" loading="lazy" decoding="async" alt="Prévia do rádio com o nome Rádio Santa, tela azul e destaque rosa."></div><figcaption><b>A prévia no rádio</b><span>O aparelho mostra a mudança na hora. Aqui, com outro nome e outras cores.</span></figcaption></figure>
 </div>
 <h4 class="it-s">O que dá para mudar no Rádio</h4>
 <dl class="it-dl">
-<div><dt>Modelo do aparelho</dt><dd>Rádio (de mão) ou Viatura (de painel).</dd></div>
+<div><dt>Modelo do aparelho</dt><dd>Portátil, Explorer, Pixel, Glow, Painel, Órbita, Linha ou Bolhas.</dd></div>
 <div><dt>Nome do rádio</dt><dd>Gravado no aparelho e no título dos avisos, com até 16 letras.</dd></div>
 <div><dt>Fonte</dt><dd>Oito fontes.</dd></div>
 <div><dt>Cores</dt><dd>Tela, texto da tela, destaque e “no ar”.</dd></div>
 <div><dt>Tamanho</dt><dd>De 70% a 130%.</dd></div>
-<div><dt>Efeito de fita VHS</dt><dd>Liga ou desliga, no modelo Rádio.</dd></div>
+<div><dt>Efeito de fita VHS</dt><dd>Liga ou desliga, no modelo Portátil.</dd></div>
 <div><dt>Animação ao falar</dt><dd>Liga ou desliga.</dd></div>
 <div><dt>Quem está falando</dt><dd>Mostra ou esconde o aviso na tela.</dd></div>
 <div><dt>Canais na memória</dt><dd>De 1 a 8 por personagem.</dd></div>
@@ -771,7 +785,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-opcoes" aria-labelledby="dt-devity-opcoes" hidden>
 <h3>O que dá para mudar</h3>
-<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Rádio (de mão) ou Viatura (de painel). Cada modelo tem a fonte e as cores dele; fonte ou cor que ficar no padrão acompanha o modelo</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Rádio)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
+<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Aparelhos: Portátil, Explorer, Pixel e Glow. Digitais: Painel, Órbita, Linha e Bolhas. Cada modelo tem as cores dele</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Portátil)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-problemas" aria-labelledby="dt-devity-problemas" hidden>
 <h3>Problemas comuns</h3>
