@@ -156,10 +156,11 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .cart-bar-v b{display:block;font:500 19px/1.2 Figtree,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
 .cart-bar-v small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#a3a3aa}
 .cart-bar-v small:empty{display:none}
-.cart-go{flex:none;display:flex;align-items:center;gap:12px;padding:0 30px 0 46px;border:0;white-space:nowrap;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0a0a0a;cursor:pointer;background:linear-gradient(100deg,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6) 0 50%/300% 100%;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%);animation:iris 9s linear infinite}
+.cart-go{flex:none;display:flex;align-items:center;gap:12px;padding:0 30px 0 46px;border:0;white-space:nowrap;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e6e6ea;cursor:pointer;background:#19191c;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%);transition:background .2s,color .2s}
+.cart-go:hover{background:#232327;color:#fff}
 .cart-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .cart-go:hover svg{transform:translateX(4px)}
-.cart-go:focus-visible{outline:0}.cart-go:focus-visible span{outline:2px solid #0a0a0a;outline-offset:6px}
+.cart-go:focus-visible{outline:0}.cart-go:focus-visible span{outline:2px solid #fff;outline-offset:6px}
 body.has-cart{padding-bottom:74px}
 .cart{position:fixed;inset:0 0 0 auto;width:min(440px,100%);max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-left:1px solid rgba(255,255,255,.14);box-sizing:border-box;background:#101012;color:#f2f2f3;font-family:Figtree,system-ui,sans-serif;overscroll-behavior:contain}
 .cart[open]{display:flex;flex-direction:column;animation:cartin .28s cubic-bezier(.2,.8,.2,1) both}
@@ -203,7 +204,7 @@ body.has-cart{padding-bottom:74px}
 @container (max-width:670px){.cart-bar-v{display:none}}
 @container (max-width:530px){.cart-bar-i{display:none}.cart-bar-t{padding-right:10px}.cart-bar-t b{white-space:normal;font-size:15px}.cart-go{padding:0 18px 0 36px;letter-spacing:.08em}}
 @media (max-width:520px){.cart-h,.cart-f{padding-inline:20px}.cart-l{padding:0 20px}}
-@media (prefers-reduced-motion:reduce){.cart[open],.cart-bar,.cart-bar::before,.cart-go{animation:none}}
+@media (prefers-reduced-motion:reduce){.cart[open],.cart-bar,.cart-bar::before{animation:none}}
 /* abas dos produtos */
 :root{--rail:0px}
 .rail{font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
