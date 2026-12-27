@@ -882,7 +882,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </div>
 </div>
 <div class="docs-body one" role="tabpanel" id="dp-compra" aria-labelledby="ds-compra" hidden>
-<article class="doc"><h3>Compra e versões</h3><details><summary>Qual a diferença entre Escrow e Open Source?</summary><div><p><b>Escrow:</b> código protegido pelo Escrow da Cfx.re. Você instala, configura e usa.</p><p><b>Open Source:</b> código aberto pra editar do seu jeito. Sai por um valor maior.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Ponha no carrinho o que te interessa e escolha a versão. O site gera um ID com os produtos. Aí é só entrar no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord da Devity</a> e colar esse ID no canal <b>id</b>: o ticket abre sozinho com o seu pedido. O site não cobra nada.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas" data-ir="encomendas">Encomendas</a>.</p></div></details></article>
+<article class="doc"><h3>Compra e versões</h3><details><summary>Qual a diferença entre Escrow e Open Source?</summary><div><p><b>Escrow:</b> código protegido pelo Escrow da Cfx.re. Você instala, configura e usa.</p><p><b>Open Source:</b> código aberto pra editar do seu jeito. Sai por um valor maior.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Ponha no carrinho o que te interessa e escolha a versão. O site gera um ID com os produtos. Aí é só entrar no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord da Devity</a> e clicar em Colar ID no canal <b>id</b>: o ticket abre sozinho com o seu pedido. O site não cobra nada.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas" data-ir="encomendas">Encomendas</a>.</p></div></details></article>
 </div>
 </div></div>
 </div>
@@ -936,7 +936,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 <div class="cart-r">Total <span id="cartT"></span></div>
 <div class="cart-id"><small>ID do pedido</small><div class="cart-id-l"><output id="cartId"></output><button type="button" class="cart-copy" id="cartCopy" aria-label="Copiar ID" title="Copiar ID"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M13 7V3H3v10h4"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg></button></div></div>
 <button type="button" class="pearl" id="cartGo">Copiar ID e abrir o Discord</button>
-<p id="cartM" aria-live="polite">No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.</p>
+<p id="cartM" aria-live="polite">No canal <b>id</b> do Discord, clique em Colar ID. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.</p>
 </div>
 </dialog>
 <script>
@@ -1224,7 +1224,7 @@ setHrs(5);
 // carrinho: o ID leva o código de cada produto e a versão (1 = Escrow, 2 = Open Source); o bot do Discord lê esse mesmo código
 (() => {
   const PRODUTOS = { radio: { nome: 'Rádio', img: 'img/radio.webp', cod: 'R', preco: { 1: 120, 2: 210 } }, painel: { nome: 'Painel Ilegal', img: 'img/painel-ilegal.webp', cod: 'P', preco: null } };
-  const VERSOES = { 1: 'Escrow', 2: 'Open Source' }, DISCORD = 'https://discord.gg/dw8XwUX7pq', AVISO = 'No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.';
+  const VERSOES = { 1: 'Escrow', 2: 'Open Source' }, DISCORD = 'https://discord.gg/dw8XwUX7pq', AVISO = 'No canal <b>id</b> do Discord, clique em Colar ID. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.';
   const $ = (id) => document.getElementById(id), box = $('cart'), reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   let cesta = {}, fim = '', novo = '', relogio = 0;
   const sorteia = () => [...crypto.getRandomValues(new Uint8Array(4))].map((n) => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
@@ -1263,7 +1263,7 @@ setHrs(5);
   $('cartCopy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('cartId').value);
-      $('cartM').innerHTML = 'ID copiado. No Discord, cole no canal <b>id</b> que o ticket abre sozinho.';
+      $('cartM').innerHTML = 'ID copiado. No Discord, entre no canal <b>id</b> e clique em Colar ID.';
       $('cartCopy').classList.add('ok'); clearTimeout(okT); okT = setTimeout(() => $('cartCopy').classList.remove('ok'), 2000);
     } catch { getSelection().selectAllChildren($('cartId')); $('cartM').textContent = 'O ID está selecionado: copie com Ctrl+C.'; }
   });
@@ -1271,7 +1271,7 @@ setHrs(5);
     const id = codigo(); // copia e abre no mesmo clique, senão o navegador barra a aba nova
     const copia = navigator.clipboard ? navigator.clipboard.writeText(id) : Promise.reject();
     window.open(DISCORD, '_blank', 'noopener');
-    copia.then(() => { $('cartM').innerHTML = 'ID copiado. No Discord, cole no canal <b>id</b> que o ticket abre sozinho.'; }, () => { getSelection().selectAllChildren($('cartId')); $('cartM').innerHTML = 'Copie o ID acima e cole no canal <b>id</b> do Discord.'; });
+    copia.then(() => { $('cartM').innerHTML = 'ID copiado. No Discord, entre no canal <b>id</b> e clique em Colar ID.'; }, () => { getSelection().selectAllChildren($('cartId')); $('cartM').innerHTML = 'Copie o ID acima. No canal <b>id</b> do Discord, clique em Colar ID.'; });
   });
   if (!fim) fim = sorteia();
   desenhar();
