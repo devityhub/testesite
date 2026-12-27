@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devity | Scripts para FiveM</title>
-<meta name="description" content="Scripts para FiveM feitos à mão, em versão Escrow ou Open Source, e programação sob encomenda.">
+<meta name="description" content="Scripts para FiveM feitos à mão, com código aberto, e programação sob encomenda.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="img/favicon-96.png">
@@ -176,12 +176,7 @@ body.has-cart{padding-bottom:74px}
 .cart-r b{font:500 17px/1.3 Figtree,system-ui,sans-serif}
 .cart-r span{font:400 14px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#d6d6da;white-space:nowrap}
 .cart-v{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:0;border:0}
-.cart-v label{position:relative;cursor:pointer}
-.cart-v input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.cart-v label span{display:flex;align-items:center;min-height:40px;padding:0 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font:400 14px/1 Figtree,system-ui,sans-serif;color:#d0d0d4}
-.cart-v label:hover span{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#fff}
-.cart-v input:checked+span{background:#f2f2f2;box-shadow:none;color:#0a0a0a}
-.cart-v input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.cart-v span{font-size:14px;color:#b0b0b6}
 .cart-d{margin-left:auto;min-height:40px;padding:0;border:0;background:none;color:#a9a9b0;font:400 14px/1 Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cart-d:hover{color:#fff}
 .cart-e{padding:8px 26px;color:#b0b0b6;font-size:15px;line-height:1.6}
@@ -431,7 +426,6 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <li class="rail-g"><a class="rail-a" href="#scripts" data-go="fivem"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>FiveM</a>
 <ul>
 <li><a class="rail-a sub" href="#scripts" data-cat="scripts">Scripts</a></li>
-<li><a class="rail-a sub" href="#scripts" data-cat="abertos">Open Source</a></li>
 <li><a class="rail-a sub" href="#scripts" data-cat="roupas">Roupas</a></li>
 </ul></li>
 <li><a class="rail-a" href="#docs" data-go="docs"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></svg>Documentação</a></li>
@@ -480,7 +474,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 </div>
 </div>
 <div class="hud" style="position:absolute; left:18%; top:80%; width:17%; display:flex; align-items:center; gap:10px; z-index:2; font-family:'JetBrains Mono', monospace">
-<div style="font-size:10px; line-height:1.6; letter-spacing:.14em; color:#e7e7e7">ESCROW<br><span style="color:#a6a6a6; white-space:nowrap">OPEN SOURCE</span></div>
+<div style="font-size:10px; line-height:1.6; letter-spacing:.14em; color:#e7e7e7; white-space:nowrap">OPEN SOURCE<br><span style="color:#a6a6a6">SEM KEY</span></div>
 <div style="padding:1px; background:rgba(255,255,255,.6); clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))"><div style="background:#050505; clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); padding:6px 8px"><svg width="50" height="16" viewBox="0 0 50 16" fill="#e7e7e7" aria-hidden="true" style="display:block; flex:none"><rect x="0" y="0" width="2" height="16"></rect><rect x="3" y="0" width="1" height="16"></rect><rect x="6" y="0" width="1" height="16"></rect><rect x="8" y="0" width="2" height="16"></rect><rect x="12" y="0" width="2" height="16"></rect><rect x="16" y="0" width="2" height="16"></rect><rect x="19" y="0" width="3" height="16"></rect><rect x="23" y="0" width="1" height="16"></rect><rect x="35" y="0" width="1" height="16"></rect><rect x="41" y="0" width="1" height="16"></rect><rect x="43" y="0" width="1" height="16"></rect><rect x="45" y="0" width="2" height="16"></rect></svg></div></div>
 </div>
 <div class="hud" style="position:absolute; right:1%; top:76%; width:23%; z-index:2; font-family:'JetBrains Mono', monospace">
@@ -529,7 +523,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:18px">
 <h2 style="margin:0; font-weight:500; font-size:clamp(32px,4.2vw,56px); line-height:1.06; letter-spacing:-.035em; color:#ffffff">Scripts que já nascem prontos pra sua cidade.</h2>
 </div>
-<p style="flex:1 1 300px; max-width:400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">Cada script sai em duas versões: Escrow protegida ou Open Source pra você mexer à vontade. Monte o pedido no carrinho e mande o ID pra gente no Discord.</p>
+<p style="flex:1 1 300px; max-width:400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">Todo script sai com o código aberto, pra você mexer à vontade. Monte o pedido no carrinho e mande o ID pra gente no Discord.</p>
 </div>
 <div class="pg-wrap">
 <div class="pg">
@@ -539,7 +533,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <img src="img/radio.webp" width="1600" height="878" alt="Arte do Rádio: uma personagem de cabelo azul fala num rádio comunicador. Texto da arte: um rádio de verdade na sua mão, levanta a antena e fala com a cidade." decoding="async">
 </div>
 <div class="scd-body">
-<div class="scd-top"><h3><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3><div class="scd-tags"><span class="scd-first">Primeiro lançamento</span><span>ESCROW</span><span>OPEN SOURCE</span></div></div>
+<div class="scd-top"><h3><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3><div class="scd-tags"><span class="scd-first">Primeiro lançamento</span><span>OPEN SOURCE</span></div></div>
 <p class="scd-desc">Comunicação por frequência entre os jogadores da sua cidade.</p>
 <ul class="scd-list"><li>Frequências de 1 a 999 MHz, com voz pelo pma-voice</li><li>8 modelos: 4 aparelhos e 4 digitais</li><li>Painel <code class="pn-code">/devity</code> para mudar modelo, nome, cores e fonte dentro da cidade</li></ul>
 <div class="scd-act"><button type="button" class="pearl cart-add" data-add="radio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#radio" data-item="radio" aria-label="Detalhes do Rádio">Detalhes</a></div>
@@ -552,7 +546,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <img src="img/painel-ilegal.webp" width="1600" height="878" alt="Arte do Painel Ilegal: a tela de Início do painel de uma facção. Texto da arte: a facção inteira numa tela só, cofre, farm, cargos e territórios." decoding="async">
 </div>
 <div class="scd-body">
-<div class="scd-top"><h3><a class="card-t" href="#painel-ilegal" data-item="painel-ilegal">Painel Ilegal</a></h3><div class="scd-tags"><span>ESCROW</span><span>OPEN SOURCE</span></div></div>
+<div class="scd-top"><h3><a class="card-t" href="#painel-ilegal" data-item="painel-ilegal">Painel Ilegal</a></h3><div class="scd-tags"><span>OPEN SOURCE</span></div></div>
 <p class="scd-desc">Painel para a gestão das organizações ilegais do servidor.</p>
 <ul class="scd-list"><li>Cofre, lavagem e estoque da organização</li><li>O líder troca nome, foto e cor</li><li>Painel <code class="pn-code">/devity</code> para mudar regras e aparência dentro da cidade</li></ul>
 <div class="scd-act"><button type="button" class="pearl cart-add" data-add="painel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#painel-ilegal" data-item="painel-ilegal" aria-label="Detalhes do Painel Ilegal">Detalhes</a></div>
@@ -561,15 +555,11 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 </article>
 </div>
 <div class="vs">
-<div><span class="enc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><div><b>Escrow</b><p>Código protegido pelo Escrow da Cfx.re. Instala, configura e usa.</p></div></div>
-<div><span class="enc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3"></path><path d="M16 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3"></path></svg></span><div><b>Open Source</b><p>Código aberto pra editar do seu jeito. Sai por um valor maior.</p></div></div>
-<div><span class="enc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l8-8M16 7l2.5 2.5M13.5 9.5l2 2"></path></svg></span><div><b>Sem key nem trava de IP</b><p>Nenhuma das versões tem key ou trava de IP própria. Só a assinatura Devity nos créditos.</p></div></div>
+<div><span class="enc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></span><div><b>Painel /devity</b><p>Mude regras, cores e fontes dentro da cidade, sem abrir código.</p></div></div>
+<div><span class="enc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3"></path><path d="M16 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3"></path></svg></span><div><b>Open Source</b><p>O código vem inteiro aberto pra você editar do seu jeito.</p></div></div>
+<div><span class="enc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l8-8M16 7l2.5 2.5M13.5 9.5l2 2"></path></svg></span><div><b>Sem key nem trava de IP</b><p>O script não depende de key nem de trava de IP. A assinatura Devity fica nos créditos.</p></div></div>
 </div>
 </div>
-</div>
-<div class="tabp" id="painel-abertos" hidden>
-<div class="soon"><span class="soon-k">EM BREVE</span><h3>Open Source</h3><p>Ainda não há scripts Open Source publicados aqui. Quando saírem, aparecem nesta aba; os avisos chegam primeiro no Discord.</p>
-<a class="ghost" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; min-height:44px; padding:0 22px; text-decoration:none">Entrar no Discord</a></div>
 </div>
 <div class="tabp" id="painel-roupas" hidden>
 <div class="soon"><span class="soon-k">EM BREVE</span><h3>Roupas</h3><p>Ainda não há roupas publicadas aqui. Quando saírem, aparecem nesta aba; os avisos chegam primeiro no Discord.</p>
@@ -586,7 +576,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div>
 <h2 class="it-name" id="it-radio-h" tabindex="-1">Rádio</h2>
 <p class="it-lead">Rádio comunicador para FiveM, com voz pelo pma-voice. Os jogadores da cidade falam por frequência, como num rádio de verdade.</p>
-<div class="it-tags"><span>ESCROW</span><span>OPEN SOURCE</span></div>
+<div class="it-tags"><span>OPEN SOURCE</span></div>
 <div class="it-act"><button type="button" class="pearl cart-add" data-add="radio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#documentacao" data-doc="radio" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver a documentação</a></div>
 </div>
 <div class="it-art" data-art="radio" aria-hidden="true"><div></div></div>
@@ -611,7 +601,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div><dt>Canais privados</dt><dd>Polícia, Hospital, Mecânica e os que a cidade criar. O número não aparece para ninguém.</dd></div>
 <div><dt>Memória por personagem</dt><dd>Guarda o volume, os canais com nome e a última frequência usada.</dd></div>
 <div><dt>Animações</dt><dd>Ao falar, o personagem leva a mão ao rádio no ombro.</dd></div>
-<div><dt>Duas versões</dt><dd>Escrow protegida ou Open Source, sem key ou trava de IP própria.</dd></div>
+<div><dt>Open Source</dt><dd>Código inteiro aberto, sem key ou trava de IP própria.</dd></div>
 </dl>
 </div>
 <div>
@@ -664,7 +654,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div>
 <h2 class="it-name" id="it-painel-ilegal-h" tabindex="-1">Painel Ilegal</h2>
 <p class="it-lead">Painel para a gestão das organizações ilegais do servidor, na base vRP Creative.</p>
-<div class="it-tags"><span>ESCROW</span><span>OPEN SOURCE</span></div>
+<div class="it-tags"><span>OPEN SOURCE</span></div>
 <div class="it-act"><button type="button" class="pearl cart-add" data-add="painel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#documentacao" data-doc="painel" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver a documentação</a></div>
 </div>
 <div class="it-art" data-art="painel-ilegal" aria-hidden="true"><div></div></div>
@@ -691,7 +681,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div><dt>Lavagem</dt><dd>Taxa e tempo definidos pela cidade.</dd></div>
 <div><dt>Estoque e meta</dt><dd>Peso máximo do estoque e meta semanal da organização.</dd></div>
 <div><dt>Liderança</dt><dd>O líder troca o nome e a tag, a foto e o banner, e a cor da organização.</dd></div>
-<div><dt>Duas versões</dt><dd>Escrow protegida ou Open Source, sem key ou trava de IP própria.</dd></div>
+<div><dt>Open Source</dt><dd>Código inteiro aberto, sem key ou trava de IP própria.</dd></div>
 </dl>
 </div>
 <div>
@@ -764,12 +754,11 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <li>No <code>server.cfg</code>, depois da <code>vrp</code> e do <code>pma-voice</code>, coloque:</li>
 </ol><div class="doc-code"><pre>ensure devity
 ensure radio</pre><button type="button" class="doc-copy">Copiar</button></div><p>Reinicie o servidor. Se deu certo, o console mostra <code>[Devity] Rádio</code> com a versão.</p>
-<p class="doc-note">Se enviar por FTP, mande também o arquivo oculto <code>.fxap</code>, que é a licença. Sem ele, o script não liga.</p>
 <h4>O item não abre o rádio?</h4>
 <p>O item <code>radio</code> já vem na base Creative. Se nada acontecer ao usar, coloque isto na tabela <code>Use</code> do <code>inventory/server-side/itens.lua</code>:</p><div class="doc-code"><pre>["radio"] = function(source,Passport,Amount,Slot,Full,Item,Split)
     TriggerClientEvent("inventory:Close",source)
     TriggerClientEvent("radio:Open",source)
-end,</pre><button type="button" class="doc-copy">Copiar</button></div><h4>O que dá para editar</h4><div class="doc-tw"><table><thead><tr><th scope="col">Arquivo</th><th scope="col">O que tem</th></tr></thead><tbody><tr><td><code>radio/config-server.lua</code></td><td>Grupo do admin, canais privados e torres iniciais, receita da repetidora portátil</td></tr><tr><td><code>radio/shared-side/radio-anims.lua</code></td><td>Animações ao falar</td></tr><tr><td><code>radio/extras/</code></td><td>Imagem e passo a passo do item Repetidora (opcional)</td></tr><tr><td><code>devity/shared/config.lua</code></td><td>Comando, grupo que abre o painel e fontes</td></tr></tbody></table></div><p>Na versão Escrow, esses arquivos ficam abertos e o resto do Lua é protegido. Na Open Source, tudo é aberto.</p>
+end,</pre><button type="button" class="doc-copy">Copiar</button></div><h4>O que dá para editar</h4><div class="doc-tw"><table><thead><tr><th scope="col">Arquivo</th><th scope="col">O que tem</th></tr></thead><tbody><tr><td><code>radio/config-server.lua</code></td><td>Grupo do admin, canais privados e torres iniciais, receita da repetidora portátil</td></tr><tr><td><code>radio/shared-side/radio-anims.lua</code></td><td>Animações ao falar</td></tr><tr><td><code>radio/extras/</code></td><td>Imagem e passo a passo do item Repetidora (opcional)</td></tr><tr><td><code>devity/shared/config.lua</code></td><td>Comando, grupo que abre o painel e fontes</td></tr></tbody></table></div><p>Esses são os arquivos de configuração. O resto do código também vem aberto.</p>
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-uso" aria-labelledby="dt-radio-uso" hidden>
 <h3>Como usar</h3>
@@ -890,7 +879,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </div>
 </div>
 <div class="docs-body one" role="tabpanel" id="dp-compra" aria-labelledby="ds-compra" hidden>
-<article class="doc"><h3>Compra e versões</h3><details><summary>Qual a diferença entre Escrow e Open Source?</summary><div><p><b>Escrow:</b> código protegido pelo Escrow da Cfx.re. Você instala, configura e usa.</p><p><b>Open Source:</b> código aberto pra editar do seu jeito. Sai por um valor maior.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Ponha no carrinho o que te interessa e escolha a versão. O site gera um ID com os produtos. Aí é só entrar no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord da Devity</a> e colar esse ID no canal <b>id</b>: o ticket abre sozinho com o seu pedido. O site não cobra nada.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas" data-ir="encomendas">Encomendas</a>.</p></div></details></article>
+<article class="doc"><h3>Compra</h3><details><summary>O código vem aberto?</summary><div><p>Sim. Todos os scripts são Open Source: o código vem inteiro aberto pra você editar do seu jeito.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Ponha no carrinho o que te interessa. O site gera um ID com os produtos. Aí é só entrar no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord da Devity</a> e colar esse ID no canal <b>id</b>: o ticket abre sozinho com o seu pedido. O site não cobra nada.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas" data-ir="encomendas">Encomendas</a>.</p></div></details></article>
 </div>
 </div></div>
 </div>
@@ -1160,7 +1149,7 @@ setHrs(5);
   const rail = document.getElementById('rail'); if (!rail) return;
   const links = [...rail.querySelectorAll('.rail-a')], ind = rail.querySelector('.rail-ind'), grp = rail.querySelector('[data-go="fivem"]');
   const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secD = document.getElementById('docs'), secE = document.getElementById('encomendas');
-  const panels = { scripts: 'painel-scripts', abertos: 'painel-abertos', roupas: 'painel-roupas' }, wide = matchMedia('(min-width:640px)');
+  const panels = { scripts: 'painel-scripts', roupas: 'painel-roupas' }, wide = matchMedia('(min-width:640px)');
   let cat = 'scripts', cur = null, lock = 0, raf = 0, page = 'home', item = '', homeY = 0;
   const ITEMS = { radio: 'Rádio', 'painel-ilegal': 'Painel Ilegal' };
   const inDocs = () => /^#\/?documentacao/.test(location.hash), inItem = () => { const m = /^#\/?([a-z-]+)$/.exec(location.hash); return m && ITEMS[m[1]] ? m[1] : ''; };
@@ -1229,14 +1218,14 @@ setHrs(5);
     b.textContent = msg; setTimeout(() => { b.textContent = 'Copiar'; }, 1800); });
 })();
 
-// carrinho: o ID leva o código de cada produto e a versão (1 = Escrow, 2 = Open Source); o bot do Discord lê esse mesmo código
+// carrinho: o ID leva o código de cada produto e a versão (hoje só existe a 2, Open Source); o bot do Discord lê esse mesmo código
 (() => {
-  const PRODUTOS = { radio: { nome: 'Rádio', img: 'img/radio.webp', cod: 'R', preco: { 1: 120, 2: 210 } }, painel: { nome: 'Painel Ilegal', img: 'img/painel-ilegal.webp', cod: 'P', preco: null } };
-  const VERSOES = { 1: 'Escrow', 2: 'Open Source' }, DISCORD = 'https://discord.gg/dw8XwUX7pq', AVISO = 'No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.';
+  const PRODUTOS = { radio: { nome: 'Rádio', img: 'img/radio.webp', cod: 'R', preco: 210 }, painel: { nome: 'Painel Ilegal', img: 'img/painel-ilegal.webp', cod: 'P', preco: null } };
+  const DISCORD = 'https://discord.gg/dw8XwUX7pq', AVISO = 'No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.';
   const $ = (id) => document.getElementById(id), box = $('cart'), reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   let cesta = {}, fim = '', novo = '', relogio = 0;
   const sorteia = () => [...crypto.getRandomValues(new Uint8Array(4))].map((n) => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
-  try { const g = JSON.parse(localStorage.getItem('devity-carrinho')); for (const k in g.cesta) if (PRODUTOS[k] && VERSOES[g.cesta[k]]) cesta[k] = g.cesta[k]; if (/^[2-9A-Z]{4}$/.test(g.fim)) fim = g.fim; } catch { /* sem carrinho salvo */ }
+  try { const g = JSON.parse(localStorage.getItem('devity-carrinho')); for (const k in g.cesta) if (PRODUTOS[k]) cesta[k] = 2; if (/^[2-9A-Z]{4}$/.test(g.fim)) fim = g.fim; } catch { /* sem carrinho salvo */ }
   const itens = () => Object.keys(PRODUTOS).filter((k) => cesta[k]);
   const codigo = () => `DVT-${itens().map((k) => PRODUTOS[k].cod + cesta[k]).join('')}-${fim}`;
   const mudou = () => { fim = sorteia(); salvar(); desenhar(); };
@@ -1244,11 +1233,10 @@ setHrs(5);
   function desenhar() {
     const l = itens(); $('cartL').replaceChildren(...l.map((k) => {
       const p = PRODUTOS[k], li = document.createElement('li');
-      li.innerHTML = `<div class="cart-r"><b>${p.nome}</b><span>${p.preco ? reais(p.preco[cesta[k]]) : 'A combinar'}</span></div><fieldset class="cart-v"><legend class="pc-sr">Versão do ${p.nome}</legend>${Object.entries(VERSOES).map(([v, n]) => `<label><input type="radio" name="v-${k}" value="${v}"${cesta[k] === +v ? ' checked' : ''}><span>${n}</span></label>`).join('')}<button type="button" class="cart-d" aria-label="Tirar ${p.nome} do carrinho">Tirar</button></fieldset>`;
-      for (const i of li.querySelectorAll('input')) i.addEventListener('change', () => { cesta[k] = +i.value; mudou(); const n = document.querySelector(`input[name="v-${k}"]:checked`); if (n) n.focus(); });
+      li.innerHTML = `<div class="cart-r"><b>${p.nome}</b><span>${p.preco ? reais(p.preco) : 'A combinar'}</span></div><div class="cart-v"><span>Open Source</span><button type="button" class="cart-d" aria-label="Tirar ${p.nome} do carrinho">Tirar</button></div>`;
       li.querySelector('.cart-d').addEventListener('click', () => { delete cesta[k]; mudou(); $('cartX').focus(); });
       return li; }));
-    const com = l.filter((k) => PRODUTOS[k].preco), sem = l.filter((k) => !PRODUTOS[k].preco), soma = com.reduce((t, k) => t + PRODUTOS[k].preco[cesta[k]], 0);
+    const com = l.filter((k) => PRODUTOS[k].preco), sem = l.filter((k) => !PRODUTOS[k].preco), soma = com.reduce((t, k) => t + PRODUTOS[k].preco, 0);
     $('cartT').textContent = [com.length ? reais(soma) : '', sem.length ? `${com.length ? '+ ' : ''}${sem.map((k) => PRODUTOS[k].nome).join(', ')} a combinar` : ''].filter(Boolean).join(' ');
     if (l.length) $('cartId').value = codigo();
     $('cartM').innerHTML = AVISO;
@@ -1261,10 +1249,10 @@ setHrs(5);
   function faixa() {
     const l = itens(); if (!l.length) return;
     $('cartBarT').textContent = novo && cesta[novo] ? `${PRODUTOS[novo].nome} no carrinho` : l.length === 1 ? '1 item no carrinho' : `${l.length} itens no carrinho`;
-    $('cartBarS').textContent = l.length === 1 ? `Versão ${VERSOES[cesta[l[0]]]}` : l.map((k) => PRODUTOS[k].nome).join(' e ');
+    $('cartBarS').textContent = l.length === 1 && novo ? 'Open Source' : l.map((k) => PRODUTOS[k].nome).join(' e ');
   }
   const abrir = () => { if (!box.open) box.showModal(); };
-  for (const b of document.querySelectorAll('[data-add]')) b.addEventListener('click', () => { const k = b.dataset.add; if (cesta[k]) return abrir(); cesta[k] = 1; novo = k; mudou(); clearTimeout(relogio); relogio = setTimeout(() => { novo = ''; faixa(); }, 4000); });
+  for (const b of document.querySelectorAll('[data-add]')) b.addEventListener('click', () => { const k = b.dataset.add; if (cesta[k]) return abrir(); cesta[k] = 2; novo = k; mudou(); clearTimeout(relogio); relogio = setTimeout(() => { novo = ''; faixa(); }, 4000); });
   $('cartOpen').addEventListener('click', abrir); $('cartX').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box && e.clientX < box.getBoundingClientRect().left) box.close(); });
   let okT;
