@@ -141,8 +141,9 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 /* carrinho: aviso embaixo da página e painel que abre pela direita */
 .cart-add{border:0}
 .cart-add svg{flex:none}
-.cart-bar{position:fixed;left:var(--rail);right:0;bottom:0;z-index:29;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:16px clamp(20px,3vw,40px) calc(16px + env(safe-area-inset-bottom,0px));background:#121214;border-top:1px solid rgba(255,255,255,.16);color:#f2f2f3;font-family:Figtree,system-ui,sans-serif;animation:barin .32s cubic-bezier(.2,.8,.2,1) both}
+.cart-bar{position:fixed;left:var(--rail);right:0;bottom:0;z-index:29;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:16px clamp(20px,3vw,40px) calc(16px + env(safe-area-inset-bottom,0px));background:#121214;color:#f2f2f3;font-family:Figtree,system-ui,sans-serif;animation:barin .32s cubic-bezier(.2,.8,.2,1) both}
 .cart-bar[hidden]{display:none}
+.cart-bar::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(100deg,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6) 0 50%/200% 100%;animation:iris 6s linear infinite}
 @keyframes barin{from{transform:translateY(100%)}to{transform:none}}
 .cart-bar-i{display:flex;gap:8px;flex:none}
 .cart-bar-i img{display:block;width:96px;height:54px;object-fit:cover;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
@@ -185,7 +186,7 @@ body.has-cart{padding-bottom:88px}
 .cart-f p{margin:0;font-size:14px;line-height:1.55;color:#b0b0b6}
 @media (max-width:820px){.cart-bar-v{display:none}}
 @media (max-width:520px){.cart-bar{gap:14px;padding-inline:16px}.cart-bar-i img{width:64px;height:44px}.cart-bar-i img+img{display:none}.cart-bar .pearl{padding:0 16px}.cart-bar-t b{font-size:15.5px}.cart-h,.cart-f{padding-inline:20px}.cart-l{padding:0 20px}}
-@media (prefers-reduced-motion:reduce){.cart[open],.cart-bar{animation:none}}
+@media (prefers-reduced-motion:reduce){.cart[open],.cart-bar,.cart-bar::before{animation:none}}
 /* abas dos produtos */
 :root{--rail:0px}
 .rail{font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
