@@ -141,16 +141,17 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 /* carrinho: aviso embaixo da página e painel que abre pela direita */
 .cart-add{border:0}
 .cart-add svg{flex:none}
-.cart-bar{position:fixed;left:var(--rail);right:0;bottom:0;z-index:29;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:16px clamp(20px,3vw,40px) calc(16px + env(safe-area-inset-bottom,0px));background:#121214;color:#f2f2f3;font-family:Figtree,system-ui,sans-serif;animation:barin .32s cubic-bezier(.2,.8,.2,1) both}
+.cart-bar{position:fixed;left:var(--rail);right:0;bottom:0;z-index:29;box-sizing:border-box;container-type:inline-size;display:flex;align-items:center;gap:22px;padding:16px clamp(20px,3vw,40px) calc(16px + env(safe-area-inset-bottom,0px));background:#121214;color:#f2f2f3;font-family:Figtree,system-ui,sans-serif;animation:barin .32s cubic-bezier(.2,.8,.2,1) both}
 .cart-bar[hidden]{display:none}
 .cart-bar::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(100deg,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6,#e2d4ff,#cde6ff,#cff5e6,#fff2c7,#ffd3e6) 0 50%/200% 100%;animation:iris 6s linear infinite}
 @keyframes barin{from{transform:translateY(100%)}to{transform:none}}
 .cart-bar-i{display:flex;gap:8px;flex:none}
 .cart-bar-i img{display:block;width:96px;height:54px;object-fit:cover;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
 .cart-bar-t{flex:1;min-width:0}
+.cart-bar-t b,.cart-bar-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cart-bar-t b{display:block;font:500 17px/1.3 Figtree,system-ui,sans-serif;color:#fff}
 .cart-bar-t span{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:#b0b0b6}
-.cart-bar-v{flex:none;font:400 16px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#fff;text-align:right}
+.cart-bar-v{flex:none;font:400 16px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#fff;text-align:right;white-space:nowrap}
 .cart-bar .pearl{border:0;flex:none;white-space:nowrap}
 body.has-cart{padding-bottom:88px}
 .cart{position:fixed;inset:0 0 0 auto;width:min(440px,100%);max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-left:1px solid rgba(255,255,255,.14);box-sizing:border-box;background:#101012;color:#f2f2f3;font-family:Figtree,system-ui,sans-serif;overscroll-behavior:contain}
@@ -179,13 +180,22 @@ body.has-cart{padding-bottom:88px}
 .cart-f{display:flex;flex-direction:column;gap:16px;padding:20px 26px 26px;border-top:1px solid rgba(255,255,255,.14)}
 .cart-f .cart-r{color:#b0b0b6;font-size:15px}.cart-f .cart-r span{font-size:17px;color:#fff;white-space:normal;text-align:right}
 .cart-id{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cart-id-l{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cart-copy{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-10px -12px -10px 0;padding:0;border:0;background:none;color:#a9a9b0;cursor:pointer;transition:color .15s}
+.cart-copy:hover,.cart-copy.ok{color:#fff}
+.cart-copy:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.cart-copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cart-copy svg+svg,.cart-copy.ok svg{display:none}.cart-copy.ok svg+svg{display:block}
 .cart-id small{font-size:13px;color:#a9a9b0}
 .cart-id output{font:500 18px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:#fff;overflow-wrap:anywhere;user-select:all}
 .cart-f .pearl{border:0;width:100%;box-sizing:border-box}
 .cart-f p b{color:#fff;font-weight:500}
 .cart-f p{margin:0;font-size:14px;line-height:1.55;color:#b0b0b6}
-@media (max-width:820px){.cart-bar-v{display:none}}
-@media (max-width:520px){.cart-bar{gap:14px;padding-inline:16px}.cart-bar-i img{width:64px;height:44px}.cart-bar-i img+img{display:none}.cart-bar .pearl{padding:0 16px}.cart-bar-t b{font-size:15.5px}.cart-h,.cart-f{padding-inline:20px}.cart-l{padding:0 20px}}
+/* pela largura da própria faixa: o menu lateral come parte da janela */
+@container (max-width:830px){.cart-bar-i img+img{display:none}}
+@container (max-width:730px){.cart-bar-i img{width:72px;height:44px}.cart-bar-v{display:none}}
+@container (max-width:450px){.cart-bar-i{display:none}.cart-bar-t b{white-space:normal}}
+@media (max-width:520px){.cart-bar{gap:14px;padding-inline:16px}.cart-bar .pearl{padding:0 16px}.cart-bar-t b{font-size:15.5px}.cart-h,.cart-f{padding-inline:20px}.cart-l{padding:0 20px}}
 @media (prefers-reduced-motion:reduce){.cart[open],.cart-bar,.cart-bar::before{animation:none}}
 /* abas dos produtos */
 :root{--rail:0px}
@@ -422,7 +432,6 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <span class="rail-ind" aria-hidden="true"></span>
 <div class="rail-foot">
 <a class="rail-x" href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Discord</a>
-<a class="rail-x" href="https://rtx.tebex.io" target="_blank" rel="noopener"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1"/></svg>Loja na Tebex</a>
 </div>
 </nav>
 
@@ -925,7 +934,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 <ul class="cart-l" id="cartL"></ul>
 <div class="cart-f" id="cartF">
 <div class="cart-r">Total <span id="cartT"></span></div>
-<div class="cart-id"><small>ID do pedido</small><output id="cartId"></output></div>
+<div class="cart-id"><small>ID do pedido</small><div class="cart-id-l"><output id="cartId"></output><button type="button" class="cart-copy" id="cartCopy" aria-label="Copiar ID" title="Copiar ID"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M13 7V3H3v10h4"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg></button></div></div>
 <button type="button" class="pearl" id="cartGo">Copiar ID e abrir o Discord</button>
 <p id="cartM" aria-live="polite">No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.</p>
 </div>
@@ -1237,19 +1246,27 @@ setHrs(5);
     $('cartM').innerHTML = AVISO;
     $('cartE').hidden = !!l.length; $('cartL').hidden = $('cartF').hidden = !l.length; $('cartF').style.display = l.length ? '' : 'none';
     $('cartBar').hidden = !l.length; document.body.classList.toggle('has-cart', !!l.length); faixa();
-    $('cartBarI').replaceChildren(...l.map((k) => Object.assign(new Image(), { src: PRODUTOS[k].img, alt: '' }))); $('cartBarV').textContent = $('cartT').textContent;
+    $('cartBarI').replaceChildren(...l.map((k) => Object.assign(new Image(), { src: PRODUTOS[k].img, alt: '' }))); $('cartBarV').textContent = [com.length ? reais(soma) : '', sem.length ? (com.length ? '+ a combinar' : 'A combinar') : ''].filter(Boolean).join(' ');
     for (const b of document.querySelectorAll('[data-add]')) b.querySelector('span').textContent = cesta[b.dataset.add] ? 'Ver no carrinho' : 'Pôr no carrinho';
   }
   // faixa de baixo: conta o que acabou de entrar e, depois, o resumo
   function faixa() {
     const l = itens(); if (!l.length) return;
     $('cartBarT').textContent = novo && cesta[novo] ? `${PRODUTOS[novo].nome} no carrinho` : l.length === 1 ? '1 item no carrinho' : `${l.length} itens no carrinho`;
-    $('cartBarS').textContent = l.map((k) => `${PRODUTOS[k].nome}, ${VERSOES[cesta[k]]}`).join(' + ');
+    $('cartBarS').textContent = l.length === 1 ? `Versão ${VERSOES[cesta[l[0]]]}` : l.map((k) => PRODUTOS[k].nome).join(' e ');
   }
   const abrir = () => { if (!box.open) box.showModal(); };
   for (const b of document.querySelectorAll('[data-add]')) b.addEventListener('click', () => { const k = b.dataset.add; if (cesta[k]) return abrir(); cesta[k] = 1; novo = k; mudou(); clearTimeout(relogio); relogio = setTimeout(() => { novo = ''; faixa(); }, 4000); });
   $('cartOpen').addEventListener('click', abrir); $('cartX').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box && e.clientX < box.getBoundingClientRect().left) box.close(); });
+  let okT;
+  $('cartCopy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('cartId').value);
+      $('cartM').innerHTML = 'ID copiado. No Discord, cole no canal <b>id</b> que o ticket abre sozinho.';
+      $('cartCopy').classList.add('ok'); clearTimeout(okT); okT = setTimeout(() => $('cartCopy').classList.remove('ok'), 2000);
+    } catch { getSelection().selectAllChildren($('cartId')); $('cartM').textContent = 'O ID está selecionado: copie com Ctrl+C.'; }
+  });
   $('cartGo').addEventListener('click', () => {
     const id = codigo(); // copia e abre no mesmo clique, senão o navegador barra a aba nova
     const copia = navigator.clipboard ? navigator.clipboard.writeText(id) : Promise.reject();
