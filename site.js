@@ -286,7 +286,7 @@ setHrs(5);
 
 // pontos: o cliente entra com o Discord e o site soma os cargos "Pontos" que o bot dá a ele (bot: pontos.js)
 (() => {
-  const LIGADO = false; // true só depois de cadastrar https://devity.com.br/ em Redirects e ligar Public Client no painel do Discord
+  const LIGADO = true; // false esconde o login de pontos do site
   const APP = '1586555913337053248', SERVIDOR = '1533291142588793026', CARGOS = { '1586901406961369270': 10, '1586901407993168023': 20, '1586901408928497867': 40, '1586901410199376025': 80, '1586901410895765758': 160, '1586901412640456854': 320 }, API = 'https://discord.com/api/v10', VOLTA = location.origin + '/', CHAVE = 'devity-discord';
   const $ = (id) => document.getElementById(id), box = $('pt');
   const ler = (a, k) => { try { return JSON.parse(a.getItem(k)); } catch { return null; } };
