@@ -174,7 +174,15 @@ button.rail-a{width:100%;border:0;background:none;font:inherit;letter-spacing:in
 .pt-top:hover{color:#fff}.pt-top[hidden],.pt-top [hidden]{display:none}
 .pt-top img{width:24px;height:24px;border-radius:50%;background:#222}
 @media (max-width:880px){header nav{grid-template-columns:auto 1fr!important}}
-@media (max-width:639px){.hright{gap:14px}.pt-top{gap:7px;letter-spacing:.06em}}
+@media (max-width:639px){
+header nav{align-items:center!important;row-gap:4px!important}.hright{display:contents}.hl{display:none}
+.hclock{grid-column:1;grid-row:2;text-align:left!important}
+.hright .pt-top{grid-column:2;grid-row:1/3;justify-self:end}
+.pt-top{position:relative;isolation:isolate;gap:8px;margin:0;padding:0 16px;color:#fff;font-size:12.5px;letter-spacing:.06em;background:rgba(255,255,255,.7);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.pt-top::before{content:'';position:absolute;inset:1px;z-index:-1;background:#121214;clip-path:inherit}
+.pt-top .pt-i{width:17px;height:17px}
+.docs-top .docs-back{letter-spacing:.06em;line-height:1.4}
+}
 .pt-b{flex:1;overflow-y:auto;padding:8px 26px 30px;display:flex;flex-direction:column;gap:22px}
 .pt-b p{margin:0;font-size:15.5px;line-height:1.6;color:#b7b7bd}
 .pt-u{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;color:#fff}
@@ -471,7 +479,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="navc" style="display:flex; flex-direction:column; align-items:center; gap:8px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
 </div>
-<div class="hright" data-pt="home"><div style="text-align:right; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em; line-height:1.8; color:#b7b7b7">HORA LOCAL<br><span style="color:#ffffff">SÃO PAULO · <span id="clock">--:--</span></span></div><button type="button" class="pt-top" id="ptOpen" hidden><svg class="pt-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z"/></svg><img id="ptMini" alt="" width="24" height="24" hidden><span id="ptMenu">Pontos</span></button></div>
+<div class="hright" data-pt="home"><div style="text-align:right; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em; line-height:1.8; color:#b7b7b7" class="hclock"><span class="hl">HORA LOCAL<br></span><span style="color:#ffffff">SÃO PAULO · <span id="clock">--:--</span></span></div><button type="button" class="pt-top" id="ptOpen" hidden><svg class="pt-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z"/></svg><img id="ptMini" alt="" width="24" height="24" hidden><span id="ptMenu">Pontos</span></button></div>
 </nav>
 </header>
 
