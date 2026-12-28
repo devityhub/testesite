@@ -162,6 +162,18 @@ header,.hud{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.hud{animation-del
 .cart-go:hover svg{transform:translateX(4px)}
 .cart-go:focus-visible{outline:0}.cart-go:focus-visible span{outline:2px solid #fff;outline-offset:6px}
 body.has-cart{padding-bottom:74px}
+/* pontos: painel do cliente que entra com o Discord */
+button.rail-a{width:100%;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+.pt-b{flex:1;overflow-y:auto;padding:8px 26px 30px;display:flex;flex-direction:column;gap:22px}
+.pt-b p{margin:0;font-size:15.5px;line-height:1.6;color:#b7b7bd}
+.pt-u{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;color:#fff}
+.pt-u[hidden],.pt-n[hidden]{display:none}
+.pt-u img{width:40px;height:40px;border-radius:50%;background:#222}
+.pt-n{font:500 84px/1 Figtree,system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#fff}
+.pt-n small{margin-left:12px;font-size:20px;letter-spacing:-.01em;color:#b7b7bd}
+.pt-b .pearl{align-self:flex-start}
+.pt-out{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:#a3a3aa;font:400 14.5px/1 Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pt-out:hover{color:#fff}.pt-out[hidden],.pt-b .pearl[hidden]{display:none}
 .cart{position:fixed;inset:0 0 0 auto;width:min(440px,100%);max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-left:1px solid rgba(255,255,255,.14);box-sizing:border-box;background:#101012;color:#f2f2f3;font-family:Figtree,system-ui,sans-serif;overscroll-behavior:contain}
 .cart[open]{display:flex;flex-direction:column;animation:cartin .28s cubic-bezier(.2,.8,.2,1) both}
 .cart::backdrop{background:rgba(5,5,6,.62)}
@@ -430,6 +442,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 </ul></li>
 <li><a class="rail-a" href="#docs" data-go="docs"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></svg>Documentação</a></li>
 <li><a class="rail-a" href="#encomendas" data-go="encomendas"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Encomendas</a></li>
+<li id="ptLi" hidden><button type="button" class="rail-a" id="ptOpen"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z"/></svg><span id="ptMenu">Pontos</span></button></li>
 </ul>
 <span class="rail-ind" aria-hidden="true"></span>
 <div class="rail-foot">
@@ -925,6 +938,8 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 
 </div>
 <div class="cart-bar" id="cartBar" role="region" aria-label="Carrinho" hidden><div class="cart-bar-i" id="cartBarI" aria-hidden="true"></div><div class="cart-bar-t" aria-live="polite"><b id="cartBarT"></b><span id="cartBarS"></span></div><div class="cart-bar-v"><b id="cartBarV"></b><small id="cartBarN"></small></div><button type="button" class="cart-go" id="cartOpen"><span>Ver carrinho</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></button></div>
+<dialog class="cart" id="pt" aria-labelledby="ptH"><div class="cart-h"><h2 id="ptH">Seus pontos</h2><button type="button" class="cart-x" id="ptX" aria-label="Fechar pontos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="pt-b"><div class="pt-u" id="ptU" hidden><img id="ptA" alt="" width="40" height="40"><span id="ptNome"></span></div><div class="pt-n" id="ptN" hidden></div><p id="ptT" aria-live="polite"></p><button type="button" class="pearl" id="ptGo"></button><button type="button" class="pt-out" id="ptOut" hidden>Sair</button></div></dialog>
 <dialog class="cart" id="cart" aria-labelledby="cartH">
 <div class="cart-h"><h2 id="cartH">Seu carrinho</h2><button type="button" class="cart-x" id="cartX" aria-label="Fechar carrinho"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <p class="cart-e" id="cartE" style="margin:0; flex:1">O carrinho está vazio.</p>
@@ -1218,6 +1233,77 @@ setHrs(5);
     b.textContent = msg; setTimeout(() => { b.textContent = 'Copiar'; }, 1800); });
 })();
 
+// pontos: o cliente entra com o Discord e o site soma os cargos "Pontos" que o bot dá a ele (bot: pontos.js)
+(() => {
+  const APP = '1586555913337053248', SERVIDOR = '1533291142588793026', CARGOS = { '1586901406961369270': 10, '1586901407993168023': 20, '1586901408928497867': 40, '1586901410199376025': 80, '1586901410895765758': 160, '1586901412640456854': 320 }, API = 'https://discord.com/api/v10', VOLTA = location.origin + '/', CHAVE = 'devity-discord';
+  const $ = (id) => document.getElementById(id), box = $('pt');
+  const ler = (a, k) => { try { return JSON.parse(a.getItem(k)); } catch { return null; } };
+  const guardar = (a, k, v) => { try { v ? a.setItem(k, JSON.stringify(v)) : a.removeItem(k); } catch { /* navegador sem armazenamento */ } };
+  const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const sorteia = () => b64(crypto.getRandomValues(new Uint8Array(32)));
+  const COMO = 'Deixe um feedback no Discord sobre o que você comprou e ganhe 10 pontos. Eles viram desconto na próxima compra.';
+  let conta = ler(localStorage, CHAVE);
+  if (conta && !(conta.fim > Date.now())) { conta = null; guardar(localStorage, CHAVE); }
+
+  function tela(e) { // e: fora, lendo, dentro, semServidor, erro
+    const n = conta?.pontos ?? 0, tem = e === 'dentro';
+    $('ptU').hidden = !conta?.nome; if (conta?.nome) { $('ptNome').textContent = conta.nome; $('ptA').src = conta.foto; }
+    $('ptN').hidden = !tem; $('ptN').innerHTML = `${n}<small>pontos</small>`;
+    $('ptT').textContent = { fora: `Entre com o Discord para ver os seus pontos. ${COMO}`, lendo: 'Lendo os seus pontos...', dentro: n ? 'Para usar, abra um ticket no Discord e peça o desconto. Cada novo feedback de compra vale mais 10.' : COMO, semServidor: 'Você ainda não está no Discord da Devity. Entre no servidor para comprar e juntar pontos.', erro: 'Não consegui ler os seus pontos agora. Tente de novo em alguns segundos.' }[e];
+    $('ptGo').hidden = e === 'lendo'; $('ptGo').textContent = { fora: 'Entrar com o Discord', dentro: 'Abrir o Discord', semServidor: 'Entrar no servidor', erro: 'Tentar de novo' }[e] || ''; $('ptGo').dataset.e = e;
+    $('ptOut').hidden = !conta; $('ptMenu').textContent = tem ? `${n} pontos` : 'Pontos';
+  }
+  const sair = () => { conta = null; guardar(localStorage, CHAVE); tela('fora'); };
+  async function pedir(rota) {
+    const r = await fetch(API + rota, { headers: { Authorization: `Bearer ${conta.token}` } });
+    if (r.status === 401) { sair(); return null; }
+    if (r.status === 404) return { fora: true };
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  async function carregar() {
+    tela(conta.pontos === undefined ? 'lendo' : 'dentro');
+    try {
+      const m = await pedir(`/users/@me/guilds/${SERVIDOR}/member`);
+      if (!m) return;
+      const u = m.fora ? await pedir('/users/@me') : m.user;
+      if (!u) return;
+      conta.nome = m.nick || u.global_name || u.username;
+      conta.foto = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=80` : 'https://cdn.discordapp.com/embed/avatars/0.png';
+      if (m.fora) delete conta.pontos; else conta.pontos = m.roles.reduce((t, c) => t + (CARGOS[c] || 0), 0);
+      guardar(localStorage, CHAVE, conta); tela(m.fora ? 'semServidor' : 'dentro');
+    } catch { tela('erro'); }
+  }
+  async function entrar() { // login do Discord com PKCE: o site não guarda senha nem segredo
+    const prova = sorteia(), estado = sorteia(), desafio = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(prova)));
+    guardar(sessionStorage, CHAVE, { prova, estado, hash: location.hash });
+    location.href = 'https://discord.com/oauth2/authorize?' + new URLSearchParams({ client_id: APP, response_type: 'code', redirect_uri: VOLTA, scope: 'identify guilds.members.read', state: estado, code_challenge: desafio, code_challenge_method: 'S256', prompt: 'none' });
+  }
+  async function voltou(q) {
+    const ida = ler(sessionStorage, CHAVE); guardar(sessionStorage, CHAVE);
+    if (!ida || ida.estado !== q.get('state')) return false; // resposta que não saiu desta aba
+    history.replaceState(null, '', '/' + (ida.hash || ''));
+    if (!q.get('code')) { tela('fora'); return true; }
+    tela('lendo'); box.showModal();
+    try {
+      const r = await fetch(API + '/oauth2/token', { method: 'POST', body: new URLSearchParams({ client_id: APP, grant_type: 'authorization_code', code: q.get('code'), redirect_uri: VOLTA, code_verifier: ida.prova }) });
+      if (!r.ok) throw new Error(r.status);
+      const t = await r.json(); conta = { token: t.access_token, fim: Date.now() + (t.expires_in - 60) * 1000 };
+      guardar(localStorage, CHAVE, conta); await carregar();
+    } catch { conta = null; tela('erro'); }
+    return true;
+  }
+  $('ptLi').hidden = !SERVIDOR;
+  $('ptOpen').addEventListener('click', () => { box.showModal(); if (conta) carregar(); });
+  $('ptX').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  $('ptOut').addEventListener('click', sair);
+  $('ptGo').addEventListener('click', () => { const e = $('ptGo').dataset.e; if (e === 'fora') entrar(); else if (e === 'erro') conta ? carregar() : entrar(); else open('https://discord.gg/dw8XwUX7pq', '_blank', 'noopener'); });
+  tela('fora');
+  const q = new URLSearchParams(location.search);
+  if (SERVIDOR && q.get('state') && (q.get('code') || q.get('error'))) voltou(q).then((ok) => { if (!ok) { history.replaceState(null, '', '/' + location.hash); if (conta) carregar(); } });
+  else if (SERVIDOR && conta) carregar();
+})();
 // carrinho: o ID leva o código de cada produto e a versão (hoje só existe a 2, Open Source); o bot do Discord lê esse mesmo código
 (() => {
   const PRODUTOS = { radio: { nome: 'Rádio', img: 'img/radio.webp', cod: 'R', preco: 210 }, painel: { nome: 'Painel Ilegal', img: 'img/painel-ilegal.webp', cod: 'P', preco: null } };
