@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.discordapp.com; font-src 'self'; connect-src 'self' https://discord.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devity | Scripts para FiveM</title>
 <meta name="description" content="Scripts para FiveM feitos à mão, com código aberto, e programação sob encomenda.">
@@ -10,10 +12,12 @@
 <link rel="icon" type="image/png" sizes="96x96" href="img/favicon-96.png">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Figtree;src:url(/fontes/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/fontes/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/fontes/jetbrains-mono.woff2) format('woff2');font-weight:100 800;font-display:swap}
 body{margin:0;background:#0a0a0a;font-family:Figtree,system-ui,sans-serif} html{scroll-behavior:smooth}
 a{color:#e7e7e7} a:hover{color:#ffffff}
 .pearl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:0;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;text-decoration:none;cursor:pointer;background:#f2f2f2;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:background-color .16s,transform .12s}
@@ -258,6 +262,9 @@ button.rail-a{width:100%;border:0;background:none;font:inherit;letter-spacing:in
 @media (prefers-reduced-motion:reduce){.rail-ind{transition:none}.rail-ind::before{animation:none}}
 body:not([data-page="docs"]) #docs{display:none}
 body[data-page="docs"] #topo>:not(.rail):not(#docs){display:none!important}
+body:not([data-page="legal"]) #legal{display:none}
+body[data-page="legal"] #topo>:not(.rail):not(#legal){display:none!important}
+.foot-l{display:flex;flex-wrap:wrap;gap:4px 22px}.foot-l a{color:#a6a6a6;text-decoration:none}.foot-l a:hover{color:#fff}
 .docs{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
 .docs-back{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:40px;font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a9a9b0;text-decoration:none}
 .docs-back:hover{color:#fff}
@@ -761,7 +768,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <h3>Instalação</h3>
 <p>Você precisa da <code>vrp</code> (base Creative), do <code>pma-voice</code> e do servidor no artefato <b>5181</b> ou mais novo. Não tem SQL para rodar.</p>
 <ol>
-<li>Baixe o rádio e o painel em <a href="https://portal.cfx.re/assets/granted-assets" target="_blank" rel="noopener">portal.cfx.re</a>, na aba <b>Granted Assets</b>, com a conta da Cfx usada na compra.</li>
+<li>Descompacte os arquivos que você recebeu na entrega.</li>
 <li>Se a sua base já tem um script chamado <code>radio</code>, tire ele da pasta <code>resources</code>.</li>
 <li>Coloque as pastas <code>radio</code> e <code>devity</code> em <code>resources/[scripts]/</code>, sem mudar os nomes.</li>
 <li>No <code>server.cfg</code>, depois da <code>vrp</code> e do <code>pma-voice</code>, coloque:</li>
@@ -831,7 +838,7 @@ exports["radio"]:Exist("300")</pre><button type="button" class="doc-copy">Copiar
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-problemas" aria-labelledby="dt-radio-problemas" hidden>
 <h3>Problemas comuns</h3>
-<h4>No console do servidor</h4><details><summary>Aparece “You lack the required entitlement”</summary><div><p><b>Causa:</b> a chave do servidor é de outra conta da Cfx.</p><p><b>Solução:</b> use no <code>server.cfg</code> uma <code>sv_licenseKey</code> criada na mesma conta da compra e reinicie o servidor inteiro.</p></div></details><details><summary>Diz que a pasta precisa se chamar <code>radio</code></summary><div><p><b>Causa:</b> a pasta foi renomeada.</p><p><b>Solução:</b> volte o nome para <code>radio</code> e reinicie. Com outro nome, o item e o painel não encontram o script.</p></div></details><h4>Na tela do rádio</h4><details><summary>Aparece “SEM PERMISSÃO”</summary><div><p><b>Causa:</b> a frequência é reservada e você não está no serviço dela.</p><p><b>Solução:</b> entre em serviço ou use outra frequência.</p></div></details><details><summary>Aparece “SEM ACESSO”</summary><div><p><b>Causa:</b> você não é do grupo daquele canal privado ou não está em serviço.</p><p><b>Solução:</b> entre em serviço. Se continuar, confira os grupos do canal no <code>/devity</code>.</p></div></details><details><summary>Aparece “SEM SINAL”</summary><div><p><b>Causa:</b> a voz (pma-voice) não está conectada.</p><p><b>Solução:</b> espere a voz conectar ou dê <code>restart pma-voice</code>.</p></div></details><details><summary>Aparece “FREQ INVÁLIDA”</summary><div><p><b>Causa:</b> número fora de 1 a 999.</p><p><b>Solução:</b> digite uma frequência válida.</p></div></details><details><summary>Aparece “MEMÓRIA CHEIA”</summary><div><p><b>Causa:</b> você chegou no limite de canais salvos.</p><p><b>Solução:</b> apague um canal, ou aumente o limite no <code>/devity</code>, em “Canais na memória” (até 8).</p></div></details><h4>No jogo</h4><details><summary>O <code>/radiof</code> não abre</summary><div><p><b>Causa:</b> você está sem o item Rádio no inventário.</p><p><b>Solução:</b> pegue o item e tente de novo.</p></div></details><details><summary>Alguns jogadores não se ouvem</summary><div><p><b>Causa:</b> as repetidoras estão ligadas e alguém está fora de alcance.</p><p><b>Solução:</b> crie mais torres, aumente o raio ou desligue “Usar repetidoras” no <code>/devity</code>.</p></div></details><details><summary>A animação não aparece ao falar</summary><div><p><b>Causa:</b> a opção está desligada no painel, ou você está em um veículo.</p><p><b>Solução:</b> ligue “Animação ao falar” no <code>/devity</code>. Dentro de veículo ela não toca de propósito.</p></div></details>
+<h4>No console do servidor</h4><details><summary>Diz que a pasta precisa se chamar <code>radio</code></summary><div><p><b>Causa:</b> a pasta foi renomeada.</p><p><b>Solução:</b> volte o nome para <code>radio</code> e reinicie. Com outro nome, o item e o painel não encontram o script.</p></div></details><h4>Na tela do rádio</h4><details><summary>Aparece “SEM PERMISSÃO”</summary><div><p><b>Causa:</b> a frequência é reservada e você não está no serviço dela.</p><p><b>Solução:</b> entre em serviço ou use outra frequência.</p></div></details><details><summary>Aparece “SEM ACESSO”</summary><div><p><b>Causa:</b> você não é do grupo daquele canal privado ou não está em serviço.</p><p><b>Solução:</b> entre em serviço. Se continuar, confira os grupos do canal no <code>/devity</code>.</p></div></details><details><summary>Aparece “SEM SINAL”</summary><div><p><b>Causa:</b> a voz (pma-voice) não está conectada.</p><p><b>Solução:</b> espere a voz conectar ou dê <code>restart pma-voice</code>.</p></div></details><details><summary>Aparece “FREQ INVÁLIDA”</summary><div><p><b>Causa:</b> número fora de 1 a 999.</p><p><b>Solução:</b> digite uma frequência válida.</p></div></details><details><summary>Aparece “MEMÓRIA CHEIA”</summary><div><p><b>Causa:</b> você chegou no limite de canais salvos.</p><p><b>Solução:</b> apague um canal, ou aumente o limite no <code>/devity</code>, em “Canais na memória” (até 8).</p></div></details><h4>No jogo</h4><details><summary>O <code>/radiof</code> não abre</summary><div><p><b>Causa:</b> você está sem o item Rádio no inventário.</p><p><b>Solução:</b> pegue o item e tente de novo.</p></div></details><details><summary>Alguns jogadores não se ouvem</summary><div><p><b>Causa:</b> as repetidoras estão ligadas e alguém está fora de alcance.</p><p><b>Solução:</b> crie mais torres, aumente o raio ou desligue “Usar repetidoras” no <code>/devity</code>.</p></div></details><details><summary>A animação não aparece ao falar</summary><div><p><b>Causa:</b> a opção está desligada no painel, ou você está em um veículo.</p><p><b>Solução:</b> ligue “Animação ao falar” no <code>/devity</code>. Dentro de veículo ela não toca de propósito.</p></div></details>
 </article>
 </div>
 </div>
@@ -892,8 +899,88 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </div>
 </div>
 <div class="docs-body one" role="tabpanel" id="dp-compra" aria-labelledby="ds-compra" hidden>
-<article class="doc"><h3>Compra</h3><details><summary>O código vem aberto?</summary><div><p>Sim. Todos os scripts são Open Source: o código vem inteiro aberto pra você editar do seu jeito.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Ponha no carrinho o que te interessa. O site gera um ID com os produtos. Aí é só entrar no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord da Devity</a> e colar esse ID no canal <b>id</b>: o ticket abre sozinho com o seu pedido. O site não cobra nada.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas" data-ir="encomendas">Encomendas</a>.</p></div></details></article>
+<article class="doc"><h3>Compra</h3><details><summary>O código vem aberto?</summary><div><p>Sim. Todos os scripts são Open Source: o código vem inteiro aberto pra você editar do seu jeito.</p></div></details><details><summary>Onde eu compro?</summary><div><p>Ponha no carrinho o que te interessa. O site gera um ID com os produtos. Aí é só entrar no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord da Devity</a> e colar esse ID no canal <b>id</b>: o ticket abre sozinho com o seu pedido. O site não cobra nada.</p></div></details><details><summary>Posso desistir da compra?</summary><div><p>Sim, em até 7 dias depois de receber, com todo o dinheiro de volta. Veja como em <a href="#reembolso" data-legal="reembolso">Reembolso</a>.</p></div></details><details><summary>Tem key ou trava de IP?</summary><div><p>Não. Os scripts saem sem key e sem trava de IP própria, com a assinatura Devity nos créditos.</p></div></details><details><summary>Preciso de um script que não está aqui</summary><div><p>Dá para encomendar: programação sob medida a R$ 20 por hora, com até 25 horas por pedido. Veja em <a href="#encomendas" data-ir="encomendas">Encomendas</a>.</p></div></details></article>
 </div>
+</div></div>
+</div>
+</section>
+
+<section id="legal" style="min-height:100vh; box-sizing:border-box; padding:34px clamp(20px,3vw,40px) 90px; background:rgba(10,10,10,.86)">
+<div class="docs">
+<a class="docs-back" href="#topo" data-ir="inicio"><span aria-hidden="true">←</span> Voltar para o início</a>
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px 28px">
+<h1 id="legal-h" tabindex="-1" style="margin:0; font-size:clamp(32px,4.2vw,56px); line-height:1.06!important; letter-spacing:-.035em!important; color:#ffffff; outline:none">Termos e privacidade</h1>
+<p style="flex:0 1 400px; margin:0; font-size:15px; line-height:1.65; color:#b7b7b7">As regras da compra, como pedir reembolso e o que acontece com os seus dados.</p>
+</div>
+<div class="docs-frame"><div class="docs-in">
+<div class="docs-bar" role="tablist" aria-label="Escolha o assunto">
+<button type="button" class="docs-s" role="tab" id="ls-termos" aria-controls="lp-termos" aria-selected="true">Termos</button>
+<button type="button" class="docs-s" role="tab" id="ls-reembolso" aria-controls="lp-reembolso" aria-selected="false" tabindex="-1">Reembolso</button>
+<button type="button" class="docs-s" role="tab" id="ls-privacidade" aria-controls="lp-privacidade" aria-selected="false" tabindex="-1">Privacidade</button>
+</div>
+<div class="docs-body one" role="tabpanel" id="lp-termos" aria-labelledby="ls-termos">
+<article class="doc"><h3>Termos de serviço</h3>
+<p>Valem para o site devity.com.br, para o Discord da Devity e para o que você compra ou encomenda. Atualizados em 27 de dezembro de 2026.</p>
+<h4>Quem é a Devity</h4>
+<p>A Devity é uma loja de scripts e de programação sob encomenda para FiveM, feita por Nalu Oliveira. O contato é <a href="mailto:contato@devity.com.br">contato@devity.com.br</a> ou um ticket no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord</a>. A resposta sai em até 5 dias.</p>
+<p>A Devity não tem ligação com a Rockstar Games, a Cfx.re ou o Discord. Os nomes são dos respectivos donos.</p>
+<h4>Como funciona a compra</h4>
+<ul><li>O carrinho do site só monta uma lista e gera um ID. Ele não cobra nada e não reserva preço.</li><li>O preço, a forma de pagamento e o prazo são confirmados no ticket, antes de você pagar.</li><li>O que está “a combinar” só vale depois do valor confirmado no ticket.</li><li>Se você tem menos de 18 anos, precisa da autorização de um responsável para comprar.</li></ul>
+<h4>O que você pode fazer com o script</h4>
+<ul><li>Usar no seu servidor e editar o código como quiser.</li><li>Pedir ajuda da sua equipe para instalar e editar, só para o seu servidor.</li></ul>
+<h4>O que não pode</h4>
+<ul><li>Revender, dar, trocar ou publicar o script, inteiro ou em partes, mesmo editado.</li><li>Dizer que o script é criação sua ou tirar a assinatura Devity.</li></ul>
+<p>Cada cópia entregue leva uma identificação de quem comprou. Se uma cópia vazar, ela mostra de qual compra saiu. Quem repassar pode perder o suporte e responder pelo prejuízo, com direito de se explicar antes.</p>
+<h4>Encomendas</h4>
+<ul><li>A programação sob medida custa R$ 20 por hora, com até 25 horas por pedido.</li><li>O orçamento chega no ticket, com as horas, o valor e o que está incluso. O trabalho só começa depois que você aceita.</li><li>Um pedido novo, fora do que foi combinado, ganha outro orçamento.</li></ul>
+<h4>Pontos</h4>
+<ul><li>Cada feedback sobre uma compra confirmada vale 10 pontos, um por compra. Vale elogio e vale crítica.</li><li>Cada 10 pontos dão R$ 5 de desconto, até o limite de 20% do valor da compra. O desconto é pedido no ticket.</li><li>Pontos não viram dinheiro e não passam para outra pessoa. Pontos ganhos com fraude são retirados.</li><li>Se a regra mudar, o aviso sai antes no Discord, e os pontos que você já tem continuam valendo pela regra antiga por pelo menos 30 dias.</li></ul>
+<h4>Funcionamento e defeitos</h4>
+<p>Os scripts são feitos para as versões e os requisitos informados na página de cada um e na <a href="#documentacao" data-ir="docs">documentação</a>. Se algo descrito ali não funcionar, abra um ticket. A Devity não responde por problema causado por edição no código, por outro script ou por mudança no FiveM, mas isso não tira nenhum direito que a lei garante a você.</p>
+<h4>Regras do Discord</h4>
+<p>Convite de outro servidor, flood, ofensa e golpe podem levar a aviso, castigo ou banimento. Um banimento não tira o direito ao que você já comprou: nesse caso, use o e-mail.</p>
+<h4>Mudanças e lei</h4>
+<p>Estes termos podem mudar, e a data lá em cima muda junto. A sua compra segue os termos do dia em que foi feita. Vale a lei brasileira, incluindo o Código de Defesa do Consumidor, e você pode usar a Justiça da sua cidade.</p>
+</article></div>
+<div class="docs-body one" role="tabpanel" id="lp-reembolso" aria-labelledby="ls-reembolso" hidden>
+<article class="doc"><h3>Reembolso</h3>
+<p class="doc-note">Você tem 7 dias, contados do recebimento, para desistir da compra e receber todo o dinheiro de volta. Não precisa explicar o motivo.</p>
+<h4>Como pedir</h4>
+<ol><li>Abra um ticket no <a href="https://discord.gg/dw8XwUX7pq" target="_blank" rel="noopener">Discord</a> ou escreva para <a href="mailto:contato@devity.com.br">contato@devity.com.br</a>.</li><li>Diga o que comprou e em que dia.</li><li>Você recebe a confirmação do pedido, e o valor volta pela mesma forma de pagamento.</li></ol>
+<h4>O que acontece com o script</h4>
+<p>Com o reembolso, a licença acaba. Tire o script do servidor e apague os arquivos. Os pontos usados na compra voltam para você, e os pontos ganhos com ela são retirados.</p>
+<h4>Encomendas</h4>
+<p>O prazo de 7 dias também vale para as encomendas, contado do dia em que você aceita o orçamento. Depois dele, se você cancelar no meio, paga só as horas já trabalhadas.</p>
+<h4>Script com defeito</h4>
+<p>Passou dos 7 dias e apareceu um defeito que não veio de edição sua? Você tem até 90 dias da entrega para avisar. Se o defeito não aparece no uso normal, o prazo conta do dia em que ele foi descoberto. A correção sai em até 30 dias. Se não sair, você escolhe entre o dinheiro de volta, um desconto ou outro script.</p>
+</article></div>
+<div class="docs-body one" role="tabpanel" id="lp-privacidade" aria-labelledby="ls-privacidade" hidden>
+<article class="doc"><h3>Privacidade</h3>
+<p>O que é guardado sobre você, onde e por quê, seguindo a LGPD. Atualizada em 27 de dezembro de 2026. Quem responde pelos seus dados é Nalu Oliveira, da Devity, em <a href="mailto:contato@devity.com.br">contato@devity.com.br</a>.</p>
+<h4>No site</h4>
+<ul><li>O site não tem anúncio, cookie de rastreio nem contador de visitas.</li><li>O carrinho fica salvo só no seu navegador.</li><li>Se você entrar com o Discord para ver os pontos, o site lê o seu nome, a sua foto e os seus cargos no servidor da Devity. Ele não vê a sua senha, o seu e-mail nem as suas mensagens. Isso fica no seu navegador por até 7 dias, e o botão <b>Sair</b> apaga na hora.</li></ul>
+<h4>No Discord</h4>
+<div class="doc-tw"><table><thead><tr><th>O que o bot guarda</th><th>Para quê</th></tr></thead><tbody>
+<tr><td>Seu ID e nome no Discord</td><td>Abrir o ticket e saber de quem é cada compra</td></tr>
+<tr><td>Pedidos, orçamentos e entregas</td><td>Atender, entregar e resolver problemas</td></tr>
+<tr><td>Código da sua cópia do script</td><td>Descobrir de onde saiu uma cópia vazada</td></tr>
+<tr><td>Pontos e quais feedbacks contaram</td><td>Calcular o seu desconto</td></tr>
+<tr><td>Foto do perfil, se você usar <code>!perfil</code></td><td>Mostrar a foto na resposta</td></tr>
+<tr><td>Avisos de moderação e o motivo</td><td>Manter o servidor em ordem</td></tr>
+</tbody></table></div>
+<p>As mensagens ficam no próprio Discord. O bot lê as mensagens para responder aos comandos, reconhecer pedidos e barrar flood e convites, mas não guarda uma cópia delas. Quando o ticket é fechado, o canal é apagado.</p>
+<p>Na compra por Pix, a Devity também vê o nome e os dados que o banco mostra no comprovante.</p>
+<h4>Base legal</h4>
+<p>Pedidos e pontos: cumprir o que foi combinado com você. Código da cópia e moderação: proteger os scripts e o servidor. Registros de venda: obrigação de lei.</p>
+<h4>Quem mais recebe</h4>
+<p>A Devity não vende nem troca os seus dados. Eles passam pelos serviços que fazem tudo funcionar: Discord (conversa e login), GitHub (hospedagem do site, que registra o endereço IP de quem visita) e os serviços de e-mail da Devity, como o Google. Eles podem guardar dados fora do Brasil.</p>
+<h4>Por quanto tempo</h4>
+<p>Enquanto você for cliente ou tiver pontos, e depois só pelo prazo que a lei exige ou para defender a Devity numa disputa. O que não precisa mais ser guardado é apagado.</p>
+<h4>Os seus direitos</h4>
+<p>Você pode pedir para ver, corrigir, receber uma cópia ou apagar os seus dados, tirar uma autorização e saber com quem eles foram divididos. É de graça, por ticket ou e-mail. Se não ficar satisfeito, também pode reclamar na ANPD, em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>
+<h4>Segurança</h4>
+<p>O site abre com conexão segura e não recebe senha nem dado de pagamento. A Devity nunca pede a sua senha do Discord. Se alguém pedir em nome dela, avise. Se um vazamento colocar você em risco, você é avisado.</p>
+</article></div>
 </div></div>
 </div>
 </section>
@@ -932,6 +1019,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 <section style="position:relative; background:rgba(10,10,10,.8); text-align:center; overflow:hidden">
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:26px clamp(20px,3vw,40px) 30px; font-size:12.5px; color:#a6a6a6">
 <span>devity.com.br</span>
+<span class="foot-l"><a href="#termos" data-legal="termos">Termos</a><a href="#reembolso" data-legal="reembolso">Reembolso</a><a href="#privacidade" data-legal="privacidade">Privacidade</a></span>
 <a href="https://instagram.com/naluwsa" target="_blank" rel="noopener" style="color:#a6a6a6; text-decoration:none">feito por Nalu Oliveira</a>
 </div>
 </section>
@@ -951,413 +1039,6 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 <p id="cartM" aria-live="polite">No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.</p>
 </div>
 </dialog>
-<script>
-document.body.dataset.home = '1';
-// fundo: o mesmo mundo de pontos com chuva de códigos do Início do Roblox UGC
-const homeBg = (() => {
-  const cv = document.getElementById('bg'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const GLY = '01{}[]<>/=+*#$_;:xyzuv'.split(''), FONT = '500 12px "JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace', STEP = 22;
-  // contornos aproximados dos continentes (longitude, latitude): o bastante para o mundo ser reconhecido em pontos
-  const LAND = [
-    [[-168, 66], [-140, 70], [-110, 72], [-85, 70], [-75, 62], [-60, 52], [-66, 45], [-75, 38], [-81, 30], [-82, 25], [-90, 29], [-97, 26], [-97, 20], [-90, 18], [-83, 10], [-78, 8], [-85, 12], [-95, 16], [-105, 20], [-110, 24], [-117, 32], [-124, 40], [-124, 48], [-135, 58], [-150, 60], [-165, 60]],
-    [[-78, 8], [-62, 10], [-50, 0], [-35, -6], [-39, -15], [-48, -26], [-58, -38], [-66, -46], [-70, -54], [-74, -48], [-72, -30], [-70, -18], [-80, -5]],
-    [[-17, 21], [-10, 30], [0, 36], [11, 37], [25, 32], [33, 31], [43, 12], [51, 11], [41, -2], [40, -15], [35, -24], [27, -34], [19, -34], [12, -18], [9, -2], [8, 4], [-8, 5], [-17, 12]],
-    [[-9, 37], [-9, 43], [-1, 44], [-4, 48], [3, 51], [8, 54], [11, 58], [5, 60], [12, 66], [25, 71], [40, 68], [60, 68], [60, 55], [50, 45], [40, 42], [28, 41], [23, 37], [15, 40], [12, 44], [3, 42], [-5, 36]],
-    [[60, 68], [75, 73], [105, 77], [140, 73], [170, 69], [180, 66], [170, 60], [160, 53], [142, 54], [135, 43], [128, 38], [122, 31], [120, 23], [109, 20], [105, 10], [100, 13], [98, 8], [94, 17], [89, 22], [80, 15], [78, 8], [73, 18], [67, 25], [57, 26], [52, 16], [43, 13], [35, 28], [36, 36], [28, 41], [40, 42], [50, 45], [60, 55]],
-    [[114, -22], [122, -17], [131, -12], [137, -16], [142, -11], [146, -19], [153, -27], [150, -37], [141, -38], [131, -32], [116, -34]],
-    [[-52, 62], [-42, 60], [-22, 70], [-20, 80], [-40, 83], [-60, 81], [-70, 77], [-55, 70]],
-    [[-6, 50], [1, 51], [0, 55], [-3, 58], [-6, 57], [-4, 53]], [[131, 32], [136, 34], [141, 36], [142, 43], [140, 43], [137, 37]], [[44, -25], [47, -16], [50, -15], [49, -24]],
-    [[96, 4], [104, -2], [106, -6], [115, -8], [118, -3], [117, 5], [110, 2], [102, 2]], [[166, -46], [172, -41], [178, -38], [174, -42], [169, -47]], [[120, 18], [122, 13], [126, 7], [125, 12]],
-  ];
-  const inPoly = (poly, x, y) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-  const land = [], sea = [], lines = [];
-  for (let i = 0, N = 12000; i < N; i++) { // pontos espalhados por igual na esfera; os que caem em terra ficam, do mar fica um em cada sete
-    const y = 1 - (i + 0.5) / (N / 2), r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.399963, x = Math.sin(a) * r, z = Math.cos(a) * r;
-    const lat = Math.asin(y) * 57.29578, lon = Math.atan2(x, z) * 57.29578;
-    if (lat < -72 || LAND.some((pl) => inPoly(pl, lon, lat))) land.push(x, y, z); else if (i % 10 === 0) sea.push(x, y, z);
-  }
-  for (let k = -2; k <= 2; k++) { const la = k * 0.5236, ln = []; for (let i = 0; i <= 72; i++) { const a = i / 72 * 6.28319; ln.push(Math.sin(a) * Math.cos(la), Math.sin(la), Math.cos(a) * Math.cos(la)); } lines.push(ln); } // paralelos
-  for (let k = 0; k < 6; k++) { const lo = k * 0.5236, ln = []; for (let i = 0; i <= 72; i++) { const a = i / 72 * 6.28319; ln.push(Math.sin(lo) * Math.cos(a), Math.sin(a), Math.cos(lo) * Math.cos(a)); } lines.push(ln); } // meridianos
-  let raf = 0, W = 0, H = 0, dpr = 1, cols = [], rows = 0, base = null, t0 = 0, glyph = [];
-  function size() {
-    dpr = Math.min(2, devicePixelRatio || 1); W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    rows = Math.ceil(H / STEP) + 1; cols = []; glyph = [];
-    for (let x = STEP / 2; x < W; x += STEP) { cols.push({ x, head: Math.random() * rows * 2, v: 2.5 + Math.random() * 6, len: 9 + Math.random() * 14 }); const col = []; for (let r = 0; r < rows; r++) col.push(GLY[(Math.random() * GLY.length) | 0]); glyph.push(col); }
-    base = null;
-  }
-  function drawBase() { // os códigos parados, bem apagados, desenhados uma vez; por quadro só entra a chuva
-    base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; const b = base.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
-    b.font = FONT; b.textAlign = 'center'; b.textBaseline = 'middle'; b.fillStyle = 'rgba(255,255,255,.055)';
-    cols.forEach((c, i) => { for (let r = 0; r < rows; r++) b.fillText(glyph[i][r], c.x, r * STEP + STEP / 2); });
-  }
-  function frame(now) {
-    const t = (now - t0) / 1000, M = window.mapT, e = M ? M.e : 0, RW = window.railW || 0, C0 = (W + RW) / 2, R0 = Math.min((W - RW) * 0.44, H * 0.62), vis = M ? M.vis : 1, cx = C0 + ((M ? M.x : 0) - C0) * e, cy = H * 0.54 + ((M ? M.y : 0) - H * 0.54) * e, R = R0 + ((M ? M.r : R0) - R0) * e, box = M && M.box; // ao rolar, o mundo encolhe e vai para dentro da tela do computador
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    if (!base) drawBase(); g.drawImage(base, 0, 0, W, H);
-    // chuva de códigos: cada coluna tem uma cabeça clara que desce e um rastro que apaga; dentro do mundo ela fica mais fraca
-    g.font = FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
-    cols.forEach((c, i) => {
-      const span = rows + c.len + 6, head = (c.head + t * c.v) % span, dxr = (c.x - cx) / R;
-      for (let k = 0; k < c.len; k++) { const r = Math.floor(head - k); if (r < 0 || r >= rows) continue;
-        const y = r * STEP + STEP / 2, inside = dxr * dxr + ((y - cy) / R) ** 2 < 1, f = 1 - k / c.len, a = (k === 0 ? 0.85 : 0.42 * f * f) * (inside ? 1 - 0.7 * vis : 1) * (box && c.x > box[0] && c.x < box[2] && y > box[1] && y < box[3] ? 0.16 : 1);
-        if (k === 0 && Math.random() < 0.06) glyph[i][r] = GLY[(Math.random() * GLY.length) | 0];
-        g.fillStyle = k === 0 ? `rgba(255,255,255,${a.toFixed(3)})` : `rgba(190,190,196,${a.toFixed(3)})`; g.fillText(glyph[i][r], c.x, y); }
-    });
-    // o mundo
-    if (vis > 0.01) { g.globalAlpha = vis;
-    const body = g.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R); body.addColorStop(0, 'rgba(40,40,43,.55)'); body.addColorStop(1, 'rgba(12,9,14,.78)');
-    g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
-    const air = g.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.16); air.addColorStop(0, 'rgba(255,255,255,0)'); air.addColorStop(0.42, 'rgba(235,235,240,.22)'); air.addColorStop(0.5, 'rgba(235,235,240,.11)'); air.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = air; g.beginPath(); g.arc(cx, cy, R * 1.16, 0, 6.2832); g.fill();
-    const ry = t * 0.16 + 0.9, sy = Math.sin(ry), cyy = Math.cos(ry), st = Math.sin(0.41), ct = Math.cos(0.41); // gira para o leste, inclinado como a Terra
-    const P = (x, y, z) => { const x1 = x * cyy + z * sy, z1 = -x * sy + z * cyy; return [x1, y * ct - z1 * st, y * st + z1 * ct]; };
-    g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.07)';
-    for (const ln of lines) { g.beginPath(); let pen = false; for (let i = 0; i < ln.length; i += 3) { const q = P(ln[i], ln[i + 1], ln[i + 2]); if (q[2] <= 0) { pen = false; continue; } const X = cx + q[0] * R, Y = cy - q[1] * R; if (pen) g.lineTo(X, Y); else { g.moveTo(X, Y); pen = true; } } g.stroke(); }
-    for (let i = 0; i < sea.length; i += 3) { const q = P(sea[i], sea[i + 1], sea[i + 2]); if (q[2] <= 0.02) continue; g.fillStyle = `rgba(170,170,178,${(0.05 + 0.13 * q[2]).toFixed(3)})`; g.fillRect(cx + q[0] * R - 0.6, cy - q[1] * R - 0.6, 1.2, 1.2); }
-    const ds = Math.max(1.4, R / 210);
-    for (let i = 0; i < land.length; i += 3) { const q = P(land[i], land[i + 1], land[i + 2]); if (q[2] <= 0.02) continue; { const v = (185 + 70 * q[2]) | 0; g.fillStyle = `rgba(${v},${v},${v},${(0.2 + 0.75 * q[2]).toFixed(3)})`; } g.fillRect(cx + q[0] * R - ds / 2, cy - q[1] * R - ds / 2, ds, ds); }
-    // satélite numa órbita inclinada: some quando passa por trás do mundo
-    const oa = t * 0.5, ox = Math.cos(oa) * 1.2, oz = Math.sin(oa) * 1.2, sxp = cx + (ox * 0.94 + 0) * R, syp = cy - (ox * 0.34 - oz * 0.12) * R;
-    g.strokeStyle = 'rgba(255,255,255,.09)'; g.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * 6.2832, X = cx + Math.cos(a) * 1.2 * 0.94 * R, Y = cy - (Math.cos(a) * 1.2 * 0.34 - Math.sin(a) * 1.2 * 0.12) * R; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke();
-    if (oz > 0 || Math.hypot(sxp - cx, syp - cy) > R) { g.fillStyle = '#fff'; g.beginPath(); g.arc(sxp, syp, 2.6, 0, 6.2832); g.fill(); g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.arc(sxp, syp, 7, 0, 6.2832); g.fill(); }
-    g.globalAlpha = 1; }
-    if (!still.matches) raf = requestAnimationFrame(frame);
-  }
-  if (document.fonts && document.fonts.load) document.fonts.load('500 12px "JetBrains Mono"').then(() => { base = null; }).catch(() => {});
-  return {
-    start() { cancelAnimationFrame(raf); size(); t0 = t0 || performance.now(); raf = requestAnimationFrame(frame); },
-    stop() { cancelAnimationFrame(raf); raf = 0; },
-    scroll() { if (still.matches) frame(t0); },
-    resize() { if (document.body.dataset.home) { size(); if (still.matches) frame(performance.now()); } },
-  };
-})();
-homeBg.start();
-addEventListener('resize', () => homeBg.resize());
-addEventListener('scroll', () => homeBg.scroll(), { passive: true });
-document.addEventListener('visibilitychange', () => (document.hidden ? homeBg.stop() : homeBg.start()));
-// hora de São Paulo no topo
-const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
-const tick = () => { document.getElementById('clock').textContent = fmt.format(new Date()); }; tick(); setInterval(tick, 15000);
-// escolha de horas da encomenda: de 1 a 25, a R$ 20 a hora, num medidor de volume que se arrasta (ou setas do teclado)
-const vol = document.getElementById('vol'), volBars = document.getElementById('volBars'), hrsRange = document.getElementById('hrs-range'); let hrs = 5;
-for (let i = 0; i < 25; i++) { const b = document.createElement('i'); b.style.setProperty('--k', (i / 24).toFixed(3)); b.style.setProperty('--c', `hsl(${(330 + i * 11) % 360} 90% 86%)`); volBars.append(b); }
-const setHrs = (n) => {
-  hrs = Math.min(25, Math.max(1, Math.round(n))); const word = hrs === 1 ? 'hora' : 'horas';
-  document.getElementById('hrs-n').textContent = String(hrs).padStart(2, '0') + ' / 25 H';
-  document.getElementById('hrs-big').textContent = 'R$ ' + hrs * 20; document.getElementById('hrs-big-h').textContent = hrs + ' ' + word;
-  document.getElementById('hrs-go').textContent = 'Agendar ' + hrs + ' ' + word;
-  [...volBars.children].forEach((b, i) => { b.classList.toggle('on', i < hrs); b.classList.toggle('top', i === hrs - 1); });
-  hrsRange.value = hrs; hrsRange.setAttribute('aria-valuetext', hrs + ' ' + word + ', R$ ' + hrs * 20);
-};
-const volAt = (e) => { const r = volBars.getBoundingClientRect(); setHrs(1 + Math.floor((e.clientX - r.left) / r.width * 25)); };
-vol.addEventListener('pointerdown', (e) => { vol.setPointerCapture(e.pointerId); vol.classList.add('drag'); vol.classList.remove('kb'); volAt(e); hrsRange.focus({ preventScroll: true }); e.preventDefault(); });
-vol.addEventListener('pointermove', (e) => { if (vol.classList.contains('drag')) volAt(e); });
-for (const ev of ['pointerup', 'pointercancel']) vol.addEventListener(ev, () => vol.classList.remove('drag'));
-hrsRange.addEventListener('input', () => setHrs(+hrsRange.value));
-hrsRange.addEventListener('keydown', () => vol.classList.add('kb')); hrsRange.addEventListener('blur', () => vol.classList.remove('kb'));
-setHrs(5);
-
-// computador da seção Mundo: escreve o código do rádio, inicia o recurso no terminal e começa de novo
-(() => {
-  const code = document.getElementById('pcCode'); if (!code) return;
-  const term = document.getElementById('pcTerm'), out = document.getElementById('pcOut'), map = document.getElementById('pcMap'), keys = document.getElementById('pcKeys'), pos = document.getElementById('pcPos');
-  const SRC = ["local Radio = { freq = 0, on = false }", "", "RegisterCommand('radio', function(_, args)", "    local freq = tonumber(args[1])", "    if not freq then return end", "    Radio.freq, Radio.on = freq, true",
-    "    TriggerServerEvent('devity:radio:join', freq)", "end)", "", "CreateThread(function()", "    while Radio.on do", "        DrawRadioHud(Radio.freq)", "        Wait(0)", "    end", "end)"];
-  const CMD = '> ensure devity-radio', DONE = '[devity-radio] Started resource devity-radio', KW = /^(local|function|if|not|then|return|end|while|do|true|false)$/;
-  const tokens = (line) => { const t = [], re = /('[^']*')|(\b\d+\b)|([A-Za-z_][\w.:]*)(?=\()|([A-Za-z_]\w*)|(\s+|.)/g; let m;
-    while ((m = re.exec(line))) t.push([m[0], m[1] ? 's' : m[2] ? 'n' : KW.test(m[3] || m[4] || '') ? 'k' : m[3] ? 'f' : '']); return t; };
-  const TOK = SRC.map(tokens), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const caret = () => { const c = document.createElement('span'); c.className = 'pc-caret'; return c; };
-  const draw = (el, toks, n, cur) => { el.textContent = ''; let left = n;
-    for (const [t, c] of toks) { if (left <= 0) break; const part = t.slice(0, left); left -= part.length; if (c) { const sp = document.createElement('span'); sp.className = c; sp.textContent = part; el.append(sp); } else el.append(part); }
-    if (cur) el.append(caret()); };
-  code.style.minHeight = SRC.length * 1.75 + 'em';
-  // teclado de verdade: cada linha soma 60 colunas (uma tecla comum ocupa 4); a tecla que acende é a da letra escrita
-  const ROWS = [[['esc', 6], 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', ['del', 6]],
-    ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', ['⌫', 8, 'back']],
-    [['tab', 6], 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', ['\\', 6]],
-    [['caps', 7], 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", ['enter', 9]],
-    [['shift', 9], 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', ['shift', 11, 'shift2']],
-    [['ctrl', 5], ['win', 5], ['alt', 5], ['', 25, 'space'], ['alt', 5, 'alt2'], ['fn', 5], ['menu', 5], ['ctrl', 5, 'ctrl2']]];
-  const KEY = {};
-  for (const row of ROWS) for (const k of row) { const [label, span, id] = Array.isArray(k) ? k : [k, 4]; const i = document.createElement('i'); i.textContent = label; i.style.gridColumn = 'span ' + span; keys.append(i); KEY[id || label] = i; }
-  const SHIFTED = { '{': '[', '}': ']', '(': '9', ')': '0', '_': '-', ':': ';', '"': "'", '<': ',', '>': '.', '+': '=', '?': '/', '|': '\\', '!': '1', '@': '2', '#': '3', '$': '4', '%': '5', '*': '8', '&': '7' };
-  const press = (k) => { if (!k) return; k.classList.add('hit'); setTimeout(() => k.classList.remove('hit'), 110); };
-  const hit = (ch) => { if (ch === ' ') return press(KEY.space); if (ch === '\n') return press(KEY.enter); if (ch === '\t') return press(KEY.tab);
-    const base = SHIFTED[ch]; if (base || (ch >= 'A' && ch <= 'Z')) press(KEY.shift); press(KEY[base || ch.toUpperCase()]); };
-  SRC.forEach(() => map.append(document.createElement('i')));
-  let lines = [], li = 0, ci = 0, phase = 'code', timer = 0, seen = false;
-  const reset = () => { code.textContent = ''; term.textContent = ''; out.textContent = ''; lines = []; li = 0; ci = 0; phase = 'code'; [...map.children].forEach((m) => { m.style.transform = ''; }); code.classList.remove('out'); term.parentNode.classList.remove('out'); };
-  const newLine = () => { const el = document.createElement('span'); el.className = 'pc-ln cur'; lines.forEach((l) => l.classList.remove('cur')); code.append(el); lines.push(el); return el; };
-  function full() { reset(); SRC.forEach((src, i) => { const el = newLine(); draw(el, TOK[i], src.length, false); map.children[i].style.transform = `scaleX(${Math.min(1, src.length / 46)})`; }); lines.forEach((l) => l.classList.remove('cur')); term.textContent = CMD; out.textContent = DONE; pos.textContent = `Ln ${SRC.length}, Col 5`; }
-  function step() {
-    timer = 0; if (!seen) return; let wait = 34 + Math.random() * 46;
-    if (phase === 'code') {
-      const src = SRC[li], el = lines[li] || newLine();
-      if (ci < src.length) { const ch = src[ci], jump = ch === ' ' && src.slice(0, ci + 1).trim() === ''; ci += jump ? src.length - src.trimStart().length : 1; draw(el, TOK[li], ci, true); hit(jump ? '\t' : ch); if (/[,(]/.test(ch)) wait += 90; }
-      else { draw(el, TOK[li], ci, false); map.children[li].style.transform = `scaleX(${Math.min(1, src.length / 46)})`; li++; ci = 0; hit('\n'); wait = src ? 260 : 110; if (li >= SRC.length) { phase = 'term'; wait = 700; lines.forEach((l) => l.classList.remove('cur')); } else draw(newLine(), [], 0, true); }
-      pos.textContent = `Ln ${Math.min(li + 1, SRC.length)}, Col ${ci + 1}`;
-    } else if (phase === 'term') {
-      if (ci < CMD.length) { ci++; term.textContent = CMD.slice(0, ci); term.append(caret()); hit(CMD[ci - 1]); wait = 60 + Math.random() * 50; }
-      else { term.textContent = CMD; phase = 'done'; wait = 650; }
-    } else if (phase === 'done') { out.textContent = DONE; phase = 'hold'; wait = 3600; }
-    else if (phase === 'hold') { code.classList.add('out'); term.parentNode.classList.add('out'); phase = 'clear'; wait = 500; }
-    else { reset(); wait = 400; }
-    timer = setTimeout(step, wait);
-  }
-  if (still.matches) { full(); return; }
-  window.pcPower = (on) => { if (on === seen) return; seen = on; if (on) { if (!timer) step(); } else { clearTimeout(timer); timer = 0; reset(); } };
-})();
-
-// transição do topo para o computador, ligada à rolagem.
-// entrada: os quadros do topo apagam e o mundo, sem apagar, encolhe até caber na tela; a moldura do monitor se fecha em volta dele e o código começa.
-// saída: o teclado e o pé descem, a câmera entra na tela (o monitor cresce até passar da janela e se desfaz) e os produtos sobem por cima.
-(() => {
-  const sec = document.getElementById('mundo'), wrap = sec.querySelector('.pcwrap'), pc = sec.querySelector('.pc'), scr = sec.querySelector('.pc-screen'), hero = document.querySelector('#topo > section');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.classList.add('flat'); return; }
-  const cl = (x) => Math.min(1, Math.max(0, x)), seg = (p, a, b) => cl((p - a) / (b - a)), ease = (x) => x * x * (3 - 2 * x), set = (k, v) => sec.style.setProperty(k, v);
-  let raf = 0;
-  const fit = () => { set('--fit', Math.min(1, (innerHeight - 36) / Math.max(1, wrap.offsetHeight)).toFixed(3)); pc.style.transformOrigin = `50% ${scr.offsetHeight / 2}px`; };
-  function update() {
-    raf = 0; if (document.body.dataset.page === 'docs') { window.mapT = { e: 0, x: 0, y: 0, r: 0, vis: 0.5, box: null }; if (window.pcPower) window.pcPower(false); return; }
-    const H = innerHeight, y = scrollY - Math.max(0, sec.offsetTop), p = cl(y / (H * 0.9)), q = cl((y - H * 1.4) / (H * 0.7));
-    set('--o', ease(seg(p, 0.3, 0.56)).toFixed(3)); set('--fs', (1.16 - 0.16 * ease(seg(p, 0.3, 0.6))).toFixed(4)); set('--ui', ease(seg(p, 0.56, 0.8)).toFixed(3));
-    set('--rise', Math.min(ease(seg(p, 0.62, 0.94)), 1 - ease(seg(q, 0, 0.3))).toFixed(3)); set('--zoom', (1 + 2.6 * q * q).toFixed(4)); set('--out', (1 - ease(seg(q, 0.4, 0.96))).toFixed(3));
-    const r = scr.getBoundingClientRect(), on = r.bottom > 0 && q < 0.97;
-    // o mundo: do lugar do topo até o centro da tela do monitor; depois acompanha a tela, crescendo com ela, e apaga junto
-    window.mapT = { e: ease(seg(p, 0, 0.58)), x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.min(r.height, r.width) * 0.36, vis: (1 - 0.18 * ease(seg(p, 0.6, 0.86))) * (1 - ease(seg(q, 0.35, 0.92))), box: p > 0.5 && q < 0.9 ? [r.left, r.top, r.right, r.bottom] : null };
-    hero.style.opacity = (1 - ease(seg(p, 0.02, 0.4))).toFixed(3); hero.style.transform = p > 0 ? `scale(${(1 - 0.04 * p).toFixed(4)})` : ''; hero.style.pointerEvents = p > 0.38 ? 'none' : '';
-    if (window.pcPower) window.pcPower(p >= 0.8 && on);
-  }
-  const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { fit(); ask(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); ask(); });
-  fit(); update();
-})();
-
-// quadros do topo: cada quadro flutua de leve junto com a sua linha e o seu ponto, como uma peça só; o ponto pulsa.
-// em janela estreita os quadros do início encolhem junto com a área, para não se atropelarem
-(() => { const st = document.querySelector('.stage'); if (!st) return; const fit = () => st.style.setProperty('--hz', Math.max(0.7, Math.min(1, st.clientWidth / 880)).toFixed(3)); fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(st); else addEventListener('resize', fit); })();
-// o mouse empurra um pouco cada quadro, em medidas diferentes, para dar profundidade
-(() => {
-  const stage = document.querySelector('.stage'), svg = stage && stage.querySelector(':scope > svg'), groups = svg ? svg.querySelectorAll('.hudl') : []; if (groups.length < 2) return;
-  const lines = [...groups[0].querySelectorAll('polyline')], dots = [...groups[1].querySelectorAll('circle')], huds = [...stage.querySelectorAll(':scope > .hud')];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || dots.length < lines.length * 2 || huds.length < lines.length + 1) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const parts = lines.map((l, k) => { const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('cx', dots[k * 2].getAttribute('cx')); ring.setAttribute('cy', dots[k * 2].getAttribute('cy')); ring.setAttribute('r', 5); ring.setAttribute('class', 'ping'); ring.style.animationDelay = k * 0.7 + 's'; groups[1].append(ring);
-    return { box: huds[k + 1], svg: [l, dots[k * 2], dots[k * 2 + 1], ring], amp: 5 + (k % 2) * 2, sp: 0.5 + k * 0.09, ph: k * 1.7, depth: 5 + k * 2.5 }; });
-  let mx = 0, my = 0, tx = 0, ty = 0;
-  addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
-  function tick(now) {
-    requestAnimationFrame(tick); const r = svg.getBoundingClientRect(); if (r.width < 10 || r.bottom < 0) return; // no celular as linhas ficam escondidas; fora da tela não precisa mexer
-    const t = now / 1000, sc = Math.max(r.width / 1200, r.height / 760); mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
-    for (const p of parts) { const dx = Math.sin(t * p.sp + p.ph) * p.amp + mx * p.depth * 2, dy = Math.cos(t * p.sp * 0.8 + p.ph) * p.amp * 0.8 + my * p.depth * 2;
-      p.box.style.translate = dx.toFixed(2) + 'px ' + dy.toFixed(2) + 'px'; const tr = `translate(${(dx / sc).toFixed(2)} ${(dy / sc).toFixed(2)})`; for (const el of p.svg) el.setAttribute('transform', tr); }
-  }
-  requestAnimationFrame(tick);
-})();
-
-
-
-// menu do site: troca de página (início / documentação), leva às seções, troca o tipo de produto e marca onde a pessoa está
-(() => {
-  const rail = document.getElementById('rail'); if (!rail) return;
-  const links = [...rail.querySelectorAll('.rail-a')], ind = rail.querySelector('.rail-ind'), grp = rail.querySelector('[data-go="fivem"]');
-  const by = (q) => rail.querySelector(q), secS = document.getElementById('scripts'), secD = document.getElementById('docs'), secE = document.getElementById('encomendas');
-  const panels = { scripts: 'painel-scripts', roupas: 'painel-roupas' }, wide = matchMedia('(min-width:640px)');
-  let cat = 'scripts', cur = null, lock = 0, raf = 0, page = 'home', item = '', homeY = 0;
-  const ITEMS = { radio: 'Rádio', 'painel-ilegal': 'Painel Ilegal' };
-  const inDocs = () => /^#\/?documentacao/.test(location.hash), inItem = () => { const m = /^#\/?([a-z-]+)$/.exec(location.hash); return m && ITEMS[m[1]] ? m[1] : ''; };
-  const place = () => { window.railW = wide.matches ? rail.offsetWidth : 0; if (!cur) return;
-    const r = cur.getBoundingClientRect(), o = rail.getBoundingClientRect();
-    if (wide.matches) { ind.style.height = r.height + 'px'; ind.style.transform = `translateY(${r.top - o.top}px)`; ind.classList.add('on'); }
-    else rail.scrollTo({ left: rail.scrollLeft + r.left - o.left - (rail.clientWidth - r.width) / 2 }); };
-  const mark = (a) => { if (a === cur) return; cur = a; for (const x of links) { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); } grp.classList.toggle('in', !!a.dataset.cat); place(); };
-  const setCat = (c) => { cat = c; for (const k in panels) document.getElementById(panels[k]).hidden = k !== c; };
-  const top = (el) => el.getBoundingClientRect().top + scrollY;
-  const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
-  const spy = () => { raf = 0; if (page === 'docs') return mark(by('[data-go="docs"]')); if (page === 'item') return mark(by('[data-cat="scripts"]')); if (performance.now() < lock) return; const y = scrollY + innerHeight * 0.45;
-    mark(y >= top(secE) ? by('[data-go="encomendas"]') : y >= top(secS) ? by(`[data-cat="${cat}"]`) : by('[data-go="inicio"]')); };
-  // mostra uma das páginas (início, documentação ou a de um script); "url" grava o endereço para o botão Voltar do navegador funcionar
-  const show = (pg, url, it) => { it = pg === 'item' ? it : ''; if (pg === page && it === item) return false; if (page === 'home') homeY = scrollY; page = pg; item = it;
-    if (pg === 'home') delete document.body.dataset.page; else document.body.dataset.page = pg;
-    if (it) for (const x of document.querySelectorAll('#item .it')) x.hidden = x.id !== 'it-' + it;
-    document.title = pg === 'docs' ? 'Documentação | Devity' : it ? ITEMS[it] + ' | Devity' : 'Devity | Scripts para FiveM';
-    if (url) { try { history.pushState(null, '', pg === 'docs' ? '#documentacao' : it ? '#' + it : location.pathname + location.search); } catch (e) {} }
-    dispatchEvent(new Event('resize')); return true; };
-  const openDocs = (url) => { if (show('docs', url)) { jump(0); const h = document.getElementById('docs-h'); if (h) h.focus({ preventScroll: true }); } spy(); };
-  const openItem = (it, url) => { if (show('item', url, it)) { jump(0); const h = document.getElementById('it-' + it + '-h'); if (h) h.focus({ preventScroll: true }); } spy(); };
-  // vai para um ponto do início; se estava em outra página, troca antes e pula direto para lá
-  const go = (a, el) => { const sw = show('home', true); mark(a); const y = el ? top(el) : 0;
-    if (sw) { jump(y); dispatchEvent(new Event('scroll')); } else { lock = performance.now() + 1100; setTimeout(spy, 1150); scrollTo({ top: y }); } };
-  const route = (c, g) => { if (c) { setCat(c); go(by(`[data-cat="${c}"]`), secS); } else if (g === 'docs') openDocs(true); else if (g === 'fivem') go(by(`[data-cat="${cat}"]`), secS); else if (g === 'encomendas') go(by('[data-go="encomendas"]'), secE); else go(by('[data-go="inicio"]'), null); };
-  for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); route(a.dataset.cat, a.dataset.go); });
-  by('.rail-brand').addEventListener('click', (e) => { e.preventDefault(); route(null, 'inicio'); });
-  // link que abre a documentação já num assunto
-  for (const a of document.querySelectorAll('a[data-doc]')) a.addEventListener('click', (e) => { e.preventDefault(); openDocs(true); const t = document.getElementById('ds-' + a.dataset.doc); if (t) t.click(); });
-  for (const a of document.querySelectorAll('a[data-item]')) a.addEventListener('click', (e) => { e.preventDefault(); openItem(a.dataset.item, true); });
-  // o desenho da página do script é o mesmo do cartão dele
-  for (const box of document.querySelectorAll('.it-art[data-art]')) { const a = document.querySelector(`#scripts a[data-item="${box.dataset.art}"]`), art = a && a.closest('article').querySelector('.scd-art'), img = art && art.querySelector('img'), svg = art && art.querySelector('svg');
-    if (img) { box.classList.add('photo'); box.removeAttribute('aria-hidden'); box.firstElementChild.append(img.cloneNode(true)); continue; }
-    if (!svg) continue; const c = svg.cloneNode(true);
-    for (const d of c.querySelectorAll('[id]')) { const o = d.id, n = o + '-' + box.dataset.art; d.id = n; for (const u of c.querySelectorAll('[fill],[stroke]')) for (const at of ['fill', 'stroke']) if (u.getAttribute(at) === `url(#${o})`) u.setAttribute(at, `url(#${n})`); } // ids próprios: os do cartão ficam escondidos junto com o início
-    box.firstElementChild.append(c); }
-  for (const a of document.querySelectorAll('a[data-ir]')) a.addEventListener('click', (e) => { e.preventDefault(); route(null, a.dataset.ir); });
-  // botões Voltar e Avançar do navegador, ou endereço digitado
-  const sync = () => { const it = inItem(); if (inDocs()) openDocs(false); else if (it) openItem(it, false); else if (show('home', false)) { jump(homeY); requestAnimationFrame(() => { if (page === 'home' && Math.abs(scrollY - homeY) > 1) jump(homeY); }); dispatchEvent(new Event('scroll')); spy(); } };
-  addEventListener('popstate', sync); addEventListener('hashchange', sync);
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
-  addEventListener('resize', place); wide.addEventListener('change', place);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  place(); if (inDocs()) openDocs(false); else if (inItem()) openItem(inItem(), false); else spy();
-})();
-
-// página do Rádio: cada função mostra a tela dela (no celular todas ficam abertas, uma embaixo da outra)
-(() => {
-  for (const f of document.querySelectorAll('.fn')) {
-    const bs = [...f.querySelectorAll('.fn-b')];
-    for (const b of bs) b.addEventListener('click', () => { for (const x of bs) { x.setAttribute('aria-pressed', x === b); x.parentElement.classList.toggle('on', x === b); } });
-  }
-})();
-
-// documentação: escolhe o assunto e o tópico (clique ou setas) e copia os comandos
-(() => {
-  for (const list of document.querySelectorAll('#docs [role="tablist"]')) {
-    const tabs = [...list.children].filter((x) => x.getAttribute('role') === 'tab');
-    const pick = (t, focus) => { for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } if (focus) t.focus(); };
-    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t));
-      t.addEventListener('keydown', (e) => { const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
-  }
-  for (const b of document.querySelectorAll('#docs .doc-copy')) b.addEventListener('click', async () => { const pre = b.parentElement.querySelector('pre'); let msg = 'Copiado';
-    try { await navigator.clipboard.writeText(pre.textContent); } catch { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); msg = 'Ctrl+C'; }
-    b.textContent = msg; setTimeout(() => { b.textContent = 'Copiar'; }, 1800); });
-})();
-
-// pontos: o cliente entra com o Discord e o site soma os cargos "Pontos" que o bot dá a ele (bot: pontos.js)
-(() => {
-  const APP = '1586555913337053248', SERVIDOR = '1533291142588793026', CARGOS = { '1586901406961369270': 10, '1586901407993168023': 20, '1586901408928497867': 40, '1586901410199376025': 80, '1586901410895765758': 160, '1586901412640456854': 320 }, API = 'https://discord.com/api/v10', VOLTA = location.origin + '/', CHAVE = 'devity-discord';
-  const $ = (id) => document.getElementById(id), box = $('pt');
-  const ler = (a, k) => { try { return JSON.parse(a.getItem(k)); } catch { return null; } };
-  const guardar = (a, k, v) => { try { v ? a.setItem(k, JSON.stringify(v)) : a.removeItem(k); } catch { /* navegador sem armazenamento */ } };
-  const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  const sorteia = () => b64(crypto.getRandomValues(new Uint8Array(32)));
-  const COMO = 'Deixe um feedback no Discord sobre o que você comprou e ganhe 10 pontos. Cada 10 pontos valem R$ 5 de desconto, até 20% da compra.';
-  let conta = ler(localStorage, CHAVE);
-  if (conta && !(conta.fim > Date.now())) { conta = null; guardar(localStorage, CHAVE); }
-
-  function tela(e) { // e: fora, lendo, dentro, semServidor, erro
-    const n = conta?.pontos ?? 0, tem = e === 'dentro';
-    $('ptU').hidden = !conta?.nome; if (conta?.nome) { $('ptNome').textContent = conta.nome; $('ptA').src = conta.foto; }
-    $('ptN').hidden = !tem; $('ptN').innerHTML = `${n}<small>pontos</small>`;
-    $('ptT').textContent = { fora: `Entre com o Discord para ver os seus pontos. ${COMO}`, lendo: 'Lendo os seus pontos...', dentro: n ? `Valem ${(n / 2).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} de desconto, até 20% de cada compra. Para usar, peça no ticket do Discord. Cada novo feedback de compra vale mais 10.` : COMO, semServidor: 'Você ainda não está no Discord da Devity. Entre no servidor para comprar e juntar pontos.', erro: 'Não consegui ler os seus pontos agora. Tente de novo em alguns segundos.' }[e];
-    $('ptGo').hidden = e === 'lendo'; $('ptGo').textContent = { fora: 'Entrar com o Discord', dentro: 'Abrir o Discord', semServidor: 'Entrar no servidor', erro: 'Tentar de novo' }[e] || ''; $('ptGo').dataset.e = e;
-    $('ptOut').hidden = !conta; $('ptMenu').textContent = tem ? `${n} pontos` : 'Pontos';
-  }
-  const sair = () => { conta = null; guardar(localStorage, CHAVE); tela('fora'); };
-  async function pedir(rota) {
-    const r = await fetch(API + rota, { headers: { Authorization: `Bearer ${conta.token}` } });
-    if (r.status === 401) { sair(); return null; }
-    if (r.status === 404) return { fora: true };
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }
-  async function carregar() {
-    tela(conta.pontos === undefined ? 'lendo' : 'dentro');
-    try {
-      const m = await pedir(`/users/@me/guilds/${SERVIDOR}/member`);
-      if (!m) return;
-      const u = m.fora ? await pedir('/users/@me') : m.user;
-      if (!u) return;
-      conta.nome = m.nick || u.global_name || u.username;
-      conta.foto = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=80` : 'https://cdn.discordapp.com/embed/avatars/0.png';
-      if (m.fora) delete conta.pontos; else conta.pontos = m.roles.reduce((t, c) => t + (CARGOS[c] || 0), 0);
-      guardar(localStorage, CHAVE, conta); tela(m.fora ? 'semServidor' : 'dentro');
-    } catch { tela('erro'); }
-  }
-  async function entrar() { // login do Discord com PKCE: o site não guarda senha nem segredo
-    const prova = sorteia(), estado = sorteia(), desafio = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(prova)));
-    guardar(sessionStorage, CHAVE, { prova, estado, hash: location.hash });
-    location.href = 'https://discord.com/oauth2/authorize?' + new URLSearchParams({ client_id: APP, response_type: 'code', redirect_uri: VOLTA, scope: 'identify guilds.members.read', state: estado, code_challenge: desafio, code_challenge_method: 'S256', prompt: 'none' });
-  }
-  async function voltou(q) {
-    const ida = ler(sessionStorage, CHAVE); guardar(sessionStorage, CHAVE);
-    if (!ida || ida.estado !== q.get('state')) return false; // resposta que não saiu desta aba
-    history.replaceState(null, '', '/' + (ida.hash || ''));
-    if (!q.get('code')) { tela('fora'); return true; }
-    tela('lendo'); box.showModal();
-    try {
-      const r = await fetch(API + '/oauth2/token', { method: 'POST', body: new URLSearchParams({ client_id: APP, grant_type: 'authorization_code', code: q.get('code'), redirect_uri: VOLTA, code_verifier: ida.prova }) });
-      if (!r.ok) throw new Error(r.status);
-      const t = await r.json(); conta = { token: t.access_token, fim: Date.now() + (t.expires_in - 60) * 1000 };
-      guardar(localStorage, CHAVE, conta); await carregar();
-    } catch { conta = null; tela('erro'); }
-    return true;
-  }
-  $('ptLi').hidden = !SERVIDOR;
-  $('ptOpen').addEventListener('click', () => { box.showModal(); if (conta) carregar(); });
-  $('ptX').addEventListener('click', () => box.close());
-  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-  $('ptOut').addEventListener('click', sair);
-  $('ptGo').addEventListener('click', () => { const e = $('ptGo').dataset.e; if (e === 'fora') entrar(); else if (e === 'erro') conta ? carregar() : entrar(); else open('https://discord.gg/dw8XwUX7pq', '_blank', 'noopener'); });
-  tela('fora');
-  const q = new URLSearchParams(location.search);
-  if (SERVIDOR && q.get('state') && (q.get('code') || q.get('error'))) voltou(q).then((ok) => { if (!ok) { history.replaceState(null, '', '/' + location.hash); if (conta) carregar(); } });
-  else if (SERVIDOR && conta) carregar();
-})();
-// carrinho: o ID leva o código de cada produto e a versão (hoje só existe a 2, Open Source); o bot do Discord lê esse mesmo código
-(() => {
-  const PRODUTOS = { radio: { nome: 'Rádio', img: 'img/radio.webp', cod: 'R', preco: 210 }, painel: { nome: 'Painel Ilegal', img: 'img/painel-ilegal.webp', cod: 'P', preco: null } };
-  const DISCORD = 'https://discord.gg/dw8XwUX7pq', AVISO = 'No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.';
-  const $ = (id) => document.getElementById(id), box = $('cart'), reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-  let cesta = {}, fim = '', novo = '', relogio = 0;
-  const sorteia = () => [...crypto.getRandomValues(new Uint8Array(4))].map((n) => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
-  try { const g = JSON.parse(localStorage.getItem('devity-carrinho')); for (const k in g.cesta) if (PRODUTOS[k]) cesta[k] = 2; if (/^[2-9A-Z]{4}$/.test(g.fim)) fim = g.fim; } catch { /* sem carrinho salvo */ }
-  const itens = () => Object.keys(PRODUTOS).filter((k) => cesta[k]);
-  const codigo = () => `DVT-${itens().map((k) => PRODUTOS[k].cod + cesta[k]).join('')}-${fim}`;
-  const mudou = () => { fim = sorteia(); salvar(); desenhar(); };
-  const salvar = () => { try { localStorage.setItem('devity-carrinho', JSON.stringify({ cesta, fim })); } catch { /* navegador sem armazenamento */ } };
-  function desenhar() {
-    const l = itens(); $('cartL').replaceChildren(...l.map((k) => {
-      const p = PRODUTOS[k], li = document.createElement('li');
-      li.innerHTML = `<div class="cart-r"><b>${p.nome}</b><span>${p.preco ? reais(p.preco) : 'A combinar'}</span></div><div class="cart-v"><span>Open Source</span><button type="button" class="cart-d" aria-label="Tirar ${p.nome} do carrinho">Tirar</button></div>`;
-      li.querySelector('.cart-d').addEventListener('click', () => { delete cesta[k]; mudou(); $('cartX').focus(); });
-      return li; }));
-    const com = l.filter((k) => PRODUTOS[k].preco), sem = l.filter((k) => !PRODUTOS[k].preco), soma = com.reduce((t, k) => t + PRODUTOS[k].preco, 0);
-    $('cartT').textContent = [com.length ? reais(soma) : '', sem.length ? `${com.length ? '+ ' : ''}${sem.map((k) => PRODUTOS[k].nome).join(', ')} a combinar` : ''].filter(Boolean).join(' ');
-    if (l.length) $('cartId').value = codigo();
-    $('cartM').innerHTML = AVISO;
-    $('cartE').hidden = !!l.length; $('cartL').hidden = $('cartF').hidden = !l.length; $('cartF').style.display = l.length ? '' : 'none';
-    $('cartBar').hidden = !l.length; document.body.classList.toggle('has-cart', !!l.length); faixa();
-    $('cartBarI').replaceChildren(...l.map((k) => Object.assign(new Image(), { src: PRODUTOS[k].img, alt: '' }))); $('cartBarV').textContent = com.length ? reais(soma) : 'A combinar'; $('cartBarN').textContent = com.length && sem.length ? '+ item a combinar' : '';
-    for (const b of document.querySelectorAll('[data-add]')) b.querySelector('span').textContent = cesta[b.dataset.add] ? 'Ver no carrinho' : 'Pôr no carrinho';
-  }
-  // faixa de baixo: conta o que acabou de entrar e, depois, o resumo
-  function faixa() {
-    const l = itens(); if (!l.length) return;
-    $('cartBarT').textContent = novo && cesta[novo] ? `${PRODUTOS[novo].nome} no carrinho` : l.length === 1 ? '1 item no carrinho' : `${l.length} itens no carrinho`;
-    $('cartBarS').textContent = l.length === 1 && novo ? 'Open Source' : l.map((k) => PRODUTOS[k].nome).join(' e ');
-  }
-  const abrir = () => { if (!box.open) box.showModal(); };
-  for (const b of document.querySelectorAll('[data-add]')) b.addEventListener('click', () => { const k = b.dataset.add; if (cesta[k]) return abrir(); cesta[k] = 2; novo = k; mudou(); clearTimeout(relogio); relogio = setTimeout(() => { novo = ''; faixa(); }, 4000); });
-  $('cartOpen').addEventListener('click', abrir); $('cartX').addEventListener('click', () => box.close());
-  box.addEventListener('click', (e) => { if (e.target === box && e.clientX < box.getBoundingClientRect().left) box.close(); });
-  let okT;
-  $('cartCopy').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText($('cartId').value);
-      $('cartM').innerHTML = 'ID copiado. No Discord, cole no canal <b>id</b> que o ticket abre sozinho.';
-      $('cartCopy').classList.add('ok'); clearTimeout(okT); okT = setTimeout(() => $('cartCopy').classList.remove('ok'), 2000);
-    } catch { getSelection().selectAllChildren($('cartId')); $('cartM').textContent = 'O ID está selecionado: copie com Ctrl+C.'; }
-  });
-  $('cartGo').addEventListener('click', () => {
-    const id = codigo(); // copia e abre no mesmo clique, senão o navegador barra a aba nova
-    const copia = navigator.clipboard ? navigator.clipboard.writeText(id) : Promise.reject();
-    window.open(DISCORD, '_blank', 'noopener');
-    copia.then(() => { $('cartM').innerHTML = 'ID copiado. No Discord, cole no canal <b>id</b> que o ticket abre sozinho.'; }, () => { getSelection().selectAllChildren($('cartId')); $('cartM').innerHTML = 'Copie o ID acima e cole no canal <b>id</b> do Discord.'; });
-  });
-  if (!fim) fim = sorteia();
-  desenhar();
-})();
-</script>
+<script src="/site.js?v=dff49eb2"></script>
 </body>
 </html>
