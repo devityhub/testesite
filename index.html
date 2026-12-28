@@ -1241,7 +1241,7 @@ setHrs(5);
   const guardar = (a, k, v) => { try { v ? a.setItem(k, JSON.stringify(v)) : a.removeItem(k); } catch { /* navegador sem armazenamento */ } };
   const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const sorteia = () => b64(crypto.getRandomValues(new Uint8Array(32)));
-  const COMO = 'Deixe um feedback no Discord sobre o que você comprou e ganhe 10 pontos. Eles viram desconto na próxima compra.';
+  const COMO = 'Deixe um feedback no Discord sobre o que você comprou e ganhe 10 pontos. Cada 10 pontos valem R$ 5 de desconto, até 20% da compra.';
   let conta = ler(localStorage, CHAVE);
   if (conta && !(conta.fim > Date.now())) { conta = null; guardar(localStorage, CHAVE); }
 
@@ -1249,7 +1249,7 @@ setHrs(5);
     const n = conta?.pontos ?? 0, tem = e === 'dentro';
     $('ptU').hidden = !conta?.nome; if (conta?.nome) { $('ptNome').textContent = conta.nome; $('ptA').src = conta.foto; }
     $('ptN').hidden = !tem; $('ptN').innerHTML = `${n}<small>pontos</small>`;
-    $('ptT').textContent = { fora: `Entre com o Discord para ver os seus pontos. ${COMO}`, lendo: 'Lendo os seus pontos...', dentro: n ? 'Para usar, abra um ticket no Discord e peça o desconto. Cada novo feedback de compra vale mais 10.' : COMO, semServidor: 'Você ainda não está no Discord da Devity. Entre no servidor para comprar e juntar pontos.', erro: 'Não consegui ler os seus pontos agora. Tente de novo em alguns segundos.' }[e];
+    $('ptT').textContent = { fora: `Entre com o Discord para ver os seus pontos. ${COMO}`, lendo: 'Lendo os seus pontos...', dentro: n ? `Valem ${(n / 2).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} de desconto, até 20% de cada compra. Para usar, peça no ticket do Discord. Cada novo feedback de compra vale mais 10.` : COMO, semServidor: 'Você ainda não está no Discord da Devity. Entre no servidor para comprar e juntar pontos.', erro: 'Não consegui ler os seus pontos agora. Tente de novo em alguns segundos.' }[e];
     $('ptGo').hidden = e === 'lendo'; $('ptGo').textContent = { fora: 'Entrar com o Discord', dentro: 'Abrir o Discord', semServidor: 'Entrar no servidor', erro: 'Tentar de novo' }[e] || ''; $('ptGo').dataset.e = e;
     $('ptOut').hidden = !conta; $('ptMenu').textContent = tem ? `${n} pontos` : 'Pontos';
   }
