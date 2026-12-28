@@ -228,7 +228,7 @@ setHrs(5);
   // mostra uma das páginas (início, documentação ou a de um script); "url" grava o endereço para o botão Voltar do navegador funcionar
   const show = (pg, url, it) => { it = pg === 'item' || pg === 'legal' ? it : ''; if (pg === page && it === item) return false; if (page === 'home') homeY = scrollY; page = pg; item = it;
     if (pg === 'home') delete document.body.dataset.page; else document.body.dataset.page = pg;
-    if (pg === 'legal') document.getElementById('ls-' + it).click(); else if (it) for (const x of document.querySelectorAll('#item .it')) x.hidden = x.id !== 'it-' + it;
+    if (pg === 'legal') for (const k in LEGAL) { const t = document.getElementById('ls-' + k); t.setAttribute('aria-selected', String(k === it)); t.tabIndex = k === it ? 0 : -1; document.getElementById('lp-' + k).hidden = k !== it; } else if (it) for (const x of document.querySelectorAll('#item .it')) x.hidden = x.id !== 'it-' + it;
     document.title = pg === 'docs' ? 'Documentação | Devity' : it ? (LEGAL[it] || ITEMS[it]) + ' | Devity' : 'Devity | Scripts para FiveM';
     if (url) { try { history.pushState(null, '', pg === 'docs' ? '#documentacao' : it ? '#' + it : location.pathname + location.search); } catch (e) {} }
     dispatchEvent(new Event('resize')); return true; };
