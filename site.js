@@ -228,6 +228,7 @@ setHrs(5);
   // mostra uma das páginas (início, documentação ou a de um script); "url" grava o endereço para o botão Voltar do navegador funcionar
   const show = (pg, url, it) => { it = pg === 'item' || pg === 'legal' ? it : ''; if (pg === page && it === item) return false; if (page === 'home') homeY = scrollY; page = pg; item = it;
     if (pg === 'home') delete document.body.dataset.page; else document.body.dataset.page = pg;
+    document.querySelector(`[data-pt="${pg}"]`).append(document.getElementById('ptOpen')); // o botão de pontos fica no topo de qualquer página
     if (pg === 'legal') for (const k in LEGAL) { const t = document.getElementById('ls-' + k); t.setAttribute('aria-selected', String(k === it)); t.tabIndex = k === it ? 0 : -1; document.getElementById('lp-' + k).hidden = k !== it; } else if (it) for (const x of document.querySelectorAll('#item .it')) x.hidden = x.id !== 'it-' + it;
     document.title = pg === 'docs' ? 'Documentação | Devity' : it ? (LEGAL[it] || ITEMS[it]) + ' | Devity' : 'Devity | Scripts para FiveM';
     if (url) { try { history.pushState(null, '', pg === 'docs' ? '#documentacao' : it ? '#' + it : location.pathname + location.search); } catch (e) {} }
@@ -304,6 +305,7 @@ setHrs(5);
     $('ptT').textContent = { fora: `Entre com o Discord para ver os seus pontos. ${COMO}`, lendo: 'Lendo os seus pontos...', dentro: n ? `Valem ${(n / 2).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} de desconto, até 20% de cada compra. Para usar, peça no ticket do Discord. Cada novo feedback de compra vale mais 10.` : COMO, semServidor: 'Você ainda não está no Discord da Devity. Entre no servidor para comprar e juntar pontos.', erro: 'Não consegui ler os seus pontos agora. Tente de novo em alguns segundos.' }[e];
     $('ptGo').hidden = e === 'lendo'; $('ptGo').textContent = { fora: 'Entrar com o Discord', dentro: 'Abrir o Discord', semServidor: 'Entrar no servidor', erro: 'Tentar de novo' }[e] || ''; $('ptGo').dataset.e = e;
     $('ptOut').hidden = !conta; $('ptMenu').textContent = tem ? `${n} pontos` : 'Pontos';
+    $('ptMini').hidden = !conta?.nome; $('ptOpen').querySelector('.pt-i').toggleAttribute('hidden', !!conta?.nome); if (conta?.nome) $('ptMini').src = conta.foto; // no topo, a foto entra no lugar da estrela
   }
   const sair = () => { conta = null; guardar(localStorage, CHAVE); tela('fora'); };
   async function pedir(rota) {
@@ -345,7 +347,7 @@ setHrs(5);
     } catch { conta = null; tela('erro'); }
     return true;
   }
-  $('ptLi').hidden = !LIGADO;
+  $('ptOpen').hidden = !LIGADO;
   if (!LIGADO) return;
   $('ptOpen').addEventListener('click', () => { box.showModal(); if (conta) carregar(); });
   $('ptX').addEventListener('click', () => box.close());
