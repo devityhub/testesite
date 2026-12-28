@@ -230,6 +230,7 @@ button.rail-a{width:100%;border:0;background:none;font:inherit;letter-spacing:in
 .rail-a{display:flex;align-items:center;min-height:40px;color:#a9a9b0;text-decoration:none;white-space:nowrap;transition:color .16s,background-color .16s}
 .rail-a:hover,.rail-a.in,.rail-a[aria-current]{color:#fff}
 .rail-a:focus-visible{outline-offset:-3px}
+.rail-m{display:none}
 @keyframes irisv{to{background-position:50% 100%}}
 @media (min-width:640px){
 :root{--rail:208px}
@@ -265,6 +266,15 @@ button.rail-a{width:100%;border:0;background:none;font:inherit;letter-spacing:in
 .rail-a[aria-current]{box-shadow:inset 0 -2px 0 #fff}
 .rail-g{margin:0 6px;padding:0 4px;border-left:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14)}
 .rail-g>.rail-a{color:#85858d}
+}
+/* celular: os cinco itens cabem na tela, com ícone em cima e nome embaixo */
+@media (max-width:639px){
+.rail{padding:0;overflow:visible;background:rgba(12,12,13,.97);border-bottom-color:rgba(255,255,255,.2)}
+.rail-list{display:grid;grid-template-columns:1fr 1fr 1fr 1.36fr 1.2fr;width:100%}
+.rail-g,.rail-g>ul{display:contents}.rail-g>.rail-a{display:none}
+.rail-a,.rail-a.sub{flex-direction:column;justify-content:center;gap:7px;min-height:62px;padding:0;font:500 clamp(9.5px,3vw,12px)/1 Figtree,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#d2d2d7}
+.rail-a .rail-i{display:block;width:20px;height:20px;opacity:.85}
+.rail-a[aria-current]{color:#fff;font-weight:600;background:rgba(255,255,255,.08);box-shadow:inset 0 -3px 0 #fff}
 }
 @media (prefers-reduced-motion:reduce){.rail-ind{transition:none}.rail-ind::before{animation:none}}
 body:not([data-page="docs"]) #docs{display:none}
@@ -451,8 +461,8 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <li><a class="rail-a" href="#topo" data-go="inicio"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</a></li>
 <li class="rail-g"><a class="rail-a" href="#scripts" data-go="fivem"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>FiveM</a>
 <ul>
-<li><a class="rail-a sub" href="#scripts" data-cat="scripts">Scripts</a></li>
-<li><a class="rail-a sub" href="#scripts" data-cat="roupas">Roupas</a></li>
+<li><a class="rail-a sub" href="#scripts" data-cat="scripts"><svg class="rail-i rail-m" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Scripts</a></li>
+<li><a class="rail-a sub" href="#scripts" data-cat="roupas"><svg class="rail-i rail-m" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l-6 3 2 4 2-1v10h10V10l2 1 2-4-6-3a3 3 0 0 1-6 0z"/></svg>Roupas</a></li>
 </ul></li>
 <li><a class="rail-a" href="#docs" data-go="docs"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></svg>Documentação</a></li>
 <li><a class="rail-a" href="#encomendas" data-go="encomendas"><svg class="rail-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Encomendas</a></li>
