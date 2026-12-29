@@ -371,6 +371,8 @@ setHrs(5);
   const codigo = () => `DVT-${itens().map((k) => PRODUTOS[k].cod + cesta[k]).join('')}-${fim}`;
   const mudou = () => { fim = sorteia(); salvar(); desenhar(); };
   const salvar = () => { try { localStorage.setItem('devity-carrinho', JSON.stringify({ cesta, fim })); } catch { /* navegador sem armazenamento */ } };
+  // o preço das páginas sai daqui: para mudar, basta mexer em PRODUTOS (e no bot.js)
+  for (const e of document.querySelectorAll('[data-price]')) e.textContent = PRODUTOS[e.dataset.price].preco ? reais(PRODUTOS[e.dataset.price].preco) : 'A combinar';
   function desenhar() {
     const l = itens(); $('cartL').replaceChildren(...l.map((k) => {
       const p = PRODUTOS[k], li = document.createElement('li');

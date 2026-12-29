@@ -427,6 +427,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 .scd-top h3{margin:0;font-size:28px;line-height:1.1;letter-spacing:.03em;color:#fff}
 .scd-tags{display:flex;flex-wrap:wrap;gap:8px}
 .scd-tags span{padding:5px 9px;border:1px solid rgba(255,255,255,.2);font:400 10.5px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:#d5d5d5}
+.price{margin:0;font:500 24px/1.1 Figtree,system-ui,sans-serif;letter-spacing:-.01em;color:#fff}.it-lead~.price{margin-top:26px;font-size:32px}.price.soft{color:#b7b7b7}
 .scd-desc{margin:0;max-width:46ch;font-size:15.5px;line-height:1.6;color:#b7b7b7}
 .scd-list{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:10px}
 .scd-list li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:#dedee2}
@@ -572,6 +573,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="scd-top"><h3><a class="card-t" href="#radio" data-item="radio">Rádio</a></h3><div class="scd-tags"><span class="scd-first">Primeiro lançamento</span><span>OPEN SOURCE</span></div></div>
 <p class="scd-desc">Comunicação por frequência entre os jogadores da sua cidade.</p>
 <ul class="scd-list"><li>Frequências de 1 a 999 MHz, com voz pelo pma-voice</li><li>8 modelos: 4 aparelhos e 4 digitais</li><li>Painel <code class="pn-code">/devity</code> para mudar modelo, nome, cores e fonte dentro da cidade</li></ul>
+<p class="price" data-price="radio">R$ 210</p>
 <div class="scd-act"><button type="button" class="pearl cart-add" data-add="radio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#radio" data-item="radio" aria-label="Detalhes do Rádio">Detalhes</a></div>
 </div>
 </div>
@@ -585,6 +587,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div class="scd-top"><h3><a class="card-t" href="#painel-ilegal" data-item="painel-ilegal">Painel Ilegal</a></h3><div class="scd-tags"><span>OPEN SOURCE</span></div></div>
 <p class="scd-desc">Painel para a gestão das organizações ilegais do servidor.</p>
 <ul class="scd-list"><li>Cofre, lavagem e estoque da organização</li><li>O líder troca nome, foto e cor</li><li>Painel <code class="pn-code">/devity</code> para mudar regras e aparência dentro da cidade</li></ul>
+<p class="price soft" data-price="painel">A combinar</p>
 <div class="scd-act"><button type="button" class="pearl cart-add" data-add="painel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#painel-ilegal" data-item="painel-ilegal" aria-label="Detalhes do Painel Ilegal">Detalhes</a></div>
 </div>
 </div>
@@ -613,6 +616,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <h2 class="it-name" id="it-radio-h" tabindex="-1">Rádio</h2>
 <p class="it-lead">Rádio comunicador para FiveM, com voz pelo pma-voice. Os jogadores da cidade falam por frequência, como num rádio de verdade.</p>
 <div class="it-tags"><span>OPEN SOURCE</span></div>
+<p class="price" data-price="radio">R$ 210</p>
 <div class="it-act"><button type="button" class="pearl cart-add" data-add="radio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#documentacao" data-doc="radio" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver a documentação</a></div>
 </div>
 <div class="it-art" data-art="radio" aria-hidden="true"><div></div></div>
@@ -636,6 +640,8 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <div><dt>Voz por frequência</dt><dd>Funciona pelo pma-voice, na base vRP Creative, com frequências de 1 a 999 MHz.</dd></div>
 <div><dt>Canais privados</dt><dd>Polícia, Hospital, Mecânica e os que a cidade criar. O número não aparece para ninguém.</dd></div>
 <div><dt>Memória por personagem</dt><dd>Guarda o volume, os canais com nome e a última frequência usada.</dd></div>
+<div><dt>Alcance no mapa</dt><dd>Com as repetidoras ligadas, o rádio só pega onde tem sinal, e o alcance aparece sozinho no mapa do jogo.</dd></div>
+<div><dt>Repetidora portátil</dt><dd>O jogador monta a antena onde precisa de sinal e escolhe o nome que aparece na tela dela.</dd></div>
 <div><dt>Animações</dt><dd>Ao falar, o personagem leva a mão ao rádio no ombro.</dd></div>
 <div><dt>Open Source</dt><dd>Código inteiro aberto, sem key ou trava de IP própria.</dd></div>
 </dl>
@@ -691,6 +697,7 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <h2 class="it-name" id="it-painel-ilegal-h" tabindex="-1">Painel Ilegal</h2>
 <p class="it-lead">Painel para a gestão das organizações ilegais do servidor, na base vRP Creative.</p>
 <div class="it-tags"><span>OPEN SOURCE</span></div>
+<p class="price soft" data-price="painel">A combinar</p>
 <div class="it-act"><button type="button" class="pearl cart-add" data-add="painel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11.2h10.2L20.5 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.8" cy="19.5" r="1.3"/></svg><span>Pôr no carrinho</span></button><a class="ghost" href="#documentacao" data-doc="painel" style="display:inline-flex; align-items:center; min-height:48px; padding:0 22px; text-decoration:none">Ver a documentação</a></div>
 </div>
 <div class="it-art" data-art="painel-ilegal" aria-hidden="true"><div></div></div>
@@ -771,12 +778,11 @@ h3.it-h{margin:0 0 26px;font-family:Figtree,system-ui,sans-serif!important;font-
 <p>O Rádio da Devity é um rádio comunicador para servidores FiveM na base vRP Creative, com voz pelo <b>pma-voice</b>. Ele abre com o item <b>Rádio</b> e liga as frequências de <b>1 a 999 MHz</b>.</p>
 <ul>
 <li><b>8 modelos:</b> os aparelhos Portátil, Explorer, Pixel e Glow, e os digitais Painel, Órbita, Linha e Bolhas. A cidade escolhe um no <code>/devity</code>.</li>
-<li><b>Rádio da viatura:</b> dentro do carro, o rádio vira um de painel, deitado. Dá para usar só em viaturas, em todo carro ou nunca.</li>
 <li><b>Canais privados:</b> Polícia, Hospital, Mecânica e os que a cidade criar. Quem é do grupo vê o canal pelo nome, e o número não aparece para ninguém.</li>
 <li><b>Memória por personagem:</b> guarda o volume, os canais com nome e a última frequência usada.</li>
 <li><b>No ar:</b> mostra quem está falando no canal, como <code>#ID NOME</code>, mesmo com o rádio escondido.</li>
 <li><b>Som:</b> efeito de rádio na voz, com chiado e cliques. Tudo pode ser desligado.</li>
-<li><b>Repetidoras (opcional):</b> torres no mapa que dão sinal ao rádio. Desligadas, o rádio funciona no mapa inteiro.</li>
+<li><b>Repetidoras (opcional):</b> torres no mapa e antenas portáteis que dão sinal ao rádio. O alcance aparece sozinho no mapa do jogo. Desligadas, o rádio funciona no mapa inteiro.</li>
 </ul>
 <p>Na compra vêm dois scripts: o <code>radio</code> e o <code>devity</code>, que é o painel de configuração.</p>
 </article>
@@ -826,7 +832,7 @@ end,</pre><button type="button" class="doc-copy">Copiar</button></div><h4>O que 
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-teclas" aria-labelledby="dt-radio-teclas" hidden>
 <h3>Comandos e teclas</h3>
-<div class="doc-tw"><table><thead><tr><th scope="col">Comando</th><th scope="col">Quem</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td><code>/radiof</code></td><td>Jogador</td><td>Abre o rádio sem usar o item (precisa ter o item)</td></tr><tr><td><code>/devity</code></td><td>Admin</td><td>Abre o painel de configuração</td></tr><tr><td><code>/repetidora criar Nome</code></td><td>Admin</td><td>Cria uma torre onde você está. Um número no fim define o raio em metros</td></tr><tr><td><code>/repetidora remover Nome</code></td><td>Admin</td><td>Remove a torre</td></tr><tr><td><code>/repetidora lista</code></td><td>Admin</td><td>Mostra as torres e o raio de cada uma</td></tr><tr><td><code>/repetidora ver</code></td><td>Admin</td><td>Mostra ou esconde os círculos no mapa</td></tr></tbody></table></div><h4>No jogo</h4><div class="doc-tw"><table><thead><tr><th scope="col">Tecla</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td>CAPS (segurar)</td><td>Fala no canal</td></tr><tr><td>PageUp / PageDown</td><td>Passa pelos canais privados que você pode usar</td></tr></tbody></table></div><h4>Com o rádio aberto</h4><div class="doc-tw"><table><thead><tr><th scope="col">Tecla</th><th scope="col">Aparelhos</th><th scope="col">Digitais</th></tr></thead><tbody><tr><td>0–9</td><td>Começa a digitar a frequência</td><td>Começa a digitar a frequência ou o nome</td></tr><tr><td>Enter</td><td>Conecta, ou confirma o nome</td><td>Conecta, ou confirma o nome</td></tr><tr><td>← →</td><td>Frequência ±1, volume ±5</td><td>Frequência ±1</td></tr><tr><td>↑ ↓</td><td>Frequência ±10, volume, ou navega na aba MEM</td><td>Volume ±5</td></tr><tr><td>Tab</td><td>Troca a aba: FRQ → VOL → MEM</td><td>—</td></tr><tr><td>Delete, Backspace</td><td>Apaga o canal escolhido ou cancela</td><td>—</td></tr><tr><td>ESC</td><td>Esconde e continua conectado</td><td>Esconde e continua conectado</td></tr></tbody></table></div><p>PageUp e PageDown podem ser trocados em Configurações → Teclas → FiveM (“Aumentar/Diminuir frequencia do rádio”).</p>
+<div class="doc-tw"><table><thead><tr><th scope="col">Comando</th><th scope="col">Quem</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td><code>/radiof</code></td><td>Jogador</td><td>Abre o rádio sem usar o item (precisa ter o item)</td></tr><tr><td><code>/devity</code></td><td>Admin</td><td>Abre o painel de configuração</td></tr></tbody></table></div><h4>No jogo</h4><div class="doc-tw"><table><thead><tr><th scope="col">Tecla</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td>CAPS (segurar)</td><td>Fala no canal</td></tr><tr><td>PageUp / PageDown</td><td>Passa pelos canais privados que você pode usar</td></tr></tbody></table></div><h4>Com o rádio aberto</h4><div class="doc-tw"><table><thead><tr><th scope="col">Tecla</th><th scope="col">Aparelhos</th><th scope="col">Digitais</th></tr></thead><tbody><tr><td>0–9</td><td>Começa a digitar a frequência</td><td>Começa a digitar a frequência ou o nome</td></tr><tr><td>Enter</td><td>Conecta, ou confirma o nome</td><td>Conecta, ou confirma o nome</td></tr><tr><td>← →</td><td>Frequência ±1, volume ±5</td><td>Frequência ±1</td></tr><tr><td>↑ ↓</td><td>Frequência ±10, volume, ou navega na aba MEM</td><td>Volume ±5</td></tr><tr><td>Tab</td><td>Troca a aba: FRQ → VOL → MEM</td><td>—</td></tr><tr><td>Delete, Backspace</td><td>Apaga o canal escolhido ou cancela</td><td>—</td></tr><tr><td>ESC</td><td>Esconde e continua conectado</td><td>Esconde e continua conectado</td></tr></tbody></table></div><p>PageUp e PageDown podem ser trocados em Configurações → Teclas → FiveM (“Aumentar/Diminuir frequencia do rádio”).</p>
 </article>
 <article class="doc" role="tabpanel" id="doc-radio-config" aria-labelledby="dt-radio-config" hidden>
 <h3>Configuração</h3>
@@ -842,8 +848,9 @@ end,</pre><button type="button" class="doc-copy">Copiar</button></div><h4>O que 
 </ul>
 <p>Quem não é do grupo e digita o número cai em uma frequência comum, sem aviso.</p>
 <h4>Repetidoras</h4>
-<p>Vêm desligadas. Para usar, ligue <b>Usar repetidoras</b> no <code>/devity</code>. A partir daí, o rádio só alcança quem está perto ou coberto por uma torre. Crie as torres com <code>/repetidora criar Nome</code> e veja a cobertura em <b>Ver no mapa</b>.</p>
-<p>A repetidora portátil é um item opcional. O passo a passo está em <code>radio/extras/INSTALAR-REPETIDORA.md</code>.</p>
+<p>Vêm desligadas. Para usar, ligue <b>Usar repetidoras</b> no <code>/devity</code>. A partir daí, o rádio só alcança quem está perto ou coberto por uma torre. Para criar uma torre, clique em <b>Mostrar mapa</b> e depois no lugar que você quer. Para apagar, clique na torre. Vale na hora.</p>
+<p>O alcance aparece sozinho no mapa do jogo de quem está com o rádio ligado. Em <b>Quem vê no mapa do jogo</b>, dá para deixar só para o admin ou para ninguém.</p>
+<p>A repetidora portátil é um item opcional: o jogador monta uma antena no chão, e um mapinha mostra até onde o sinal vai enquanto ele escolhe o lugar. Depois de montar, ele pode dar um nome de até 14 letras, que aparece na tela da antena. Para recolher, é só mirar nela e escolher <b>Guardar</b>. O passo a passo está em <code>radio/extras/INSTALAR-REPETIDORA.md</code>.</p>
 <h4>Animações</h4>
 <p>Vem com uma animação do próprio jogo, a mão no rádio do ombro. Se a sua cidade tem o pacote <b>New Radio Emotes</b>, da Pazeee, com o nome <code>pazeee_newradioemotes</code>, o rádio usa as animações dele sozinho. Esse pacote é vendido à parte e não vem na compra.</p>
 <h4>Para programadores</h4>
@@ -906,7 +913,7 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-opcoes" aria-labelledby="dt-devity-opcoes" hidden>
 <h3>O que dá para mudar</h3>
-<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Aparelhos: Portátil, Explorer, Pixel e Glow. Digitais: Painel, Órbita, Linha e Bolhas. Cada modelo tem as cores dele</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Portátil)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem, nos aparelhos</td></tr><tr><td>Som</td><td>Efeito na voz, chiado e cliques</td></tr><tr><td>Alcance e repetidoras</td><td>Liga ou desliga, raio, sinal aleatório e prévia no mapa</td></tr><tr><td>Canais privados</td><td>Nome, número e grupos de cada canal</td></tr><tr><td>Rádio da viatura</td><td>Quando aparece, fonte e cores</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
+<h4>Rádio</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Modelo do aparelho</td><td>Aparelhos: Portátil, Explorer, Pixel e Glow. Digitais: Painel, Órbita, Linha e Bolhas. Cada modelo tem as cores dele</td></tr><tr><td>Nome do rádio</td><td>Nome gravado no aparelho e no título dos avisos (até 16 letras)</td></tr><tr><td>Fonte</td><td>Oito fontes</td></tr><tr><td>Cores</td><td>Tela, texto da tela, destaque e “no ar”</td></tr><tr><td>Tamanho</td><td>De 70% a 130%</td></tr><tr><td>Efeito de fita VHS</td><td>Liga ou desliga (só no modelo Portátil)</td></tr><tr><td>Animação ao falar</td><td>Liga ou desliga</td></tr><tr><td>Mostrar quem está falando</td><td>Liga ou desliga</td></tr><tr><td>Canais na memória</td><td>De 1 a 8 por personagem, nos aparelhos</td></tr><tr><td>Som</td><td>Efeito na voz, chiado e cliques</td></tr><tr><td>Alcance e repetidoras</td><td>Liga ou desliga, criar e apagar torres no mapa, raio, sinal instável e quem vê o alcance</td></tr><tr><td>Canais privados</td><td>Nome, número e grupos de cada canal</td></tr></tbody></table></div><h4>Painel Ilegal</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Fontes</td><td>Títulos e textos</td></tr><tr><td>Cores</td><td>Fundo, cartões, texto, positivo e alerta</td></tr><tr><td>O que o líder pode mudar</td><td>Nome e tag, foto e banner, cor da organização</td></tr><tr><td>Cofre</td><td>Saque diário e limites de dinheiro sujo e limpo</td></tr><tr><td>Lavagem</td><td>Taxa e tempo</td></tr><tr><td>Organização</td><td>Peso máximo do estoque e meta semanal</td></tr></tbody></table></div><h4>Inventário (base completa)</h4><div class="doc-tw"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead><tbody><tr><td>Posição na tela</td><td>Esquerda, meio ou direita</td></tr><tr><td>Fundo de vidro</td><td>Fundo transparente, com o jogo desfocado atrás</td></tr><tr><td>Cantos</td><td>Cortados, retos ou redondos</td></tr><tr><td>Estilo do peso</td><td>Riscos, blocos, barra, linha ou só número</td></tr><tr><td>Peso no chão</td><td>Mostra ou esconde</td></tr><tr><td>Abas</td><td>Look e Teclas ligam ou desligam</td></tr><tr><td>Fontes e cores</td><td>Textos, números, destaque, fundo, espaços, texto e raridades</td></tr><tr><td>Cor do jogador</td><td>Deixa ou não cada jogador escolher a própria cor</td></tr><tr><td>Câmera na aba Look</td><td>Vira a câmera para o personagem</td></tr></tbody></table></div>
 </article>
 <article class="doc" role="tabpanel" id="doc-devity-problemas" aria-labelledby="dt-devity-problemas" hidden>
 <h3>Problemas comuns</h3>
@@ -1056,6 +1063,6 @@ ensure devity</pre><button type="button" class="doc-copy">Copiar</button></div><
 <p id="cartM" aria-live="polite">No Discord, cole o ID no canal <b>id</b>. O ticket abre sozinho com o seu pedido. Nada é cobrado aqui no site.</p>
 </div>
 </dialog>
-<script src="/site.js?v=89436368"></script>
+<script src="/site.js?v=81ec4d5f"></script>
 </body>
 </html>
